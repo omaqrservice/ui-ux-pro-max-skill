@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oma MHD · Joyeuses fêtes</title>
+<meta name="claude:search" content="Page de vœux de fin d'année du label Oma MHD, développeur et créateur digital. Fond nuit étoilé, guirlande lumineuse, grand 2027 au 7 vert citron, vidéo de vœux et les quatre métiers illustrés par de vraies réalisations. Carte de vœux en ligne, page des fêtes, bonne année.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, confiant, sobre — des vœux, pas une vente.
+   IDEA: une nuit de fête dans l'atelier : guirlande au plafond, étincelles, le 2027 qui s'allume.
+   PICTURE: grand « 2027 » lumineux + téléphone qui joue la vidéo de vœux.
+   COLOUR and TYPE: nuit #0f130e, nuit 2 #1a2016, citron #c8f03c, blanc chaud, or en étincelles seulement; Manrope 800/700/500.
+   LAYOUT: bandes pleine largeur sur fond nuit, contenu 1240px, empilé sous 600px. */
+:root{color-scheme:dark;--bg:#0f130e;--bg2:#1a2016;--lime:#c8f03c;--ink:#f4f6ee;--mute:#b9bfae;--dark:#121411;--gold:#f2d27a;--line:rgba(244,246,238,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.14;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}h3{font-size:22px;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px);position:relative}
+.hl{background:linear-gradient(var(--lime),var(--lime)) center/100% 88% no-repeat;color:var(--dark);border-radius:.28em;padding:0 .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.logo{font-weight:800;letter-spacing:-.04em;font-size:22px;color:var(--ink);text-decoration:none}.logo i{font-style:normal;color:var(--lime)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:rgba(15,19,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:99px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--bg2);outline:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:99px;background:var(--lime);color:var(--dark);font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+/* garland + sparkles */
+.garland{position:absolute;left:0;top:0;width:100%;height:90px;pointer-events:none}
+.sky{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.7)}}
+@keyframes glow{50%{opacity:.35}}
+.bulb{animation:glow 2.4s ease-in-out infinite}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(84px,9vw,128px)}
+.kicker{color:var(--mute);font-weight:700;margin-bottom:18px}
+.year{font-size:clamp(96px,17vw,232px);font-weight:800;letter-spacing:-.06em;line-height:.86;margin:8px 0 22px;text-shadow:0 0 60px rgba(200,240,60,.12)}
+.year b{color:var(--lime);text-shadow:0 0 40px rgba(200,240,60,.45)}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34em;margin:22px 0 30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.phone{position:relative;margin:0 auto;width:min(100%,340px);aspect-ratio:9/16;border-radius:40px;padding:10px;background:#050605;box-shadow:0 0 0 1.5px #2a3124,0 40px 90px rgba(0,0,0,.55),0 0 90px rgba(200,240,60,.08)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:31px;display:block;background:var(--bg2)}
+.sound{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}
+/* merci */
+.merci{background:var(--bg2);text-align:center}
+.merci h2{font-size:clamp(44px,7vw,88px)}
+.merci p{max-width:38em;margin:22px auto 0;color:var(--mute);font-size:clamp(17px,1.6vw,20px)}
+/* métiers */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head p{color:var(--mute);max-width:30em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--bg2);border-radius:40px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden}
+.card .n{display:inline-flex;align-self:flex-start;background:var(--lime);color:var(--dark);font-weight:800;font-size:13px;border-radius:99px;padding:4px 12px}
+.card p{color:var(--mute)}
+.shot{margin-top:auto;border-radius:24px;overflow:hidden;background:#0a0d09;aspect-ratio:16/10;position:relative}
+.shot img,.shot video{width:100%;height:100%;object-fit:cover;display:block}
+.duo{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;aspect-ratio:16/10;margin-top:auto}
+.duo img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;display:block}
+.brand{margin-top:auto;aspect-ratio:16/10;border-radius:24px;background:#f4f6ee;color:var(--dark);display:grid;place-items:center;align-content:center;gap:10px;padding:20px;text-align:center}
+.brand .big{font-size:clamp(40px,5.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1}.brand .big i{font-style:normal;color:#8fb21a}
+.brand small{font-weight:700;color:#5a6052;font-size:14px}
+.sw{display:flex;gap:8px;justify-content:center;margin-top:8px}.sw span{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chat{margin-top:auto;aspect-ratio:16/10;border-radius:24px;background:#0a0d09;padding:clamp(14px,2.4vw,24px);display:flex;flex-direction:column;gap:10px;justify-content:flex-end;overflow:hidden}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4}
+.msg.u{align-self:flex-end;background:var(--lime);color:var(--dark);border-bottom-right-radius:6px;font-weight:700}
+.msg.a{background:var(--bg2);color:var(--ink);border-bottom-left-radius:6px}
+.msg.a b{color:var(--lime)}
+.tag{font-size:13px;color:var(--mute);font-weight:700}
+/* video */
+.promo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.promo .phone{width:min(100%,320px)}
+.plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.plats img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;display:block}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* fin */
+.fin{text-align:center;overflow:hidden}
+.fin h2{font-size:clamp(40px,6vw,76px);max-width:14em;margin:0 auto}
+.fin p{color:var(--mute);margin:20px auto 30px;max-width:34em;font-size:clamp(17px,1.6vw,20px)}
+.metiers{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.metiers span{padding:9px 16px;border-radius:99px;background:var(--bg2);font-weight:700;font-size:14px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+@media(max-width:900px){.hero,.promo{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:600px){.hero{text-align:left}.plats{gap:8px}.plats img{border-radius:14px}.card{border-radius:30px}.duo{grid-template-columns:1fr 1fr}.duo img:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.sky svg,.bulb{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#accueil">Oma<i>.</i>MHD</a>
+  <nav aria-label="Sections"><a href="#merci">Merci</a><a href="#metiers">Nos métiers</a><a href="#video">Vidéo</a><a href="#ecris-nous">Écris-nous</a></nav>
+  <a class="btn" href="#ecris-nous" style="min-height:44px;padding:10px 18px;font-size:14px">Écris-nous en DM</a>
+</header>
+
+<main>
+<section class="band" id="accueil">
+  <svg class="garland" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" id="garland"></svg>
+  <div class="sky" id="sky1" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">Oma MHD · Développeur · Créateur digital</p>
+      <h1>Joyeuses fêtes et <span class="hl">bonne année</span></h1>
+      <div class="year" aria-label="2027">202<b>7</b></div>
+      <p class="lead">Merci pour 2026. Merci d'avoir créé avec nous cette année. En 2027, on continue de construire avec vous.</p>
+      <div class="row"><a class="btn" href="#ecris-nous">Écris-nous en DM</a><a class="btn ghost" href="#metiers">Ce qu'on a construit</a></div>
+    </div>
+    <div class="phone">
+      <video id="v1" src="assets/fetes.mp4" poster="assets/fetes-poster.jpg" playsinline muted loop autoplay preload="metadata"></video>
+      <button class="btn sound" id="snd" type="button" aria-pressed="false">Mettre le son</button>
+    </div>
+  </div>
+</section>
+
+<section class="band merci" id="merci">
+  <div class="sky" id="sky2" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>Merci<span style="color:var(--lime)">.</span></h2>
+    <p>À chaque client, chaque partenaire, chaque personne qui nous a fait confiance cette année. Chaque projet commence par une conversation. Merci pour toutes les nôtres.</p>
+  </div>
+</section>
+
+<section class="band" id="metiers">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cette année, on a <span class="hl">construit</span> beaucoup.</h2>
+      <p>Quatre métiers, une seule exigence : que ce qu'on livre serve vraiment. Voici de vraies réalisations Oma MHD.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <span class="n">Sites & applis web</span>
+        <h3>Des sites et des applis qui vendent.</h3>
+        <p>Un système de commande par QR code pour restaurant : le client scanne sa table, commande, la cuisine reçoit tout en direct et le patron suit sa journée.</p>
+        <div class="duo"><img src="assets/app-menu-mobile.jpg" alt="Menu sur téléphone du système de commande par QR code" loading="lazy"><img src="assets/app-cuisine-mobile.jpg" alt="Écran cuisine avec les commandes en cours" loading="lazy"><img src="assets/app-patron-desktop.jpg" alt="Tableau de bord du patron" loading="lazy"></div>
+      </article>
+      <article class="card">
+        <span class="n">Design & branding</span>
+        <h3>Des marques qui se reconnaissent.</h3>
+        <p>Un logo, une couleur signature, une typographie et des règles simples, pour que chaque publication se reconnaisse au premier regard.</p>
+        <div class="brand"><div class="big">Oma<i>.</i>MHD</div><small>Développeur · Créateur digital</small><div class="sw"><span style="background:#0f130e"></span><span style="background:#c8f03c"></span><span style="background:#f4f6ee"></span><span style="background:#f2d27a"></span></div></div>
+      </article>
+      <article class="card">
+        <span class="n">Vidéo & motion</span>
+        <h3>Des vidéos qui arrêtent le pouce.</h3>
+        <p>Motion design vertical pour TikTok et Reels, avec voix off : la promo du système de commande pour restaurants.</p>
+        <div class="shot"><img src="assets/promo-poster.jpg" alt="Image de la vidéo promo restaurant" loading="lazy" style="object-fit:cover;object-position:center 30%"></div>
+        <a class="btn ghost" href="#video" style="align-self:flex-start">Voir la vidéo</a>
+      </article>
+      <article class="card">
+        <span class="n">IA & automatisation</span>
+        <h3>De l'IA qui travaille pour vous.</h3>
+        <p>Un serveur IA intégré au menu : il conseille, remplit le panier et note les demandes. Le client garde la main et valide lui-même.</p>
+        <div class="chat" aria-label="Exemple de conversation avec le serveur IA">
+          <span class="tag">Serveur IA · exemple</span>
+          <div class="msg u">Un poulet braisé et un bissap, sans piment.</div>
+          <div class="msg a">C'est noté : <b>1 poulet braisé</b>, <b>1 jus de bissap</b>, note « sans piment ». Tu n'as plus qu'à valider.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="video" style="background:var(--bg2)">
+  <div class="wrap promo">
+    <div class="phone">
+      <video src="assets/promo-restaurant.mp4" poster="assets/promo-poster.jpg" playsinline controls preload="none"></video>
+    </div>
+    <div>
+      <h2>La vidéo d'une <span class="hl">vraie réalisation</span>.</h2>
+      <p class="lead">Chaque table a son QR code. Le client scanne, choisit, valide. La cuisine reçoit tout en direct. Trente secondes pour comprendre le système, avec la voix off.</p>
+      <div class="plats">
+        <img src="assets/poulet.jpg" alt="Poulet braisé" loading="lazy"><img src="assets/alloco.jpg" alt="Alloco" loading="lazy"><img src="assets/bissap.jpg" alt="Jus de bissap" loading="lazy">
+      </div>
+      <p class="note">Visuels de plats créés pour la vidéo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band fin" id="ecris-nous">
+  <div class="sky" id="sky3" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>En 2027, on continue de <span class="hl">construire</span> avec vous.</h2>
+    <p>Un projet pour la nouvelle année, une idée à poser, ou juste envie de dire bonjour : on lit tous les messages.</p>
+    <div class="metiers"><span>Sites & applis web</span><span>Design & branding</span><span>Vidéo & motion</span><span>IA & automatisation</span></div>
+    <a class="btn" href="#accueil">Écris-nous en DM</a>
+  </div>
+</section>
+</main>
+
+<footer><span><b class="logo" style="font-size:16px">Oma<i>.</i>MHD</b> · Développeur · Créateur digital</span><span>Joyeuses fêtes et bonne année 2027</span></footer>
+
+<script>
+{
+  const star=(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 20 20"><path d="M10 0C10.6 6.4 13.6 9.4 20 10 13.6 10.6 10.6 13.6 10 20 9.4 13.6 6.4 10.6 0 10 6.4 9.4 9.4 6.4 10 0Z" fill="${c}"/></svg>`;
+  let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(const [id,n] of [['sky1',26],['sky2',14],['sky3',18]]){
+    const el=document.getElementById(id);if(!el)continue;
+    el.innerHTML=Array.from({length:n},()=>{
+      const x=rnd()*100,y=8+rnd()*88,s=6+rnd()*14,c=rnd()<.55?'#f2d27a':'#c8f03c';
+      return star(c,Math.round(s)).replace('<svg',`<svg style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;opacity:${(.35+rnd()*.6).toFixed(2)};animation-delay:-${(rnd()*3).toFixed(2)}s"`);
+    }).join('');
+  }
+  const g=document.getElementById('garland');
+  if(g){
+    let p='M0 18 Q150 70 300 22 T600 22 T900 22 T1200 18',b='';
+    for(let i=0;i<=24;i++){const x=i*50,y=20+Math.abs(Math.sin(i*50/300*Math.PI))*30;b+=`<circle class="bulb" cx="${x}" cy="${y+8}" r="5.5" fill="${i%2?'#c8f03c':'#f2d27a'}" style="animation-delay:-${(i%5)*.45}s"/>`}
+    g.innerHTML=`<path d="${p}" fill="none" stroke="#3a4231" stroke-width="1.5"/>${b}`;
+  }
+  const v=document.getElementById('v1'),snd=document.getElementById('snd');
+  if(v&&snd){
+    snd.addEventListener('click',()=>{
+      const on=v.muted;v.muted=!on;
+      if(on){v.currentTime=0;v.play().catch(()=>{})}
+      snd.textContent=on?'Couper le son':'Mettre le son';snd.setAttribute('aria-pressed',String(on));
+    });
+  }
+}
+</script>
+</body>
+</html>
