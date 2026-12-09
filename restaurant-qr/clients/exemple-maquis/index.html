@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<!-- Généré par restaurant-qr/generator/build.py -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquis Chez Tantie Rose · Commande à table</title>
+<meta name="description" content="Système de commande par QR code du restaurant Maquis Chez Tantie Rose (12 tables). Chaque table a son QR code ; le client scanne, choisit ses plats et son mode de paiement, et la commande arrive en direct sur l&#x27;écran cuisine. Le patron suit le chiffre du jour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, shipped restaurant tool — short words, big numbers, nothing decorative.
+   IDEA: the dining room as a live board — tables linked to the kitchen pill by lines, like the reference video.
+   PICTURE: the floor map (kitchen + 20 tables, active ones lit and wired to the kitchen); for the client, the menu itself.
+   COLOUR and TYPE: soft grey field, white cards, black pills, lime #c8f03c as the one signal colour; Manrope 500–800.
+   LAYOUT: top bar with 4 tabs; each view opens mid-use; client view hides the staff tabs and keeps a sticky order bar. */
+:root{color-scheme:light dark;--bg:light-dark(#eceee8,#0e100c);--card:light-dark(#ffffff,#191c16);--ink:light-dark(#121411,#eef1e8);--mute:light-dark(#6b7066,#9aa092);--line:light-dark(#dfe2d8,#2a2e25);--pill:light-dark(#121411,#f2f5ec);--pillink:light-dark(#ffffff,#121411);--lime:#ff9f43;--limeink:#121411;--soft:light-dark(#f4f6ef,#20241b);--red:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px max(4vw,14px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-inline-end:auto}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--pill);display:grid;place-items:center}
+.logo svg{width:18px;height:18px;stroke:var(--lime)}
+nav{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:999px;border:1px solid var(--line);overflow-x:auto}
+nav a{flex:none;padding:9px 16px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:700;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav a.on{background:var(--lime);color:var(--limeink)}
+.sync{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.sync.live i{background:#3fbf4f;box-shadow:0 0 0 4px #3fbf4f33}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 120px}
+section[hidden]{display:none}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 12px;font-weight:800}
+.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 1px 0 #0000000a,0 14px 30px -22px #0000003a}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--soft);white-space:nowrap}
+.chip.lime{background:var(--lime);color:var(--limeink)}
+.chip.dark{background:var(--pill);color:var(--pillink)}
+.btn{border:0;border-radius:14px;padding:12px 18px;min-height:44px;font-weight:800;background:var(--pill);color:var(--pillink)}
+.btn.lime{background:var(--lime);color:var(--limeink)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* QR */
+.qrbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:20px}
+.qrbar label{flex:1 1 320px;display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.qrbar input{font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);min-height:44px}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.qr{text-align:center;display:grid;gap:10px;justify-items:center}
+.qr .code{background:#fff;padding:10px;border-radius:16px;border:3px solid var(--lime);width:156px;height:156px;display:grid;place-items:center}
+.qr .code img,.qr .code canvas{width:132px!important;height:132px!important}
+.qr b{font-size:20px}
+.qr .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.qr .row .btn{padding:8px 12px;min-height:40px;font-size:13px}
+/* Client */
+.thead{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.tbadge{background:var(--pill);color:var(--pillink);border-radius:18px;padding:10px 16px;text-align:center;line-height:1.1}
+.tbadge b{display:block;font-size:30px;color:var(--lime)}
+.cat{margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--mute)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px}
+.sw{width:52px;height:52px;border-radius:14px}
+.item h3{margin:0;font-size:16px}
+.item p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.item.out{opacity:.5}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:12px;border:0;background:var(--soft);font-size:20px;font-weight:800}
+.qty button.add{background:var(--lime);color:var(--limeink)}
+.qty span{width:22px;text-align:center;font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.pays{display:flex;gap:6px;flex-wrap:wrap}
+.pays button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;font-size:14px}
+.pays button.on{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.bar[hidden]{display:none}
+.bar .btn{flex:1 1 220px;max-width:420px}
+.note{width:100%;max-width:640px;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);min-height:44px}
+.track{display:grid;gap:12px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 6px}
+.steps i{height:6px;border-radius:9px;background:var(--soft)}
+.steps i.on{background:var(--lime)}
+.call{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* Kitchen */
+.calls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.callc{display:flex;align-items:center;gap:10px;background:var(--lime);color:var(--limeink);border-radius:999px;padding:6px 6px 6px 14px;font-weight:800}
+.callc button{border:0;border-radius:999px;background:var(--limeink);color:var(--lime);padding:8px 12px;font-weight:700;min-height:36px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.col h2{display:flex;justify-content:space-between;align-items:center}
+.ticket{margin-bottom:12px;display:grid;gap:8px}
+.ticket .tt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ticket .tt b{font-size:24px}
+.ticket ul{margin:0;padding:0;list-style:none;font-weight:700}
+.ticket li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.ticket .nt{font-size:13px;background:var(--soft);border-radius:10px;padding:6px 10px}
+.ticket.nouvelle{border:2px solid var(--lime)}
+.ticket .acts{display:flex;gap:6px}
+.ticket .acts .btn{flex:1}
+.empty{color:var(--mute);font-size:14px;padding:18px;border:1px dashed var(--line);border-radius:18px;text-align:center}
+/* Patron */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.ca{background:var(--pill);color:var(--pillink);border-radius:22px;padding:20px;display:grid;gap:14px;align-content:space-between}
+.ca .big{font-size:clamp(38px,6vw,60px);font-weight:800;color:var(--lime);line-height:1;letter-spacing:-.02em}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpis div{background:color-mix(in srgb,var(--pillink) 8%,transparent);border-radius:14px;padding:10px 12px}
+.kpis b{display:block;font-size:20px}
+.kpis span{font-size:13px;opacity:.7}
+.spark{display:flex;align-items:end;gap:3px;height:56px}
+.spark i{flex:1;background:var(--lime);border-radius:3px 3px 0 0;min-height:2px;opacity:.9}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.map .k{fill:var(--pill)}.map .kt{fill:var(--lime);font:800 13px Manrope,sans-serif}
+.map line{stroke:var(--lime);stroke-width:2.5}
+.map circle{fill:var(--card);stroke:var(--line);stroke-width:2}
+.map circle.a{fill:var(--lime);stroke:var(--lime)}
+.map circle.r{fill:var(--pill);stroke:var(--lime);stroke-width:3}
+.map text.n{fill:var(--ink);font:700 12px Manrope,sans-serif}
+.map text.n.a{fill:var(--limeink)}.map text.n.r{fill:var(--pillink)}
+.grid3{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.r,th.r{text-align:right}
+.tog{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;min-height:36px}
+.tog.on{background:var(--lime);color:var(--limeink);border-color:var(--lime)}
+.bars{display:grid;gap:10px}
+.bars .l{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.bars .t{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--lime);border-radius:9px}
+.menuadm{display:grid;gap:6px}
+.menuadm div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.stack{display:grid;gap:14px}
+.demo{font-size:13px;color:var(--mute);margin-top:22px}
+pre,.scroll{overflow-x:auto}
+.ai{margin-bottom:18px}
+.log{display:grid;gap:8px;max-height:300px;overflow-y:auto;margin-bottom:10px}
+.log:empty{display:none}
+.msg{padding:10px 14px;border-radius:16px;max-width:85%;white-space:pre-wrap;font-size:15px}
+.msg.me{justify-self:end;background:var(--lime);color:var(--limeink);border-bottom-right-radius:4px}
+.msg.bot{background:var(--soft);border-bottom-left-radius:4px}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);min-height:44px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.hero,.grid3{grid-template-columns:1fr}}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.top{padding-block:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.ticket.fresh{animation:pop .6s ease}@keyframes pop{0%{transform:scale(.96);opacity:.3}100%{transform:none;opacity:1}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></span><span id="rname">Maquis Chez Tantie Rose</span></div>
+  <nav id="nav">
+    <a href="#qr" data-v="qr">QR codes</a>
+    <a href="#table-1" data-v="table">Menu</a>
+    <a href="#cuisine" data-v="cuisine">Cuisine</a>
+    <a href="#patron" data-v="patron">Patron</a>
+  </nav>
+  <span class="sync" id="sync"><i></i><span>Connexion…</span></span>
+</header>
+<main>
+<section id="v-qr" hidden>
+  <h1>Un QR code par table</h1>
+  <p class="lead">Imprime chaque carte et pose-la sur sa table. Le client scanne, le menu s'ouvre sur son téléphone avec le numéro de table déjà rempli.</p>
+  <div class="qrbar">
+    <label>Adresse publique de la page (vide = adresse actuelle)<input id="base" type="url" inputmode="url" autocomplete="off"></label>
+    <button class="btn ghost" id="baseReset" type="button">Rétablir</button>
+  </div>
+  <div class="qrgrid" id="qrgrid"></div>
+</section>
+
+<section id="v-table" hidden>
+  <div class="thead"><div class="tbadge"><span class="small" style="color:inherit;opacity:.7">Table</span><b id="tnum">1</b></div><div><h1 style="font-size:30px">Bienvenue !</h1><div class="small">Choisis tes plats, valide : la cuisine reçoit ta commande tout de suite.</div></div></div>
+  <div class="card ai" id="ai-c" hidden>
+    <h2>Serveur IA <span class="small" style="font-weight:600">· dis-moi ce que tu veux, je remplis ta commande</span></h2>
+    <div class="log" id="log-c" aria-live="polite"><div class="msg bot">Bonsoir ! Dis-moi ce qui te ferait plaisir, par exemple : « deux poulets braisés et un bissap, sans piment ». Je peux aussi te conseiller.</div></div>
+    <form class="ask" id="ask-c"><input id="in-c" placeholder="Écris ta commande ou ta question…" maxlength="300" autocomplete="off"><button class="btn lime" type="submit">Envoyer</button></form>
+  </div>
+  <div id="menu"></div>
+  <div class="track" id="track"></div>
+  <div class="call"><button class="btn ghost" id="callBtn" type="button">Appeler le serveur</button><span class="small" id="callMsg"></span></div>
+</section>
+
+<section id="v-cuisine" hidden>
+  <h1>Cuisine</h1>
+  <p class="lead">Les commandes arrivent ici en direct. Fais-les avancer : en préparation, prête, servie.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="btn ghost" id="soundBtn" type="button">Activer le son</button></div>
+  <div class="calls" id="calls"></div>
+  <div class="cols">
+    <div class="col"><h2>Nouvelles <span class="chip lime" id="c-n">0</span></h2><div id="k-n"></div></div>
+    <div class="col"><h2>En préparation <span class="chip" id="c-p">0</span></h2><div id="k-p"></div></div>
+    <div class="col"><h2>Prêtes à servir <span class="chip dark" id="c-r">0</span></h2><div id="k-r"></div></div>
+  </div>
+</section>
+
+<section id="v-patron" hidden>
+  <h1 id="ptitle">Tableau de bord</h1>
+  <p class="lead" id="psub">Le chiffre du jour, en direct.</p>
+  <div class="hero">
+    <div class="ca">
+      <div><div class="small" style="color:inherit;opacity:.7">Chiffre du jour</div><div class="big num" id="ca">0 F</div></div>
+      <div class="spark" id="spark" aria-label="Chiffre par heure"></div>
+      <div class="kpis"><div><b class="num" id="k-enc">0 F</b><span>Encaissé</span></div><div><b class="num" id="k-cmd">0</b><span>Commandes</span></div><div><b class="num" id="k-moy">0 F</b><span>Panier moyen</span></div></div>
+    </div>
+    <div class="card"><h2>La salle <span class="small" style="font-weight:600">· tables reliées à la cuisine</span></h2><div class="fig map"><svg id="map" role="img" aria-label="Plan de salle"></svg></div></div>
+  </div>
+  <div class="card ai" id="ai-p" hidden style="margin-bottom:14px">
+    <h2>Assistant du patron <span class="small" style="font-weight:600">· il lit les commandes du jour</span></h2>
+    <div class="qchips" id="qp"><button type="button" class="tog">Résume ma journée</button><button type="button" class="tog">Quel plat mettre en avant ce soir ?</button><button type="button" class="tog">Qui n'a pas encore payé ?</button><button type="button" class="tog">La cuisine est-elle en retard ?</button></div>
+    <div class="log" id="log-p" aria-live="polite"></div>
+    <form class="ask" id="ask-p"><input id="in-p" placeholder="Pose une question sur ta journée…" maxlength="300" autocomplete="off"><button class="btn" type="submit">Demander</button></form>
+  </div>
+  <div class="grid3">
+    <div class="card"><h2>En direct</h2><div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Commande</th><th>Statut</th><th class="r">Total</th><th>Paiement</th></tr></thead><tbody id="live"></tbody></table></div></div>
+    <div class="stack">
+      <div class="card"><h2>Top des plats</h2><div class="bars" id="top"></div></div>
+      <div class="card"><h2>Moyens de paiement</h2><div class="bars" id="pay"></div></div>
+      <div class="card"><h2>Menu du jour</h2><div class="small" style="margin-bottom:8px">Marque un plat épuisé : il disparaît de la commande client.</div><div class="menuadm" id="madm"></div></div>
+    </div>
+  </div>
+  <p class="demo">Prix en FCFA. Les commandes sont gardées par jour.</p>
+</section>
+</main>
+<div class="bar" id="obar" hidden>
+  <input class="note" id="note" placeholder="Une précision ? (sans piment, bien cuit…)" maxlength="140">
+  <div class="pays" id="pays"></div>
+  <button class="btn lime" id="send" type="button">Valider · 0 F</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const SITE_URL='';
+const MENU=[
+ {id:"garba",name:"Garba",desc:"Attiéké et thon frit, piment, oignons",price:1500,cat:"Plats",c:"#d9a05b"},
+ {id:"attieke-poulet",name:"Attiéké poulet",desc:"Poulet braisé, attiéké, crudités",price:3500,cat:"Plats",c:"#9fcf9a"},
+ {id:"kedjenou-de-poulet",name:"Kedjenou de poulet",desc:"Mijoté en canari, servi avec riz",price:4000,cat:"Plats",c:"#f2c94c"},
+ {id:"sauce-graine",name:"Sauce graine",desc:"Avec foutou banane",price:3000,cat:"Plats",c:"#efe3b8"},
+ {id:"alloco",name:"Alloco",desc:"",price:1000,cat:"Accompagnements",c:"#bcd8e6"},
+ {id:"riz-blanc",name:"Riz blanc",desc:"",price:500,cat:"Accompagnements",c:"#c2406b"},
+ {id:"jus-de-gingembre",name:"Jus de gingembre",desc:"Maison, bien frais",price:1000,cat:"Boissons",c:"#8fc1b5"},
+ {id:"bissap",name:"Bissap",desc:"",price:1000,cat:"Boissons",c:"#f0a6c0"},
+ {id:"eau-minerale",name:"Eau minérale",desc:"50 cl",price:500,cat:"Boissons",c:"#e79a86"}];
+const BYID=Object.fromEntries(MENU.map(m=>[m.id,m]));
+const TABLES=12, PAYS=["Wave","Orange Money","Espèces"];
+const ST={nouvelle:'Reçue',preparation:'En préparation',prete:'Prête',servie:'Servie',annulee:'Annulée'};
+const STEP={nouvelle:1,preparation:2,prete:3,servie:4};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(+n||0).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:0}).replace(/[\u00a0\u202f]/g,' ')+" F";
+const CUR_LABEL="FCFA",CUR_SUFFIX="F";
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?"à l'instant":m<60?'il y a '+m+' min':'il y a '+Math.floor(m/60)+' h'};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ss={get(k,d){try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return ls.get('s:'+k,d)}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){ls.set('s:'+k,v)}}};
+
+/* ---------- Data: live db when available, this device otherwise ---------- */
+let orders=[],calls=[],soldOut={},mode='local',db=null;
+const LK="rqr-maquis-chez-tantie-rose-v1";
+function loadLocal(){const s=ls.get(LK,{});const d=today();orders=(s.orders||[]).filter(o=>o.day===d);calls=(s.calls||[]).filter(c=>c.day===d);soldOut=s.soldOut||{}}
+function saveLocal(){ls.set(LK,{orders,calls,soldOut})}
+const store={
+ async put(coll,id,data){if(mode==='live'){await db.collection(coll).doc(id).set(data)}else{const arr=coll==='orders'?orders:calls;const i=arr.findIndex(x=>x.id===id);i<0?arr.push(data):arr[i]=data;saveLocal();render()}},
+ async patch(coll,id,p){if(mode==='live'){await db.collection(coll).doc(id).update(p)}else{const arr=coll==='orders'?orders:calls;const o=arr.find(x=>x.id===id);if(o)Object.assign(o,p);saveLocal();render()}},
+ async setSoldOut(m){if(mode==='live'){await db.doc('config/menu').set({soldOut:m})}else{soldOut=m;saveLocal();render()}}
+};
+loadLocal();
+addEventListener('storage',e=>{if(e.key===LK&&mode==='local'){loadLocal();render()}});
+function setSync(){const s=$('sync');s.className='sync'+(mode==='live'?' live':'');s.lastElementChild.textContent=mode==='live'?'Synchronisé en direct':'Mode démo · cet appareil'}
+setSync();
+(async()=>{
+ try{
+  if(!window.claude||!claude.use)return;
+  const d=await claude.use('db'); if(!d)return;
+  db=d;const day=today();let first=true;
+  const go=()=>{if(first){first=false;mode='live';setSync()}};
+  db.collection('orders').where('day','==',day).onSnapshot(s=>{go();orders=s.docs.map(x=>({...x.data(),id:x.id}));render()},e=>console.warn(e));
+  db.collection('calls').where('day','==',day).onSnapshot(s=>{go();calls=s.docs.map(x=>({...x.data(),id:x.id}));render()},e=>console.warn(e));
+  db.doc('config/menu').onSnapshot(s=>{soldOut=s.exists?{...(s.data().soldOut||{})}:{};render()},e=>console.warn(e));
+ }catch(e){console.warn(e)}
+})();
+
+/* ---------- Routing ---------- */
+let view='qr',table=1;
+function route(){
+ const h=location.hash.slice(1);const m=h.match(/^table-(\d{1,2})$/);
+ if(m&&+m[1]>=1&&+m[1]<=TABLES){view='table';table=+m[1]}
+ else view=['qr','cuisine','patron'].includes(h)?h:'qr';
+ const client=view==='table'&&!ss.get('staff',false)&&!!h;
+ $('nav').style.display=client?'none':'';
+ for(const a of $('nav').children)a.classList.toggle('on',a.dataset.v===view);
+ for(const v of ['qr','table','cuisine','patron'])$('v-'+v).hidden=v!==view;
+ $('obar').hidden=view!=='table';
+ render();
+}
+$('nav').addEventListener('click',()=>ss.set('staff',true));
+addEventListener('hashchange',route);
+
+/* ---------- QR codes ---------- */
+const baseUrl=()=>($('base').value.trim()||SITE_URL||location.href).split('#')[0];
+$('base').value=ls.get(LK+':base','')||SITE_URL;
+let qrKey='';
+function renderQR(){
+ const b=baseUrl();if(qrKey===b)return;qrKey=b;
+ const g=$('qrgrid');g.innerHTML='';
+ for(let n=1;n<=TABLES;n++){
+  const url=b+'#table-'+n;const c=document.createElement('div');c.className='card qr';
+  c.innerHTML=`<div class="code"></div><b>Table ${n}</b><span class="small">Scanne pour commander</span><div class="row"><button class="btn ghost" type="button" data-copy="${esc(url)}">Copier le lien</button><a class="btn ghost" href="#table-${n}" style="text-decoration:none">Tester</a></div>`;
+  g.appendChild(c);
+  const el=c.querySelector('.code');
+  if(window.QRCode){try{new QRCode(el,{text:url,width:132,height:132,colorDark:'#121411',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR indisponible'}}else el.textContent='QR indisponible';
+ }
+}
+$('base').addEventListener('change',()=>{ls.set(LK+':base',$('base').value.trim());renderQR()});
+$('baseReset').addEventListener('click',()=>{$('base').value=SITE_URL;ls.set(LK+':base','');renderQR()});
+$('qrgrid').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copié !'}catch(_){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier le lien',1500)});
+
+/* ---------- Client menu ---------- */
+let pay=ss.get('pay',PAYS[0]);if(!PAYS.includes(pay))pay=PAYS[0];
+const cart=()=>ss.get('cart-'+table,{});
+const setCart=c=>ss.set('cart-'+table,c);
+function renderClient(){
+ $('tnum').textContent=table;
+ const c=cart();let html='',cat='';
+ for(const m of MENU){
+  if(m.cat!==cat){cat=m.cat;html+=(html?'</div>':'')+`<div class="cat">${esc(cat)}</div><div class="items">`}
+  const q=c[m.id]||0,out=!!soldOut[m.id];
+  html+=`<div class="card item${out?' out':''}"><div class="sw" style="background:${m.c}"></div><div><h3>${esc(m.name)}</h3><p>${out?'Épuisé pour aujourd’hui':esc(m.desc)}</p><div class="num" style="font-weight:800;margin-top:4px">${fmt(m.price)}</div></div>
+  <div class="qty">${q?`<button type="button" data-d="-1" data-id="${m.id}" aria-label="Retirer">−</button><span>${q}</span>`:''}<button class="add" type="button" data-d="1" data-id="${m.id}" aria-label="Ajouter ${esc(m.name)}" ${out?'disabled':''}>+</button></div></div>`;
+ }
+ $('menu').innerHTML=html+'</div>';
+ $('pays').innerHTML=PAYS.map(p=>`<button type="button" class="${p===pay?'on':''}" data-p="${p}">${p}</button>`).join('');
+ const tot=Object.entries(c).reduce((s,[id,q])=>s+(BYID[id]&&!soldOut[id]?BYID[id].price*q:0),0);
+ $('send').textContent=tot?'Valider · '+fmt(tot):'Choisis un plat';$('send').disabled=!tot;
+ const mine=ss.get('mine',[]);
+ const mo=orders.filter(o=>mine.includes(o.id)&&o.table===table).sort((a,b)=>b.createdAt-a.createdAt);
+ $('track').innerHTML=mo.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Commande envoyée · ${esc(ago(o.createdAt))}</b><span class="chip ${o.status==='prete'?'lime':''}">${esc(ST[o.status]||o.status)}</span></div>
+ <div class="steps">${[1,2,3,4].map(i=>`<i class="${(STEP[o.status]||0)>=i?'on':''}"></i>`).join('')}</div>
+ <div class="small">${(o.items||[]).map(i=>esc(i.qty+' × '+i.name)).join(' · ')} — <span class="num">${esc(fmt(o.total))}</span> · ${esc(o.pay)}</div></div>`).join('');
+}
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const c=cart();const id=b.dataset.id;c[id]=Math.max(0,(c[id]||0)+ +b.dataset.d);if(!c[id])delete c[id];setCart(c);renderClient()});
+$('pays').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;pay=b.dataset.p;ss.set('pay',pay);renderClient()});
+$('send').addEventListener('click',async()=>{
+ const c=cart();const items=Object.entries(c).filter(([id])=>BYID[id]&&!soldOut[id]).map(([id,qty])=>({id,name:BYID[id].name,qty,price:BYID[id].price}));
+ if(!items.length)return;
+ const o={id:uid(),table,items,total:items.reduce((s,i)=>s+i.qty*i.price,0),pay,note:$('note').value.trim().slice(0,140),status:'nouvelle',paid:false,createdAt:Date.now(),day:today()};
+ $('send').disabled=true;$('send').textContent='Envoi…';
+ try{await store.put('orders',o.id,o);ss.set('mine',[...ss.get('mine',[]),o.id]);setCart({});$('note').value='';renderClient();$('track').scrollIntoView({behavior:'smooth',block:'start'})}
+ catch(e){$('send').disabled=false;$('send').textContent='Échec, réessaie'}
+});
+$('callBtn').addEventListener('click',async()=>{
+ const c={id:uid(),table,at:Date.now(),day:today(),done:false};
+ try{await store.put('calls',c.id,c);$('callMsg').textContent='Le serveur arrive.'}catch(e){$('callMsg').textContent='Échec, réessaie.'}
+});
+
+/* ---------- Kitchen ---------- */
+let sound=false,seen=null,actx=null;
+$('soundBtn').addEventListener('click',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();sound=!sound;$('soundBtn').textContent=sound?'Son activé':'Activer le son';if(sound)beep()}catch(e){$('soundBtn').textContent='Son indisponible'}});
+function beep(){if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.5);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.5)}
+const NEXT={nouvelle:['preparation','Lancer'],preparation:['prete','Prête'],prete:['servie','Servie']};
+function ticket(o,fresh){
+ const n=NEXT[o.status];
+ return `<div class="card ticket ${o.status}${fresh?' fresh':''}"><div class="tt"><b>Table ${esc(o.table)}</b><span class="small">${esc(ago(o.createdAt))}</span></div>
+ <ul>${(o.items||[]).map(i=>`<li>${esc(i.qty)} × ${esc(i.name)}</li>`).join('')}</ul>
+ ${o.note?`<div class="nt">${esc(o.note)}</div>`:''}
+ <div class="acts">${o.status==='nouvelle'?`<button class="btn ghost" type="button" data-s="annulee" data-o="${esc(o.id)}">Annuler</button>`:''}<button class="btn ${o.status==='prete'?'':'lime'}" type="button" data-s="${n[0]}" data-o="${esc(o.id)}">${n[1]}</button></div></div>`;
+}
+function renderKitchen(){
+ const ids=new Set(orders.map(o=>o.id));
+ const fresh=seen?orders.filter(o=>!seen.has(o.id)&&o.status==='nouvelle'):[];
+ if(fresh.length&&sound)beep();
+ seen=ids;const fr=new Set(fresh.map(o=>o.id));
+ const by=s=>orders.filter(o=>o.status===s).sort((a,b)=>a.createdAt-b.createdAt);
+ for(const [k,s,msg] of [['n','nouvelle','Aucune nouvelle commande'],['p','preparation','Rien sur le feu'],['r','prete','Rien à servir']]){
+  const l=by(s);$('c-'+k).textContent=l.length;$('k-'+k).innerHTML=l.length?l.map(o=>ticket(o,fr.has(o.id))).join(''):`<div class="empty">${msg}</div>`;
+ }
+ const open=calls.filter(c=>!c.done).sort((a,b)=>a.at-b.at);
+ $('calls').innerHTML=open.map(c=>`<div class="callc">Table ${esc(c.table)} appelle · ${esc(ago(c.at))}<button type="button" data-call="${esc(c.id)}">Vu</button></div>`).join('');
+}
+$('v-cuisine').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-o]');if(b){b.disabled=true;store.patch('orders',b.dataset.o,{status:b.dataset.s,['at_'+b.dataset.s]:Date.now()}).catch(()=>b.disabled=false);return}
+ const c=e.target.closest('button[data-call]');if(c){c.disabled=true;store.patch('calls',c.dataset.call,{done:true}).catch(()=>c.disabled=false)}
+});
+
+/* ---------- Owner ---------- */
+function renderOwner(){
+ const ok=orders.filter(o=>o.status!=='annulee');
+ const ca=ok.reduce((s,o)=>s+(+o.total||0),0),enc=ok.filter(o=>o.paid).reduce((s,o)=>s+(+o.total||0),0);
+ $('ca').textContent=fmt(ca);$('k-enc').textContent=fmt(enc);$('k-cmd').textContent=ok.length;$('k-moy').textContent=fmt(ok.length?ca/ok.length:0);
+ $('psub').textContent=ok.length?`${ok.length} commande${ok.length>1?'s':''} aujourd’hui, ${fmt(ca-enc)} restent à encaisser.`:'Aucune commande pour l’instant aujourd’hui. Scanne un QR code pour tester.';
+ const hrs=Array(24).fill(0);ok.forEach(o=>hrs[new Date(o.createdAt).getHours()]+= +o.total||0);
+ const sl=hrs.slice(10,24),mx=Math.max(...sl,1);
+ $('spark').innerHTML=sl.map((v,i)=>`<i title="${10+i} h · ${fmt(v)}" style="height:${Math.max(3,v/mx*100)}%"></i>`).join('');
+ const recent=[...orders].sort((a,b)=>b.createdAt-a.createdAt).slice(0,12);
+ $('live').innerHTML=recent.length?recent.map(o=>`<tr><td><b>Table ${esc(o.table)}</b><div class="small">${esc(ago(o.createdAt))}</div></td><td>${(o.items||[]).map(i=>esc(i.qty+' × '+i.name)).join(', ')}</td><td><span class="chip ${o.status==='prete'?'lime':o.status==='nouvelle'?'dark':''}">${esc(ST[o.status]||o.status)}</span></td><td class="r num"><b>${esc(fmt(o.total))}</b></td><td>${o.status==='annulee'?'<span class="small">—</span>':`<button type="button" class="tog${o.paid?' on':''}" data-paid="${esc(o.id)}">${o.paid?'Payé':'À encaisser'}</button><div class="small">${esc(o.pay)}</div>`}</td></tr>`).join(''):`<tr><td colspan="5" class="small">Les commandes s'afficheront ici.</td></tr>`;
+ const cnt={};ok.forEach(o=>(o.items||[]).forEach(i=>{cnt[i.name]=(cnt[i.name]||0)+(+i.qty||0)}));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=top[0]?.[1]||1;
+ $('top').innerHTML=top.length?top.map(([n,q])=>`<div><div class="l"><span>${esc(n)}</span><span class="num">${q}</span></div><div class="t"><i style="width:${q/tm*100}%"></i></div></div>`).join(''):'<div class="small">Pas encore de ventes.</div>';
+ const ps=PAYS.map(p=>[p,ok.filter(o=>o.pay===p).reduce((s,o)=>s+(+o.total||0),0)]);
+ $('pay').innerHTML=ps.map(([p,v])=>`<div><div class="l"><span>${p}</span><span class="num">${fmt(v)}</span></div><div class="t"><i style="width:${ca?v/ca*100:0}%"></i></div></div>`).join('');
+ $('madm').innerHTML=MENU.map(m=>`<div><span>${esc(m.name)} <span class="small num">${fmt(m.price)}</span></span><button type="button" class="tog${soldOut[m.id]?'':' on'}" data-so="${m.id}">${soldOut[m.id]?'Épuisé':'Disponible'}</button></div>`).join('');
+ drawMap();
+}
+$('v-patron').addEventListener('click',e=>{
+ const p=e.target.closest('button[data-paid]');if(p){const o=orders.find(x=>x.id===p.dataset.paid);if(o){p.disabled=true;store.patch('orders',o.id,{paid:!o.paid}).catch(()=>p.disabled=false)}return}
+ const s=e.target.closest('button[data-so]');if(s){const m={...soldOut};m[s.dataset.so]?delete m[s.dataset.so]:m[s.dataset.so]=true;store.setSoldOut(m)}
+});
+const svg=$('map');
+function drawMap(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const st={};orders.forEach(o=>{if(['nouvelle','preparation','prete'].includes(o.status)){const r=o.status==='prete'?'r':'a';if(st[o.table]!=='r')st[o.table]=r}});
+ const cols=5,rows=Math.max(1,Math.ceil(TABLES/5)),px=26,ty=74,kx=W/2,kw=124;
+ const pos=n=>{const i=n-1;return[px+((i%cols)+.5)*(W-2*px)/cols,ty+(Math.floor(i/cols)+.5)*(H-ty-10)/rows]};
+ let s='';
+ for(let n=1;n<=TABLES;n++)if(st[n]){const[x,y]=pos(n);s+=`<line x1="${kx}" y1="40" x2="${x}" y2="${y}"/>`}
+ s+=`<rect class="k" x="${kx-kw/2}" y="8" width="${kw}" height="34" rx="10"/><text class="kt" x="${kx}" y="30" text-anchor="middle">Cuisine</text>`;
+ const r=W<420?11:14;
+ for(let n=1;n<=TABLES;n++){const[x,y]=pos(n);const c=st[n]||'';s+=`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/><text class="n ${c}" x="${x}" y="${y+4}" text-anchor="middle">${n}</text>`}
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawMap);ro.observe(svg);
+
+/* ---------- AI agents (Claude via the sample capability) ---------- */
+let sample=null;
+(async()=>{try{if(!window.claude||!claude.use)return;const s=await claude.use('sample');if(!s)return;sample=s;$('ai-c').hidden=false;$('ai-p').hidden=false}catch(e){}})();
+const menuData=()=>MENU.map(m=>({id:m.id,nom:m.name,prix:m.price,categorie:m.cat,description:m.desc,disponible:!soldOut[m.id]}));
+const cartData=()=>{const c=cart();const l=Object.entries(c).filter(([id])=>BYID[id]).map(([id,q])=>({id,nom:BYID[id].name,quantite:q,sous_total:q*BYID[id].price}));return{articles:l,total:l.reduce((s,i)=>s+i.sous_total,0),paiement:pay,note:$('note').value}};
+const CLIENT_TOOLS=[
+ {name:'voir_menu',description:'Liste les plats avec prix ('+CUR_LABEL+') et disponibilité.',execute:()=>menuData()},
+ {name:'voir_panier',description:'Montre le panier actuel du client, le total, le moyen de paiement et la note.',execute:()=>cartData()},
+ {name:'modifier_panier',description:'Fixe la quantité d’un plat dans le panier (0 pour le retirer).',inputSchema:{type:'object',properties:{id:{type:'string',description:'id du plat, venant de voir_menu'},quantite:{type:'integer',minimum:0,maximum:20}},required:['id','quantite']},
+  execute:({id,quantite})=>{if(!BYID[id])throw new Error('Plat inconnu : '+id);if(soldOut[id]&&quantite>0)throw new Error(BYID[id].name+' est épuisé');const c=cart();const q=Math.max(0,Math.min(20,quantite|0));q?c[id]=q:delete c[id];setCart(c);renderClient();return cartData()}},
+ {name:'choisir_paiement',description:'Choisit le moyen de paiement.',inputSchema:{type:'object',properties:{mode:{type:'string',enum:PAYS}},required:['mode']},execute:({mode})=>{if(!PAYS.includes(mode))throw new Error('Mode inconnu');pay=mode;ss.set('pay',pay);renderClient();return{paiement:pay}}},
+ {name:'ajouter_note',description:'Écrit une précision pour la cuisine (allergies, cuisson, sans piment…).',inputSchema:{type:'object',properties:{texte:{type:'string',maxLength:140}},required:['texte']},execute:({texte})=>{$('note').value=String(texte).slice(0,140);return{note:$('note').value}}},
+ {name:'appeler_serveur',description:'Appelle un serveur humain à la table.',execute:async()=>{const c={id:uid(),table,at:Date.now(),day:today(),done:false};await store.put('calls',c.id,c);$('callMsg').textContent='Le serveur arrive.';return{ok:true}}}];
+const clientSys=()=>`Tu es le serveur du restaurant « ${$('rname').textContent} », à la table ${table}. Tu parles français, chaleureux et bref (2 à 3 phrases), sans emoji. Utilise voir_menu avant de proposer ou d'ajouter un plat ; n'invente jamais un plat ou un prix. Quand le client demande des plats, ajoute-les avec modifier_panier (quantité totale voulue), note ses précisions avec ajouter_note, puis récapitule le panier avec le total en ${CUR_LABEL}. Tu ne peux pas envoyer la commande toi-même : dis-lui d'appuyer sur le bouton vert « Valider » en bas. Si un plat est épuisé, propose une alternative. Pour un problème que tu ne peux pas régler, propose appeler_serveur.`;
+function dayStats(){
+ const ok=orders.filter(o=>o.status!=='annulee');const ca=ok.reduce((s,o)=>s+(+o.total||0),0);
+ const plats={};ok.forEach(o=>(o.items||[]).forEach(i=>{plats[i.name]=(plats[i.name]||0)+(+i.qty||0)}));
+ const pays={};ok.forEach(o=>{pays[o.pay]=(pays[o.pay]||0)+(+o.total||0)});
+ const heures={};ok.forEach(o=>{const h=new Date(o.createdAt).getHours()+'h';heures[h]=(heures[h]||0)+(+o.total||0)});
+ const prep=ok.filter(o=>o.at_prete).map(o=>(o.at_prete-o.createdAt)/60000);
+ const enCours=orders.filter(o=>['nouvelle','preparation','prete'].includes(o.status)).map(o=>({table:o.table,statut:ST[o.status],attente_min:Math.round((Date.now()-o.createdAt)/60000)}));
+ return{heure_actuelle:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),chiffre_du_jour:ca,encaisse:ok.filter(o=>o.paid).reduce((s,o)=>s+(+o.total||0),0),commandes:ok.length,annulees:orders.length-ok.length,quantites_par_plat:plats,ventes_par_paiement:pays,ventes_par_heure:heures,temps_preparation_moyen_min:prep.length?Math.round(prep.reduce((a,b)=>a+b,0)/prep.length):null,commandes_en_cours:enCours,appels_serveur_en_attente:calls.filter(c=>!c.done).map(c=>c.table),plats_epuises:Object.keys(soldOut).map(id=>BYID[id]?.name||id)};
+}
+const OWNER_TOOLS=[
+ {name:'stats_du_jour',description:'Chiffres de la journée : CA, encaissé, commandes, ventes par plat, par paiement, par heure, temps de préparation, commandes en cours, appels serveur.',execute:()=>dayStats()},
+ {name:'commandes_non_payees',description:'Liste les commandes servies ou en cours qui ne sont pas encore encaissées.',execute:()=>orders.filter(o=>o.status!=='annulee'&&!o.paid).map(o=>({table:o.table,total:o.total,paiement:o.pay,statut:ST[o.status],il_y_a_min:Math.round((Date.now()-o.createdAt)/60000)}))},
+ {name:'voir_menu',description:'Liste les plats, prix et disponibilité.',execute:()=>menuData()},
+ {name:'marquer_epuise',description:'Marque un plat épuisé (epuise=true) ou de nouveau disponible (false). Ne le fais que si le patron le demande.',inputSchema:{type:'object',properties:{id:{type:'string'},epuise:{type:'boolean'}},required:['id','epuise']},execute:async({id,epuise})=>{if(!BYID[id])throw new Error('Plat inconnu : '+id);const m={...soldOut};epuise?m[id]=true:delete m[id];await store.setSoldOut(m);return{plat:BYID[id].name,epuise}}}];
+const ownerSys=()=>`Tu es l'assistant du patron du restaurant « ${$('rname').textContent} ». Réponds en français, concret et court (5 lignes maximum, listes à tirets si utile), sans emoji. Appuie-toi uniquement sur les outils : n'invente aucun chiffre. Montants en ${CUR_LABEL} avec « ${CUR_SUFFIX} ». Termine par une action concrète quand c'est pertinent. Ne modifie le menu (marquer_epuise) que sur demande explicite.`;
+const hist={c:[],p:[]};
+function bubble(log,cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$(log).appendChild(d);$(log).scrollTop=1e9;return d}
+async function ask(k,text){
+ text=String(text||'').trim();if(!text||!sample)return;
+ const form=$('ask-'+k),btn=form.querySelector('button');if(btn.disabled)return;btn.disabled=true;
+ const h=hist[k];h.push({role:'user',content:text});bubble('log-'+k,'me',text);const bot=bubble('log-'+k,'bot','…');
+ while(h.length>14||h[0].role!=='user')h.shift();
+ const sys=k==='c'?clientSys():ownerSys();
+ const msgs=h.map((m,i)=>i===0?{role:'user',content:sys+'\n\n---\n\n'+m.content}:m);
+ try{const r=await sample(msgs,{tools:k==='c'?CLIENT_TOOLS:OWNER_TOOLS,cache:false,modelTier:k==='c'?'quick':'default',onText:({text})=>{bot.textContent=text;$('log-'+k).scrollTop=1e9}});
+  bot.textContent=r.text||'(pas de réponse)';h.push({role:'assistant',content:bot.textContent});
+ }catch(e){h.pop();bot.textContent=e&&e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant.':e&&e.code==='not_granted'?'L\u2019assistant n\u2019est pas autorisé sur cet appareil.':'Désolé, je n\u2019ai pas pu répondre.';if(e&&e.code==='not_granted'){$('ai-c').hidden=true;$('ai-p').hidden=true}}
+ btn.disabled=false;
+}
+for(const k of ['c','p'])$('ask-'+k).addEventListener('submit',e=>{e.preventDefault();const i=$('in-'+k);const t=i.value;i.value='';ask(k,t)});
+$('qp').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask('p',b.textContent)});
+
+function render(){
+ if(view==='qr')renderQR();else if(view==='table')renderClient();else if(view==='cuisine')renderKitchen();else renderOwner();
+ if(view!=='cuisine')seen=new Set(orders.map(o=>o.id));
+}
+setInterval(()=>{if(view!=='qr')render()},30000);
+route();
+}
+</script>
+</body>
+</html>

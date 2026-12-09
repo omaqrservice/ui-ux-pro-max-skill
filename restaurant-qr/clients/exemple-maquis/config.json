@@ -1,0 +1,18 @@
+{
+  "restaurant": "Maquis Chez Tantie Rose",
+  "tables": 12,
+  "currency": { "label": "FCFA", "suffix": "F", "decimals": 0 },
+  "payments": ["Wave", "Orange Money", "Espèces"],
+  "accent": "#ff9f43",
+  "menu": [
+    { "name": "Garba", "price": 1500, "category": "Plats", "description": "Attiéké et thon frit, piment, oignons" },
+    { "name": "Attiéké poulet", "price": 3500, "category": "Plats", "description": "Poulet braisé, attiéké, crudités" },
+    { "name": "Kedjenou de poulet", "price": 4000, "category": "Plats", "description": "Mijoté en canari, servi avec riz" },
+    { "name": "Sauce graine", "price": 3000, "category": "Plats", "description": "Avec foutou banane" },
+    { "name": "Alloco", "price": 1000, "category": "Accompagnements" },
+    { "name": "Riz blanc", "price": 500, "category": "Accompagnements" },
+    { "name": "Jus de gingembre", "price": 1000, "category": "Boissons", "description": "Maison, bien frais" },
+    { "name": "Bissap", "price": 1000, "category": "Boissons" },
+    { "name": "Eau minérale", "price": 500, "category": "Boissons", "description": "50 cl" }
+  ]
+}
