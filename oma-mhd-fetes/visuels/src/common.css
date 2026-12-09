@@ -1,0 +1,53 @@
+/* Oma MHD — campagne des fêtes 2026 — styles communs des visuels réseaux sociaux */
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin.woff2) format('woff2');font-weight:200 800;font-style:normal}
+:root{
+  --nuit:#0f130e;--nuit2:#1a2016;--lime:#c8f03c;--blanc:#f4f6ee;--gris:#eceee8;--encre:#121411;--or:#f2d27a;
+  --mute:#9aa092;--line:#2a3224;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--nuit);font-family:Manrope,system-ui,sans-serif;color:var(--blanc);-webkit-font-smoothing:antialiased}
+#stage{position:relative;overflow:hidden;background:
+  radial-gradient(900px 620px at 50% -8%,#c8f03c12 0%,transparent 70%),
+  radial-gradient(1000px 700px at 50% 112%,#c8f03c1c 0%,transparent 68%),
+  var(--nuit)}
+.abs{position:absolute}
+#decor{position:absolute;inset:0;pointer-events:none}
+#decor.front{z-index:5}
+
+/* Typo */
+.h{font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.hl{display:inline-block;background:var(--lime);color:var(--encre);border-radius:.16em;padding:0 .14em;line-height:1.08}
+.lime{color:var(--lime)}
+.lead{font-weight:500;letter-spacing:-.01em;line-height:1.35;color:#d9ddd1}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:28px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.kicker::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--lime)}
+
+/* Logo */
+.logo{font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--blanc);white-space:nowrap}
+.logo b{color:var(--lime);font-weight:800}
+.base{font-weight:700;font-size:24px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+
+/* Pastilles */
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font-weight:800;padding:16px 30px;font-size:30px;letter-spacing:-.01em;white-space:nowrap}
+.pill.l{background:var(--lime);color:var(--encre)}
+.pill.w{background:var(--blanc);color:var(--encre)}
+.pill.d{background:var(--nuit2);color:var(--blanc);border:2px solid var(--line)}
+.pill .dot{width:12px;height:12px;border-radius:50%;background:currentColor}
+
+/* Cartes */
+.card{background:#fff;color:var(--encre);border-radius:44px;box-shadow:0 2px 0 #0000000a,0 50px 90px -40px #000000cc}
+.ncard{background:var(--nuit2);border:2px solid var(--line);border-radius:40px}
+.photo{border-radius:36px;overflow:hidden;border:10px solid #fff;background:#ddd;box-shadow:0 50px 90px -40px #000000d0}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Barre de pagination carrousel */
+.pager{display:flex;gap:10px}
+.pager i{width:12px;height:12px;border-radius:6px;background:#ffffff2e}
+.pager i.on{width:40px;background:var(--lime)}
+
+/* Métiers */
+.met{display:flex;align-items:center;gap:26px}
+.met .ic{flex:none;width:84px;height:84px;border-radius:26px;background:var(--lime);display:grid;place-items:center}
+.met .ic svg{width:44px;height:44px}
+.met .n{font-weight:700;font-size:22px;color:var(--mute);letter-spacing:.06em}
+.met .t{font-weight:800;font-size:40px;letter-spacing:-.02em;line-height:1.1}

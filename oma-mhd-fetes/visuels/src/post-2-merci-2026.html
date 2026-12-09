@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Post 2 — Merci pour 2026</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1080px}
+.top{position:absolute;left:80px;top:96px;width:760px}
+.title{font-size:116px;margin-top:26px}
+.lead{font-size:36px;margin-top:26px}
+.grid{position:absolute;left:80px;right:80px;top:532px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cell{padding:28px 30px 30px;display:flex;flex-direction:column;gap:22px;min-height:172px}
+.cell .row1{display:flex;justify-content:space-between;align-items:flex-start}
+.cell .ic{width:68px;height:68px;border-radius:22px;background:var(--lime);display:grid;place-items:center}
+.cell .ic svg{width:36px;height:36px}
+.cell .n{font-weight:700;font-size:22px;letter-spacing:.08em;color:var(--mute)}
+.cell .t{font-weight:800;font-size:33px;letter-spacing:-.02em;line-height:1.1}
+.foot{position:absolute;left:80px;right:80px;bottom:80px;display:flex;justify-content:space-between;align-items:flex-end}
+.foot .logo{font-size:46px}
+.foot .base{margin-top:12px}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="top">
+    <div class="kicker" data-avoid>Bilan de l’année</div>
+    <div class="h title" data-avoid>Merci pour<br><span class="hl">2026.</span></div>
+    <div class="lead" data-avoid>Merci d’avoir créé avec nous cette année.</div>
+  </div>
+  <div class="grid" id="grid" data-avoid></div>
+  <div class="foot" data-avoid>
+    <div><div class="logo">Oma<b>.</b>MHD</div><div class="base">Développeur · Créateur digital</div></div>
+    <div class="pager"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+<script>
+document.getElementById('grid').innerHTML=METIERS.map(([k,t],i)=>`<div class="ncard cell"><div class="row1"><div class="ic">${ICONS[k]}</div><div class="n">0${i+1}</div></div><div class="t">${t}</div></div>`).join('');
+window.DECOR={
+  garlands:[{from:[560,-12],ctrl:[860,250],to:[1110,230],bulbs:9,pattern:['or','lime']}],
+  stars:[[930,410,24,'or'],[820,470,11,'lime'],[1000,520,9,'or']],
+  confetti:{seed:21,n:14,area:[600,250,460,260]},
+  dust:{seed:9,n:6,area:[620,280,440,230]}
+};
+</script>
+<script src="decor.js"></script>
+</body></html>

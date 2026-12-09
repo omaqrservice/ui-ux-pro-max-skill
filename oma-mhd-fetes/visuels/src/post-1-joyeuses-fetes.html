@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Post 1 — Joyeuses fêtes</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1080px}
+.center{position:absolute;left:80px;right:80px;top:262px;text-align:center}
+.title{font-size:180px;margin-top:30px}
+.title .hl{margin-top:14px;padding:0 .16em .02em}
+.lead{font-size:38px;margin-top:38px}
+.foot{position:absolute;left:80px;right:80px;bottom:80px;display:flex;justify-content:space-between;align-items:flex-end}
+.foot .logo{font-size:46px}
+.foot .base{margin-top:12px}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="center">
+    <div class="kicker" data-avoid>Fin d’année 2026</div>
+    <div class="h title" data-avoid>Joyeuses<br><span class="hl">fêtes</span></div>
+    <div class="lead" data-avoid>Merci d’avoir créé avec nous cette année.</div>
+  </div>
+  <div class="foot" data-avoid>
+    <div><div class="logo">Oma<b>.</b>MHD</div><div class="base">Développeur · Créateur digital</div></div>
+    <div class="pager"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+<script>
+window.DECOR={
+  garlands:[
+    {from:[-30,70],ctrl:[540,330],to:[1110,70],bulbs:17,pattern:['lime','or']},
+  ],
+  stars:[[985,420,26,'or'],[96,640,18,'lime'],[900,250,12,'or'],[170,290,10,'lime'],[985,760,13,'lime']],
+  confetti:{seed:11,n:24,area:[40,230,1000,700]},
+  dust:{seed:5,n:10,area:[40,230,1000,720]}
+};
+</script>
+<script src="decor.js"></script>
+</body></html>
