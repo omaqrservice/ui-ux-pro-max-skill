@@ -38,7 +38,7 @@ Envoie d'abord la vidéo, puis le message juste après (ou en légende).
 > Merci pour votre confiance et pour tout ce que nous avons créé ensemble cette année.
 > En 2027, je serai ravi de continuer à construire avec vous.
 
-Pense à ajouter le prénom de la personne au début (« Bonjour Awa, ») : un message personnel compte plus qu'un envoi groupé.
+Pense à ajouter le prénom de la personne au début (« Bonjour [prénom], ») : un message personnel compte plus qu'un envoi groupé.
 
 ## Conseils d'envoi
 
