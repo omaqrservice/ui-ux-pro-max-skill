@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Commande QR restaurant</title>
-<meta name="claude:search" content="Système de commande par QR code pour un restaurant de 20 tables. Chaque table a son QR code ; le client scanne, choisit ses plats et son mode de paiement, et la commande arrive en direct sur l'écran cuisine. Le patron suit le chiffre du jour, les plats les plus vendus et les tables actives. Interface claire, cartes blanches et accent vert citron, comme une application de caisse ou un menu digital.">
+<meta name="claude:search" content="Système de commande par QR code pour un restaurant de 20 tables. Chaque table a son QR code ; le client scanne, choisit ses plats et son mode de paiement, et la commande arrive en direct sur l'écran cuisine. Le patron suit le chiffre du jour, les plats les plus vendus et les tables actives. Un serveur IA prend la commande en conversation et un assistant IA résume la journée du patron. Interface claire, cartes blanches et accent vert citron, comme une application de caisse ou un menu digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -133,6 +133,15 @@ td.r,th.r{text-align:right}
 .stack{display:grid;gap:14px}
 .demo{font-size:13px;color:var(--mute);margin-top:22px}
 pre,.scroll{overflow-x:auto}
+.ai{margin-bottom:18px}
+.log{display:grid;gap:8px;max-height:300px;overflow-y:auto;margin-bottom:10px}
+.log:empty{display:none}
+.msg{padding:10px 14px;border-radius:16px;max-width:85%;white-space:pre-wrap;font-size:15px}
+.msg.me{justify-self:end;background:var(--lime);color:var(--limeink);border-bottom-right-radius:4px}
+.msg.bot{background:var(--soft);border-bottom-left-radius:4px}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);min-height:44px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 @media(max-width:900px){.cols{grid-template-columns:1fr}.hero,.grid3{grid-template-columns:1fr}}
 @media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.top{padding-block:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.ticket.fresh{animation:pop .6s ease}@keyframes pop{0%{transform:scale(.96);opacity:.3}100%{transform:none;opacity:1}}}
@@ -163,6 +172,11 @@ pre,.scroll{overflow-x:auto}
 
 <section id="v-table" hidden>
   <div class="thead"><div class="tbadge"><span class="small" style="color:inherit;opacity:.7">Table</span><b id="tnum">1</b></div><div><h1 style="font-size:30px">Bienvenue !</h1><div class="small">Choisis tes plats, valide : la cuisine reçoit ta commande tout de suite.</div></div></div>
+  <div class="card ai" id="ai-c" hidden>
+    <h2>Serveur IA <span class="small" style="font-weight:600">· dis-moi ce que tu veux, je remplis ta commande</span></h2>
+    <div class="log" id="log-c" aria-live="polite"><div class="msg bot">Bonsoir ! Dis-moi ce qui te ferait plaisir, par exemple : « deux poulets braisés et un bissap, sans piment ». Je peux aussi te conseiller.</div></div>
+    <form class="ask" id="ask-c"><input id="in-c" placeholder="Écris ta commande ou ta question…" maxlength="300" autocomplete="off"><button class="btn lime" type="submit">Envoyer</button></form>
+  </div>
   <div id="menu"></div>
   <div class="track" id="track"></div>
   <div class="call"><button class="btn ghost" id="callBtn" type="button">Appeler le serveur</button><span class="small" id="callMsg"></span></div>
@@ -190,6 +204,12 @@ pre,.scroll{overflow-x:auto}
       <div class="kpis"><div><b class="num" id="k-enc">0 F</b><span>Encaissé</span></div><div><b class="num" id="k-cmd">0</b><span>Commandes</span></div><div><b class="num" id="k-moy">0 F</b><span>Panier moyen</span></div></div>
     </div>
     <div class="card"><h2>La salle <span class="small" style="font-weight:600">· tables reliées à la cuisine</span></h2><div class="fig map"><svg id="map" role="img" aria-label="Plan de salle"></svg></div></div>
+  </div>
+  <div class="card ai" id="ai-p" hidden style="margin-bottom:14px">
+    <h2>Assistant du patron <span class="small" style="font-weight:600">· il lit les commandes du jour</span></h2>
+    <div class="qchips" id="qp"><button type="button" class="tog">Résume ma journée</button><button type="button" class="tog">Quel plat mettre en avant ce soir ?</button><button type="button" class="tog">Qui n'a pas encore payé ?</button><button type="button" class="tog">La cuisine est-elle en retard ?</button></div>
+    <div class="log" id="log-p" aria-live="polite"></div>
+    <form class="ask" id="ask-p"><input id="in-p" placeholder="Pose une question sur ta journée…" maxlength="300" autocomplete="off"><button class="btn" type="submit">Demander</button></form>
   </div>
   <div class="grid3">
     <div class="card"><h2>En direct</h2><div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Commande</th><th>Statut</th><th class="r">Total</th><th>Paiement</th></tr></thead><tbody id="live"></tbody></table></div></div>
@@ -398,6 +418,52 @@ function drawMap(){
  svg.innerHTML=s;
 }
 const ro=new ResizeObserver(drawMap);ro.observe(svg);
+
+/* ---------- AI agents (Claude via the sample capability) ---------- */
+let sample=null;
+(async()=>{try{if(!window.claude||!claude.use)return;const s=await claude.use('sample');if(!s)return;sample=s;$('ai-c').hidden=false;$('ai-p').hidden=false}catch(e){}})();
+const menuData=()=>MENU.map(m=>({id:m.id,nom:m.name,prix:m.price,categorie:m.cat,description:m.desc,disponible:!soldOut[m.id]}));
+const cartData=()=>{const c=cart();const l=Object.entries(c).filter(([id])=>BYID[id]).map(([id,q])=>({id,nom:BYID[id].name,quantite:q,sous_total:q*BYID[id].price}));return{articles:l,total:l.reduce((s,i)=>s+i.sous_total,0),paiement:pay,note:$('note').value}};
+const CLIENT_TOOLS=[
+ {name:'voir_menu',description:'Liste les plats avec prix (FCFA) et disponibilité.',execute:()=>menuData()},
+ {name:'voir_panier',description:'Montre le panier actuel du client, le total, le moyen de paiement et la note.',execute:()=>cartData()},
+ {name:'modifier_panier',description:'Fixe la quantité d’un plat dans le panier (0 pour le retirer).',inputSchema:{type:'object',properties:{id:{type:'string',description:'id du plat, venant de voir_menu'},quantite:{type:'integer',minimum:0,maximum:20}},required:['id','quantite']},
+  execute:({id,quantite})=>{if(!BYID[id])throw new Error('Plat inconnu : '+id);if(soldOut[id]&&quantite>0)throw new Error(BYID[id].name+' est épuisé');const c=cart();const q=Math.max(0,Math.min(20,quantite|0));q?c[id]=q:delete c[id];setCart(c);renderClient();return cartData()}},
+ {name:'choisir_paiement',description:'Choisit le moyen de paiement.',inputSchema:{type:'object',properties:{mode:{type:'string',enum:PAYS}},required:['mode']},execute:({mode})=>{if(!PAYS.includes(mode))throw new Error('Mode inconnu');pay=mode;ss.set('pay',pay);renderClient();return{paiement:pay}}},
+ {name:'ajouter_note',description:'Écrit une précision pour la cuisine (allergies, cuisson, sans piment…).',inputSchema:{type:'object',properties:{texte:{type:'string',maxLength:140}},required:['texte']},execute:({texte})=>{$('note').value=String(texte).slice(0,140);return{note:$('note').value}}},
+ {name:'appeler_serveur',description:'Appelle un serveur humain à la table.',execute:async()=>{const c={id:uid(),table,at:Date.now(),day:today(),done:false};await store.put('calls',c.id,c);$('callMsg').textContent='Le serveur arrive.';return{ok:true}}}];
+const clientSys=()=>`Tu es le serveur du restaurant « ${$('rname').textContent} », à la table ${table}. Tu parles français, chaleureux et bref (2 à 3 phrases), sans emoji. Utilise voir_menu avant de proposer ou d'ajouter un plat ; n'invente jamais un plat ou un prix. Quand le client demande des plats, ajoute-les avec modifier_panier (quantité totale voulue), note ses précisions avec ajouter_note, puis récapitule le panier avec le total en FCFA. Tu ne peux pas envoyer la commande toi-même : dis-lui d'appuyer sur le bouton vert « Valider » en bas. Si un plat est épuisé, propose une alternative. Pour un problème que tu ne peux pas régler, propose appeler_serveur.`;
+function dayStats(){
+ const ok=orders.filter(o=>o.status!=='annulee');const ca=ok.reduce((s,o)=>s+(+o.total||0),0);
+ const plats={};ok.forEach(o=>(o.items||[]).forEach(i=>{plats[i.name]=(plats[i.name]||0)+(+i.qty||0)}));
+ const pays={};ok.forEach(o=>{pays[o.pay]=(pays[o.pay]||0)+(+o.total||0)});
+ const heures={};ok.forEach(o=>{const h=new Date(o.createdAt).getHours()+'h';heures[h]=(heures[h]||0)+(+o.total||0)});
+ const prep=ok.filter(o=>o.at_prete).map(o=>(o.at_prete-o.createdAt)/60000);
+ const enCours=orders.filter(o=>['nouvelle','preparation','prete'].includes(o.status)).map(o=>({table:o.table,statut:ST[o.status],attente_min:Math.round((Date.now()-o.createdAt)/60000)}));
+ return{heure_actuelle:new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),chiffre_du_jour:ca,encaisse:ok.filter(o=>o.paid).reduce((s,o)=>s+(+o.total||0),0),commandes:ok.length,annulees:orders.length-ok.length,quantites_par_plat:plats,ventes_par_paiement:pays,ventes_par_heure:heures,temps_preparation_moyen_min:prep.length?Math.round(prep.reduce((a,b)=>a+b,0)/prep.length):null,commandes_en_cours:enCours,appels_serveur_en_attente:calls.filter(c=>!c.done).map(c=>c.table),plats_epuises:Object.keys(soldOut).map(id=>BYID[id]?.name||id)};
+}
+const OWNER_TOOLS=[
+ {name:'stats_du_jour',description:'Chiffres de la journée : CA, encaissé, commandes, ventes par plat, par paiement, par heure, temps de préparation, commandes en cours, appels serveur.',execute:()=>dayStats()},
+ {name:'commandes_non_payees',description:'Liste les commandes servies ou en cours qui ne sont pas encore encaissées.',execute:()=>orders.filter(o=>o.status!=='annulee'&&!o.paid).map(o=>({table:o.table,total:o.total,paiement:o.pay,statut:ST[o.status],il_y_a_min:Math.round((Date.now()-o.createdAt)/60000)}))},
+ {name:'voir_menu',description:'Liste les plats, prix et disponibilité.',execute:()=>menuData()},
+ {name:'marquer_epuise',description:'Marque un plat épuisé (epuise=true) ou de nouveau disponible (false). Ne le fais que si le patron le demande.',inputSchema:{type:'object',properties:{id:{type:'string'},epuise:{type:'boolean'}},required:['id','epuise']},execute:async({id,epuise})=>{if(!BYID[id])throw new Error('Plat inconnu : '+id);const m={...soldOut};epuise?m[id]=true:delete m[id];await store.setSoldOut(m);return{plat:BYID[id].name,epuise}}}];
+const ownerSys=()=>`Tu es l'assistant du patron du restaurant « ${$('rname').textContent} ». Réponds en français, concret et court (5 lignes maximum, listes à tirets si utile), sans emoji. Appuie-toi uniquement sur les outils : n'invente aucun chiffre. Montants en FCFA avec « F ». Termine par une action concrète quand c'est pertinent. Ne modifie le menu (marquer_epuise) que sur demande explicite.`;
+const hist={c:[],p:[]};
+function bubble(log,cls,text){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$(log).appendChild(d);$(log).scrollTop=1e9;return d}
+async function ask(k,text){
+ text=String(text||'').trim();if(!text||!sample)return;
+ const form=$('ask-'+k),btn=form.querySelector('button');if(btn.disabled)return;btn.disabled=true;
+ const h=hist[k];h.push({role:'user',content:text});bubble('log-'+k,'me',text);const bot=bubble('log-'+k,'bot','…');
+ while(h.length>14||h[0].role!=='user')h.shift();
+ const sys=k==='c'?clientSys():ownerSys();
+ const msgs=h.map((m,i)=>i===0?{role:'user',content:sys+'\n\n---\n\n'+m.content}:m);
+ try{const r=await sample(msgs,{tools:k==='c'?CLIENT_TOOLS:OWNER_TOOLS,cache:false,modelTier:k==='c'?'quick':'default',onText:({text})=>{bot.textContent=text;$('log-'+k).scrollTop=1e9}});
+  bot.textContent=r.text||'(pas de réponse)';h.push({role:'assistant',content:bot.textContent});
+ }catch(e){h.pop();bot.textContent=e&&e.code==='rate_limited'?'Trop de demandes, réessaie dans un instant.':e&&e.code==='not_granted'?'L\u2019assistant n\u2019est pas autorisé sur cet appareil.':'Désolé, je n\u2019ai pas pu répondre.';if(e&&e.code==='not_granted'){$('ai-c').hidden=true;$('ai-p').hidden=true}}
+ btn.disabled=false;
+}
+for(const k of ['c','p'])$('ask-'+k).addEventListener('submit',e=>{e.preventDefault();const i=$('in-'+k);const t=i.value;i.value='';ask(k,t)});
+$('qp').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask('p',b.textContent)});
 
 function render(){
  if(view==='qr')renderQR();else if(view==='table')renderClient();else if(view==='cuisine')renderKitchen();else renderOwner();
