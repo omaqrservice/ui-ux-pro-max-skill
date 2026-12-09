@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Post 4 — Vidéo, design, IA</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1080px}
+.top{position:absolute;left:80px;top:96px}
+.title{font-size:84px;margin-top:22px;white-space:nowrap}
+.mark{position:absolute;right:80px;top:93px;font-size:34px}
+.photo.frame{position:absolute;width:250px;height:340px;border-width:9px;border-radius:34px}
+.photo.frame img{object-position:50% 86%}
+.play{position:absolute;width:86px;height:86px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 20px 40px -14px #000c}
+.play svg{width:34px;height:34px;margin-left:6px}
+.tag{position:absolute;font-size:26px;padding:13px 24px}
+/* moodboard design */
+.mood{position:absolute;left:600px;top:292px;width:394px;padding:24px 26px 26px;transform:rotate(-3deg);border-radius:40px}
+.mood .logo{color:var(--encre);font-size:40px}
+.mood .logo b{color:#9cc21a}
+.mrow{display:flex;gap:12px;margin-top:16px;align-items:center}
+.mood .ph{width:118px;height:118px;border-radius:22px;object-fit:cover;flex:none}
+.sw{display:grid;grid-template-columns:28px 28px;gap:9px;margin-left:8px}
+.sw i{width:28px;height:28px;border-radius:50%;border:2px solid #0000001a}
+/* chat IA */
+.chat{position:absolute;left:592px;top:632px;width:398px;padding:26px 26px 28px;transform:rotate(2deg);border-radius:40px}
+.chat h5{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:800;letter-spacing:-.01em}
+.chat h5 i{width:14px;height:14px;border-radius:50%;background:#9cc21a;box-shadow:0 0 0 6px #c8f03c55}
+.bub{max-width:86%;padding:14px 18px;border-radius:22px;font-size:20px;font-weight:600;line-height:1.32;margin-top:14px}
+.bub.me{margin-left:auto;background:var(--lime);border-bottom-right-radius:8px}
+.bub.bot{background:#f1f3ec;border-bottom-left-radius:8px}
+.foot{position:absolute;left:80px;right:80px;bottom:80px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.foot .cap{font-weight:600;font-size:23px;line-height:1.35;color:#c9cdc1}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="top">
+    <div class="kicker" data-avoid>Nos réalisations 2026</div>
+    <div class="h title" data-avoid>Ce qu’on a <span class="hl">imaginé.</span></div>
+  </div>
+  <div class="logo mark" data-avoid>Oma<b>.</b>MHD</div>
+
+  <!-- Vidéo & motion : images de la vidéo promo restaurant -->
+  <div class="photo frame" data-avoid style="left:90px;top:300px;transform:rotate(-6deg)"><img src="../../shots/promo-frame-menu.png" alt=""></div>
+  <div class="photo frame" data-avoid style="left:298px;top:336px;transform:rotate(5deg)"><img src="../../shots/promo-frame-dashboard.png" alt=""></div>
+  <div class="play" style="left:380px;top:470px"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="#121411"/></svg></div>
+  <span class="pill l tag" data-avoid style="left:110px;top:724px;transform:rotate(-2deg)"><span class="dot"></span>Vidéo &amp; motion</span>
+
+  <!-- Design & branding : planche de tendance -->
+  <div class="card mood" data-avoid>
+    <div class="logo">Oma<b>.</b>MHD</div>
+    <div class="mrow">
+      <img class="ph" src="../../../promo-video/img/poulet.jpg" alt="">
+      <img class="ph" src="../../../promo-video/img/bissap.jpg" alt="">
+      <div class="sw"><i style="background:#0f130e"></i><i style="background:#c8f03c"></i><i style="background:#f4f6ee"></i><i style="background:#f2d27a"></i></div>
+    </div>
+  </div>
+  <span class="pill w tag" data-avoid style="left:566px;top:500px;transform:rotate(-3deg)">Design &amp; branding</span>
+
+  <!-- IA & automatisation : serveur IA -->
+  <div class="card chat" data-avoid>
+    <h5><i></i>Serveur IA</h5>
+    <div class="bub me">2 poulets braisés et un bissap, sans piment stp</div>
+    <div class="bub bot">C’est noté ! J’envoie la commande en cuisine.</div>
+  </div>
+  <span class="pill l tag" data-avoid style="left:736px;top:604px;transform:rotate(2deg);font-size:22px;padding:10px 20px">IA &amp; automatisation</span>
+
+  <div class="foot" data-avoid>
+    <div class="cap">Une vidéo promo, une identité, un serveur IA.<br>Pensés pour de vrais restaurants.</div>
+    <div class="pager"><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  </div>
+</div>
+<script src="decor.js"></script>
+<script>
+window.DECOR={pad:20,
+  stars:[[1000,250,14,'or'],[548,300,16,'lime'],[540,800,12,'or'],[60,880,11,'lime']],
+  dust:{seed:41,n:4,area:[520,700,60,150]}
+};
+</script>
+</body></html>

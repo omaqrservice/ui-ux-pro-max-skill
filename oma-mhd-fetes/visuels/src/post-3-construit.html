@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Post 3 — Ce qu'on a construit</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1080px}
+.top{position:absolute;left:80px;top:96px}
+.title{font-size:84px;margin-top:22px;white-space:nowrap}
+.mark{position:absolute;right:80px;top:93px;font-size:34px}
+/* navigateur */
+.browser{position:absolute;left:324px;top:318px;width:650px;border-radius:30px;overflow:hidden;background:#fff;transform:rotate(2.5deg);box-shadow:0 60px 100px -40px #000000e0;border:2px solid #ffffff22}
+.browser .bar{height:44px;background:#e4e7de;display:flex;align-items:center;gap:9px;padding:0 20px}
+.browser .bar i{width:13px;height:13px;border-radius:50%;background:#c4c8bd}
+.browser .bar span{margin-left:14px;height:22px;flex:1;max-width:300px;border-radius:11px;background:#f4f6ee}
+.browser img{display:block;width:100%}
+/* téléphone */
+.phone{position:absolute;left:96px;top:290px;width:262px;border-radius:48px;background:#121411;padding:12px;transform:rotate(-4deg);box-shadow:0 70px 110px -40px #000,0 0 0 2px #ffffff26}
+.phone .scr{border-radius:37px;overflow:hidden;background:#eceee8}
+.phone img{display:block;width:100%}
+.phone .notch{position:absolute;left:50%;top:22px;width:86px;height:22px;margin-left:-43px;border-radius:11px;background:#121411}
+.foot{position:absolute;left:80px;right:80px;bottom:80px;display:flex;align-items:center;gap:26px}
+.foot .cap{font-weight:600;font-size:23px;line-height:1.35;color:#c9cdc1;flex:1}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="top">
+    <div class="kicker" data-avoid>Nos réalisations 2026</div>
+    <div class="h title" data-avoid>Ce qu’on a <span class="hl">construit.</span></div>
+  </div>
+  <div class="logo mark" data-avoid>Oma<b>.</b>MHD</div>
+  <div class="browser" data-avoid><div class="bar"><i></i><i></i><i></i><span></span></div><img src="../../shots/app-patron-desktop.png" alt=""></div>
+  <div class="phone" data-avoid><div class="scr"><img src="../../shots/app-menu-mobile.png" alt=""></div></div>
+  <div class="foot" data-avoid>
+    <span class="pill l"><span class="dot"></span>Sites &amp; applis web</span>
+    <div class="cap">Système de commande QR pour restaurants : menu, cuisine, tableau de bord.</div>
+    <div class="pager"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  </div>
+</div>
+<script src="decor.js"></script>
+<script>
+window.DECOR={pad:20,
+  stars:[[960,250,18,'or'],[1025,300,9,'lime'],[58,240,10,'or'],[52,880,13,'lime']],
+  dust:{seed:31,n:4,area:[880,180,180,120]}
+};
+</script>
+</body></html>

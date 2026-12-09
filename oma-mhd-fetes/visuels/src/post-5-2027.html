@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Post 5 — 2027</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1080px}
+.center{position:absolute;left:80px;right:80px;top:236px;text-align:center}
+.year{font-size:300px;font-weight:800;letter-spacing:-.05em;line-height:.9;margin-top:18px}
+.msg{font-size:54px;margin:34px auto 0;max-width:800px}
+.cta{margin-top:40px;font-size:34px;padding:18px 36px}
+.foot{position:absolute;left:80px;right:80px;bottom:80px;display:flex;justify-content:space-between;align-items:flex-end}
+.foot .logo{font-size:46px}
+.foot .base{margin-top:12px}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="center">
+    <div class="kicker" data-avoid>Et maintenant</div>
+    <div class="year" data-avoid>202<span class="lime">7</span></div>
+    <div class="h msg" data-avoid>En 2027, on continue de construire avec vous.</div>
+    <span class="pill l cta" data-avoid>Écris-nous en DM</span>
+  </div>
+  <div class="foot" data-avoid>
+    <div><div class="logo">Oma<b>.</b>MHD</div><div class="base">Développeur · Créateur digital</div></div>
+    <div class="pager"><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  </div>
+</div>
+<script src="decor.js"></script>
+<script>
+window.DECOR={
+  garlands:[{from:[-30,60],ctrl:[540,300],to:[1110,60],bulbs:17,pattern:['or','lime']}],
+  stars:[[110,420,22,'or'],[975,470,26,'lime'],[930,330,10,'or'],[140,600,10,'lime']],
+  confetti:{seed:51,n:18,area:[40,210,1000,240]},
+  dust:{seed:13,n:8,area:[40,420,1000,400]}
+};
+</script>
+</body></html>

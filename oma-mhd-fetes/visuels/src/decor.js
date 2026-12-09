@@ -79,7 +79,7 @@ window.buildDecor=function(){
     }
   }
 };
-document.fonts.ready.then(()=>{window.buildDecor();document.body.dataset.ready='1'});
+window.addEventListener('load',()=>document.fonts.ready.then(()=>{window.buildDecor();document.body.dataset.ready='1'}));
 })();
 
 /* Petite bibliothèque d'icônes (traits, encre) pour les 4 métiers */
