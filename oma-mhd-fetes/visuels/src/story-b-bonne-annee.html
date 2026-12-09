@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Story B — Bonne année 2027</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1920px}
+.col{position:absolute;left:80px;right:80px;top:250px;bottom:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.title{font-size:118px;margin-top:34px;white-space:nowrap}
+.year{font-size:340px;font-weight:800;letter-spacing:-.05em;line-height:.9;margin-top:26px}
+.msg{font-size:60px;margin-top:60px;max-width:860px}
+.cta{margin-top:56px;font-size:36px;padding:20px 40px}
+.sig{margin-top:90px}
+.sig .logo{font-size:52px}
+.sig .base{margin-top:14px;font-size:26px}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="col">
+    <div class="kicker" data-avoid>Nouvel an</div>
+    <div class="h title" data-avoid>Bonne <span class="hl">année</span></div>
+    <div class="year" data-avoid>202<span class="lime">7</span></div>
+    <div class="h msg" data-avoid>En 2027, on continue de construire avec vous.</div>
+    <span class="pill l cta" data-avoid>Écris-nous en DM</span>
+    <div class="sig" data-avoid><div class="logo">Oma<b>.</b>MHD</div><div class="base">Développeur · Créateur digital</div></div>
+  </div>
+</div>
+<script src="decor.js"></script>
+<script>
+window.DECOR={
+  garlands:[{from:[-30,90],ctrl:[540,400],to:[1110,90],bulbs:19,pattern:['or','lime']},
+            {from:[-30,1880],ctrl:[540,1560],to:[1110,1880],bulbs:19,pattern:['lime','or']}],
+  stars:[[110,330,20,'or'],[975,700,22,'lime'],[985,920,12,'or'],[95,1000,14,'lime'],[960,1420,14,'or']],
+  confetti:{seed:71,n:40,area:[40,260,1000,1380]},
+  dust:{seed:19,n:14,area:[40,260,1000,1380]}
+};
+</script>
+</body></html>

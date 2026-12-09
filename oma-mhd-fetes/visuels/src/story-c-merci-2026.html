@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Story C — Merci pour 2026</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1920px}
+.col{position:absolute;left:80px;right:80px;top:250px;bottom:300px;display:flex;flex-direction:column;justify-content:center}
+.title{font-size:150px;margin-top:30px}
+.lead{font-size:42px;margin-top:36px}
+.list{margin-top:60px;display:flex;flex-direction:column;gap:16px}
+.list .ncard{padding:24px 30px;border-radius:36px}
+.met .ic{width:76px;height:76px;border-radius:24px}
+.met .ic svg{width:40px;height:40px}
+.met .t{font-size:42px}
+.sig{margin-top:70px;display:flex;justify-content:space-between;align-items:flex-end}
+.sig .logo{font-size:52px}
+.sig .base{margin-top:14px;font-size:26px}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="col">
+    <div class="kicker" data-avoid>Bilan de l’année</div>
+    <div class="h title" data-avoid>Merci pour<br><span class="hl">2026.</span></div>
+    <div class="lead" data-avoid>Merci d’avoir créé avec nous cette année.</div>
+    <div class="list" id="list" data-avoid></div>
+    <div class="sig" data-avoid><div><div class="logo">Oma<b>.</b>MHD</div><div class="base">Développeur · Créateur digital</div></div></div>
+  </div>
+</div>
+<script src="decor.js"></script>
+<script>
+document.getElementById('list').innerHTML=METIERS.map(([k,t],i)=>`<div class="ncard met"><div class="ic">${ICONS[k]}</div><div><div class="n">0${i+1}</div><div class="t">${t}</div></div></div>`).join('');
+window.DECOR={
+  garlands:[{from:[-30,90],ctrl:[540,400],to:[1110,90],bulbs:19,pattern:['lime','or']},
+            {from:[-30,1880],ctrl:[540,1560],to:[1110,1880],bulbs:19,pattern:['or','lime']}],
+  stars:[[900,470,26,'or'],[985,560,11,'lime'],[860,640,9,'or'],[960,1470,14,'lime']],
+  confetti:{seed:81,n:14,area:[40,260,1000,1380]},
+  dust:{seed:23,n:6,area:[40,260,1000,1380]}
+};
+</script>
+</body></html>

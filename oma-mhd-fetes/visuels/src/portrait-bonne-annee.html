@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Portrait — Bonne année 2027</title>
+<link rel="stylesheet" href="common.css">
+<style>
+html,body,#stage{width:1080px;height:1350px}
+.col{position:absolute;left:80px;right:80px;top:230px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.title{font-size:124px;margin-top:30px;white-space:nowrap}
+.year{font-size:300px;font-weight:800;letter-spacing:-.05em;line-height:.9;margin-top:22px}
+.msg{font-size:52px;margin-top:44px;max-width:800px}
+.cta{margin-top:42px;font-size:34px;padding:18px 36px}
+.foot{position:absolute;left:80px;right:80px;bottom:80px;display:flex;justify-content:space-between;align-items:flex-end}
+.foot .logo{font-size:46px}
+.foot .base{margin-top:12px}
+.foot .date{font-weight:700;font-size:24px;color:var(--mute);letter-spacing:.04em}
+</style></head>
+<body><div id="stage">
+  <svg id="decor"></svg>
+  <div class="col">
+    <div class="kicker" data-avoid>Nouvel an</div>
+    <div class="h title" data-avoid>Bonne <span class="hl">année</span></div>
+    <div class="year" data-avoid>202<span class="lime">7</span></div>
+    <div class="h msg" data-avoid>En 2027, on continue de construire avec vous.</div>
+    <span class="pill l cta" data-avoid>Écris-nous en DM</span>
+  </div>
+  <div class="foot" data-avoid>
+    <div><div class="logo">Oma<b>.</b>MHD</div><div class="base">Développeur · Créateur digital</div></div>
+  </div>
+</div>
+<script src="decor.js"></script>
+<script>
+window.DECOR={
+  garlands:[{from:[-30,60],ctrl:[540,300],to:[1110,60],bulbs:17,pattern:['or','lime']}],
+  stars:[[120,560,22,'or'],[965,520,24,'lime'],[975,760,10,'or'],[110,820,12,'lime'],[960,1110,14,'or']],
+  confetti:{seed:91,n:26,area:[40,200,1000,1000]},
+  dust:{seed:29,n:10,area:[40,200,1000,1000]}
+};
+</script>
+</body></html>
