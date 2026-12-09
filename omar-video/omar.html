@@ -54,121 +54,135 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
 #end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #end .logo{display:flex;align-items:center;gap:28px;font-size:190px;font-weight:600;letter-spacing:-8px;line-height:1}
 #end .logo svg{width:170px;height:170px;color:var(--or)}
-#end .t1{font-size:62px;font-weight:600;letter-spacing:-2px;margin-top:80px}
+#end .t0{font-size:40px;color:var(--or);font-weight:600;margin-top:46px}
+#end .t1{font-size:62px;font-weight:600;letter-spacing:-2px;margin-top:60px}
 #end .t2{font-size:62px;font-weight:600;letter-spacing:-2px;color:var(--mute)}
 #end .t3{margin-top:70px;font-size:30px;color:var(--mute)}
 .fict{position:absolute;left:80px;font-size:24px;color:var(--mute);border:1.5px dashed rgba(239,238,236,.25);border-radius:99px;padding:6px 18px}
+.flow{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:var(--bg2);border:1.5px solid var(--line);border-radius:99px;padding:18px 34px;font-size:40px;font-weight:600;white-space:nowrap}
+.flow i{font-style:normal;color:var(--or)}
+.co{position:absolute;left:50%;top:1330px;width:300px;height:300px;margin-left:-150px;border-radius:60px;background:var(--bg2);border:1.5px solid var(--line);display:grid;place-items:center;text-align:center;font-size:28px;color:var(--mute);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.co svg{width:110px;height:110px;color:var(--ink);display:block;margin:0 auto 14px}
+.big{position:absolute;left:0;right:0;text-align:center;font-size:190px;font-weight:600;letter-spacing:-8px;line-height:1}
+.big small{font-size:64px;letter-spacing:-1px;color:var(--mute);margin-left:16px}
 </style></head><body>
 <div id="st">
   <div class="glow" id="glow"></div>
   <div class="brand" id="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>omar<span class="dot">.</span></span></div>
-  <div class="tag" id="tagtop">Ton assistant personnel</div>
+  <div class="tag" id="tagtop">Ton suivi personnel</div>
   <div id="cap"></div>
   <div id="layer"></div>
   <div id="end">
     <div class="logo" id="elogo"><svg id="esun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>omar<span class="dot">.</span></span></div>
     <div class="t1" id="et1">Ta journée, tes mots.</div>
     <div class="t2" id="et2">Omar s’occupe du reste.</div>
-    <div class="t3" id="et3">Prestations · Ventes · Clients · Bilans</div>
+    <div class="t0" id="et0">Ton suivi personnel.</div>
+    <div class="t3" id="et3">Prestations · Ventes · Clients · Chiffre apporté</div>
   </div>
 </div>
 <script>
-const OFF=0.4, DURATION=28.6; window.DURATION=DURATION;
+const OFF=0.4, DURATION=35.0; window.DURATION=DURATION;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,b)=>cl((t-a)/(b-a));
 const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const back=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const SV=(d,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const I={
- cut:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg>',
- spa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
- bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>',
- pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
- chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+ cut:SV('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>'),
+ bag:SV('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>'),
+ talk:SV('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+ hand:SV('<path d="M20 12v-2a2 2 0 0 0-4 0M16 10V8a2 2 0 0 0-4 0v2M12 10V5a2 2 0 0 0-4 0v9l-2-2a2 2 0 0 0-3 3l4 4a7 7 0 0 0 5 2h2a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0"/>'),
+ bld:SV('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>'),
+ chk:SV('<path d="M20 6 9 17l-5-5"/>',3),
  wave:'<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#ff6238" stroke-width="2" stroke-linecap="round"><path d="M2 10v4M6 6v12M10 3v18M14 8v8M18 5v14M22 10v4"/></svg>'
 };
-const CARDS=[
- {ic:'cut',h:'Coupe',site:'Radisson',amt:'15 000 FCFA',t:0.0,y:720},
- {ic:'spa',h:'Soin',site:'Poto-Poto',amt:'12 000 FCFA',t:1.68,y:960},
- {ic:'bag',h:'3 produits vendus',site:'Super U — Casino Grand Fleuve',amt:'18 500 FCFA',t:3.44,y:1200}
-];
-const SCRAPS=[['15 000 ?',120,780,-8],['espèces ?',600,700,7],['c’était où ?',160,1420,5],['encaissé ?',620,1520,-6],['combien ?',380,1110,-3]];
-const LINES=[['Prestation','Coupe'],['Site','Radisson'],['Prix','15 000 FCFA'],['Encaissé (espèces)','10 000 FCFA'],['Reste à encaisser','5 000 FCFA']];
-const MSG='Une coupe à 15 000 FCFA au Radisson, dont 10 000 encaissés en espèces.';
-const KPIS=[['Chiffre d’activité attribué',186500,'FCFA',15.2],['Prestations',14,'',15.2],['Produits vendus',9,'',16.4],['Clients accompagnés',11,'',17.12]];
-const CAPS=[[0,1.66,'Une coupe au *Radisson*.'],[1.68,3.42,'Un soin à *Poto-Poto*.'],[3.44,5.46,'Des produits vendus au *Super U*.'],[5.48,8.02,'Le soir… tout se *mélange*.'],[8.04,11.02,'Avec Omar, tu *racontes* ta journée.'],[11.04,12.5,'Omar *prépare* tout.'],[12.52,15.06,'Toi, tu vérifies et tu *confirmes*.'],[15.08,18.98,'Prestations, ventes, clients : tout devient *clair*.'],[19.0,21.5,'Tu vois enfin le *chemin parcouru*.']];
+const FLOW=[['+ 15 000',0.3,-200],['+ 8 000',1.0,120],['+ 25 000',1.7,-60]];
+const ROLES=[{ic:'cut',h:'Coiffure',d:'Une coupe',amt:'15 000 FCFA',t:5.55},{ic:'bag',h:'Vente',d:'2 produits vendus',amt:'8 000 FCFA',t:6.6},{ic:'talk',h:'Conseil',d:'Un rendez-vous client',amt:'25 000 FCFA',t:7.16},{ic:'hand',h:'Service',d:'Une prestation',amt:'5 000 FCFA',t:8.12}];
+const SCRAPS=[['15 000 ?',120,760,-8],['espèces ?',600,690,7],['c’était qui ?',150,1420,5],['encaissé ?',620,1520,-6],['combien ?',380,1110,-3]];
+const MSG='Aujourd’hui : une coupe à 15 000 FCFA et deux produits à 4 000, payés en espèces.';
+const LINES=[['Prestation','Coupe · 15 000 FCFA'],['Produits vendus','2 × 4 000 FCFA'],['Paiement','Espèces'],['Total apporté','23 000 FCFA']];
+const KPIS=[['Chiffre apporté à l’entreprise',186500,'FCFA',22.2],['Prestations',14,'',19.6],['Produits vendus',9,'',20.8],['Clients accompagnés',11,'',21.36]];
+const CAPS=[[0,3.42,'Chaque jour, tu fais entrer de l’*argent* dans ton entreprise.'],[3.44,5.5,'Mais *combien*, exactement ?'],[5.55,10.18,'Coiffure, vente, conseil, service : tu travailles *dur*.'],[10.2,12.52,'Le soir… tout se *mélange*.'],[12.56,15.42,'Avec Omar, tu *racontes* ta journée.'],[15.44,16.9,'Omar *prépare* tout.'],[16.92,19.46,'Toi, tu vérifies et tu *confirmes*.'],[19.48,23.38,'Prestations, ventes, clients : tout devient *clair*.'],[23.4,26.68,'Tu sais enfin ce que tu as *apporté* à ton entreprise.']];
 const fmt=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,' ');
-function capHTML(s){return s.replace(/\*(.+?)\*/g,'<span class="hl">$1</span>')}
 function caption(v){
   const el=document.getElementById('cap');let c=null;for(const k of CAPS)if(v>=k[0]-.05&&v<k[1])c=k;
   if(!c){el.style.opacity=0;return}
-  if(el.dataset.k!==c[2]){el.innerHTML=capHTML(c[2]);el.dataset.k=c[2]}
+  if(el.dataset.k!==c[2]){el.innerHTML=c[2].replace(/\*(.+?)\*/g,'<span class="hl">$1</span>');el.dataset.k=c[2]}
   const a=eo(P(v,c[0]-.05,c[0]+.25));el.style.opacity=a;el.style.transform=`translateY(${(1-a)*30}px)`;
 }
 function seek(T){
-  const v=T-OFF; caption(v);
-  let h='';
-  // brand top fades during end
-  const endA=eo(P(v,21.4,22.0));
+  const v=T-OFF; caption(v); let h='';
+  const endA=eo(P(v,26.6,27.2));
   document.getElementById('brand').style.opacity=1-endA;document.getElementById('tagtop').style.opacity=1-endA;
   document.getElementById('glow').style.transform=`translate(${Math.sin(T*.4)*60}px,${Math.cos(T*.3)*80}px)`;
-  // S1-4 cards
-  if(v<8.6){
-    const mix=eio(P(v,5.6,7.2)), out=P(v,7.9,8.5);
-    CARDS.forEach((c,i)=>{
-      const a=back(P(v,c.t-.1,c.t+.45)); if(a<=0)return;
-      const r=[-14,11,-7][i]*mix, dx=[-60,90,-30][i]*mix, dy=[90,-60,-120][i]*mix;
-      h+=`<div class="card" style="top:${c.y+dy}px;transform:translateX(${(1-a)*1100+dx}px) rotate(${r}deg) scale(${1-mix*.06});opacity:${(1-out)*(1-mix*.45)};filter:blur(${mix*5}px)"><div class="ic">${I[c.ic]}</div><div><h4>${c.h}</h4><div class="chip">${I.pin}${c.site}</div></div><div class="amt">${c.amt}</div></div>`;
-    });
-    if(v<5.6)h+=`<div class="fict" style="top:1440px;opacity:${P(v,0.3,0.8)*(1-P(v,5.3,5.6))}">Exemple fictif</div>`;
-    SCRAPS.forEach((s,i)=>{const a=back(P(v,5.9+i*.22,6.3+i*.22));if(a<=0)return;
+  // S1 : l'argent entre dans l'entreprise
+  if(v<5.7){
+    const o=P(v,5.2,5.6), ca=back(P(v,0.1,0.6));
+    FLOW.forEach(([s,t0,dx])=>{for(let k=0;k<3;k++){const st=t0+k*1.15;const p=P(v,st,st+1.1);if(p<=0||p>=1||st>3.3)continue;
+      const y=640+eio(p)*620, a=Math.sin(p*Math.PI);
+      h+=`<div class="flow" style="top:${y}px;margin-left:${dx*(1-p)}px;opacity:${a*(1-o)};transform:translateX(-50%) scale(${1-p*.35})"><i>${s}</i> FCFA</div>`}});
+    h+=`<div class="co" style="opacity:${cl(ca)*(1-o)};transform:scale(${ca*(1+(v>.4&&v<3.4?Math.max(0,Math.sin(v*5.5))*.03:0))})">${I.bld}<div>Ton entreprise</div></div>`;
+    // S2 : combien ?
+    const q=eo(P(v,3.44,3.9));
+    if(q>0){const n=Math.floor(v*14), sh=v<4.9;
+      h+=`<div class="big" style="top:820px;opacity:${q*(1-o)};transform:scale(${.8+.2*q})">${sh?fmt(100000+(n*73919)%850000):'??? ???'}<small>FCFA</small></div>
+      <div style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:34px;color:var(--mute);opacity:${q*(1-o)}">Ce que tu as apporté ce mois-ci</div>`}
+  }
+  // S3-4 : les métiers, puis tout se mélange
+  if(v>=5.3&&v<13.0){
+    const mix=eio(P(v,10.3,11.8)), out=P(v,12.4,12.95);
+    ROLES.forEach((c,i)=>{const a=back(P(v,c.t-.1,c.t+.45));if(a<=0)return;
+      const y=660+i*220, r=[-14,11,-7,9][i]*mix, dx=[-60,90,-30,40][i]*mix, dy=[90,-60,-120,40][i]*mix;
+      h+=`<div class="card" style="top:${y+dy}px;height:190px;transform:translateX(${(1-a)*1100+dx}px) rotate(${r}deg) scale(${1-mix*.06});opacity:${(1-out)*(1-mix*.45)};filter:blur(${mix*5}px)"><div class="ic">${I[c.ic]}</div><div><h4>${c.h}</h4><div class="chip">${c.d}</div></div><div class="amt">${c.amt}</div></div>`});
+    h+=`<div class="fict" style="top:1560px;opacity:${P(v,5.8,6.2)*(1-P(v,10.0,10.3))}">Exemple fictif</div>`;
+    SCRAPS.forEach((s,i)=>{const a=back(P(v,10.5+i*.22,10.9+i*.22));if(a<=0)return;
       h+=`<div class="scrap" style="left:${s[1]}px;top:${s[2]}px;transform:rotate(${s[3]}deg) scale(${a});opacity:${cl(a)*(1-out)}">${s[0]}</div>`});
   }
-  // S5-6 chat
-  if(v>=7.9&&v<15.4){
-    const a=eo(P(v,8.0,8.6)), o=P(v,14.9,15.3);
-    const lis=1-P(v,10.9,11.3);
+  // S5-6 : Omar écoute, prépare, tu confirmes
+  if(v>=12.4&&v<19.9){
+    const a=eo(P(v,12.5,13.1)), o=P(v,19.4,19.8), lis=1-P(v,15.4,15.8);
     let ch=`<div id="chat" style="opacity:${a*(1-o)};transform:translateY(${(1-a)*160+o*-80}px) scale(${1-o*.05})"><div class="ch"><div class="av">${I.wave}</div><div><b>Omar</b><small>Ton assistant personnel</small></div></div>`;
-    if(lis>0){let bars='';for(let i=0;i<7;i++){const amp=v>8.3&&v<10.96?(.35+.65*Math.abs(Math.sin(T*9+i*1.3)*Math.cos(T*5.3+i))):.25;bars+=`<div class="bar" style="height:${30+amp*110}px"></div>`}
-      ch+=`<div class="orb" style="opacity:${lis};transform:scale(${.85+.15*eo(P(v,8,8.6))+(v<10.96?Math.sin(T*6)*.02:0)})">${bars}</div><div class="listen" style="opacity:${lis*P(v,8.3,8.6)}">Je t’écoute.</div>`}
-    const typ=P(v,8.7,10.9), n=Math.round(MSG.length*typ);
-    if(typ>0){const up=eio(P(v,10.9,11.4));
-      ch+=`<div class="bub" style="top:${760-up*600}px">${MSG.slice(0,n)}${typ<1&&Math.floor(T*3)%2?'|':''}</div>`}
-    if(v>11.0){const ra=eo(P(v,11.05,11.45));
-      let ls='';LINES.forEach((l,i)=>{const la=eo(P(v,11.2+i*.22,11.5+i*.22));const ck=back(P(v,13.1+i*.14,13.35+i*.14));
+    if(lis>0){let bars='';for(let i=0;i<7;i++){const amp=v>12.8&&v<15.3?(.35+.65*Math.abs(Math.sin(T*9+i*1.3)*Math.cos(T*5.3+i))):.25;bars+=`<div class="bar" style="height:${30+amp*110}px"></div>`}
+      ch+=`<div class="orb" style="opacity:${lis};transform:scale(${.85+.15*eo(P(v,12.5,13.1))+(v<15.3?Math.sin(T*6)*.02:0)})">${bars}</div><div class="listen" style="opacity:${lis*P(v,12.8,13.1)}">Je t’écoute.</div>`}
+    const typ=P(v,13.1,15.3), n=Math.round(MSG.length*typ);
+    if(typ>0){const up=eio(P(v,15.3,15.8));ch+=`<div class="bub" style="top:${760-up*600}px">${MSG.slice(0,n)}${typ<1&&Math.floor(T*3)%2?'|':''}</div>`}
+    if(v>15.4){const ra=eo(P(v,15.5,15.9));let ls='';
+      LINES.forEach((l,i)=>{const la=eo(P(v,15.7+i*.25,16.0+i*.25));const ck=back(P(v,17.5+i*.16,17.75+i*.16));
         ls+=`<div class="ln" style="opacity:${la};transform:translateX(${(1-la)*40}px)"><span>${l[0]}</span><b>${l[1]}${ck>0?`<i class="ck" style="transform:scale(${ck})">${I.chk}</i>`:''}</b></div>`});
-      ch+=`<div class="rep" style="top:${380+(1-ra)*60}px;opacity:${ra}"><div class="t">OMAR A PRÉPARÉ</div>${ls}</div>`;
-      const ba=eo(P(v,12.6,13.0)), press=v>14.2&&v<14.45?.94:1, done=v>=14.35;
-      ch+=`<div class="btn" style="top:950px;opacity:${ba};transform:translateY(${(1-ba)*40}px) scale(${press});${done?'background:#2c2c30;color:var(--ink)':''}">${done?I.chk+' Enregistré':'Confirmer'}</div>`}
-    ch+='</div>';h+=ch;
+      ch+=`<div class="rep" style="top:${420+(1-ra)*60}px;opacity:${ra}"><div class="t">OMAR A PRÉPARÉ</div>${ls}</div>`;
+      const ba=eo(P(v,17.0,17.4)), press=v>18.7&&v<18.95?.94:1, done=v>=18.85;
+      ch+=`<div class="btn" style="top:920px;opacity:${ba};transform:translateY(${(1-ba)*40}px) scale(${press});${done?'background:#2c2c30;color:var(--ink)':''}">${done?I.chk+' Enregistré':'Confirmer'}</div>`}
+    h+=ch+'</div>';
   }
-  // S7 KPIs
-  if(v>=14.9&&v<19.6){
-    const o=P(v,19.0,19.5);
-    KPIS.forEach((k,i)=>{const a=back(P(v,15.0+i*.12,15.5+i*.12));if(a<=0)return;
-      const val=k[1]*eo(P(v,15.2,17.6)), on=v>=k[3]&&v<k[3]+1.2&&v<18.6;
+  // S7 : tableau de bord
+  if(v>=19.4&&v<23.9){
+    const o=P(v,23.3,23.8);
+    KPIS.forEach((k,i)=>{const a=back(P(v,19.5+i*.12,20.0+i*.12));if(a<=0)return;
+      const val=k[1]*eo(P(v,19.7,22.1)), on=v>=k[3]&&v<k[3]+(i==0?1.3:1.0);
       const x=80+(i%2)*470, y=700+Math.floor(i/2)*330;
       h+=`<div class="kpi${on?' on':''}" style="left:${x}px;top:${y}px;transform:scale(${a*(1-o*.1)});opacity:${cl(a)*(1-o)}"><div class="l">${k[0]}</div><div class="v">${fmt(val)}${k[2]?`<small>${k[2]}</small>`:''}</div></div>`});
-    const ca=eo(P(v,17.8,18.3))*(1-o);
+    const ca=eo(P(v,22.3,22.8))*(1-o);
     h+=`<div class="kpi" style="left:80px;top:1360px;width:920px;height:170px;opacity:${ca};transform:translateY(${(1-ca)*40}px);display:flex;align-items:center;gap:26px"><i class="ck" style="width:70px;height:70px;flex:none">${I.chk}</i><div><div style="font-size:38px;font-weight:600">Tout est à jour.</div><div class="l">Rien n’est enregistré sans ta confirmation.</div></div></div>`;
-    h+=`<div class="fict" style="top:1580px;opacity:${eo(P(v,15.4,15.8))*(1-o)}">Exemple fictif</div>`;
+    h+=`<div class="fict" style="top:1580px;opacity:${eo(P(v,19.9,20.3))*(1-o)}">Exemple fictif</div>`;
   }
-  // S8 chart
-  if(v>=18.9&&v<22.0){
-    const a=eo(P(v,19.0,19.5)), o=P(v,21.4,21.9), g=eio(P(v,19.3,21.2));
-    const W=864,H=560,N=31;let pts=[];for(let d=0;d<N;d++){const y=.12+.7*(d/(N-1))+.08*Math.sin(d*1.7)+.05*Math.cos(d*.9);pts.push([d/(N-1)*W,H-cl(y)*H])}
-    const k=Math.max(2,Math.round(N*g));const vis=pts.slice(0,k);
+  // S8 : ce que tu as apporté
+  if(v>=23.3&&v<27.2){
+    const a=eo(P(v,23.4,23.9)), o=P(v,26.5,27.0), g=eio(P(v,23.7,25.8));
+    const W=864,H=420,N=31;let pts=[];for(let d=0;d<N;d++){const y=.12+.7*(d/(N-1))+.08*Math.sin(d*1.7)+.05*Math.cos(d*.9);pts.push([d/(N-1)*W,H-cl(y)*H])}
+    const k=Math.max(2,Math.round(N*g)), vis=pts.slice(0,k);
     const line=vis.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
     const area=line+` L${vis[vis.length-1][0]} ${H} L0 ${H}Z`;let grid='';for(let i=0;i<4;i++)grid+=`<line x1="0" x2="${W}" y1="${i*H/3}" y2="${i*H/3}" stroke="rgba(239,238,236,.08)" stroke-width="2"/>`;
     const lp=vis[vis.length-1];
-    h+=`<div id="chart" style="opacity:${a*(1-o)};transform:translateY(${(1-a)*120}px) scale(${1-o*.06})"><h5>Ton activité au fil du mois</h5><p>Le chiffre attribué, jour après jour.</p>
-    <svg width="${W}" height="${H+60}" style="margin-top:60px;overflow:visible"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6238" stop-opacity=".45"/><stop offset="1" stop-color="#ff6238" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#gr)"/><path d="${line}" fill="none" stroke="#ff6238" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lp[0]}" cy="${lp[1]}" r="14" fill="#ff6238"/><circle cx="${lp[0]}" cy="${lp[1]}" r="28" fill="#ff6238" opacity=".25"/>
-    ${['01','10','20','31'].map((d,i)=>`<text x="${[0,.3,.633,1][i]*W}" y="${H+50}" fill="#9a9893" font-size="26" text-anchor="${i==0?'start':i==3?'end':'middle'}" font-family="Poppins">${d}</text>`).join('')}</svg></div>`;
+    h+=`<div id="chart" style="opacity:${a*(1-o)};transform:translateY(${(1-a)*120}px) scale(${1-o*.06})"><p>Chiffre apporté à l’entreprise · ce mois-ci</p><div style="font-size:104px;font-weight:600;letter-spacing:-4px;margin-top:10px;white-space:nowrap">${fmt(186500*g)}<span style="font-size:40px;color:var(--mute);letter-spacing:0;margin-left:12px">FCFA</span></div>
+    <svg width="${W}" height="${H+60}" style="margin-top:50px;overflow:visible"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6238" stop-opacity=".45"/><stop offset="1" stop-color="#ff6238" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#gr)"/><path d="${line}" fill="none" stroke="#ff6238" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lp[0]}" cy="${lp[1]}" r="14" fill="#ff6238"/><circle cx="${lp[0]}" cy="${lp[1]}" r="28" fill="#ff6238" opacity=".25"/>
+    ${['01','10','20','31'].map((d,i)=>`<text x="${[0,.3,.633,1][i]*W}" y="${H+50}" fill="#9a9893" font-size="26" text-anchor="${i==0?'start':i==3?'end':'middle'}" font-family="Poppins">${d}</text>`).join('')}</svg>
+    <div class="fict" style="position:static;display:inline-block;margin-top:20px">Exemple fictif</div></div>`;
   }
   document.getElementById('layer').innerHTML=h;
-  // S9 end
-  const e=document.getElementById('end');e.style.opacity=endA;
-  const la=back(P(v,21.5,22.1));document.getElementById('elogo').style.transform=`scale(${.6+.4*la})`;
-  document.getElementById('esun').style.transform=`rotate(${(1-eo(P(v,21.5,22.6)))*-180+v*6}deg)`;
-  [['et1',22.36],['et2',24.08],['et3',25.4]].forEach(([id,t])=>{const a=eo(P(v,t,t+.45));const el=document.getElementById(id);el.style.opacity=a;el.style.transform=`translateY(${(1-a)*30}px)`});
+  // S9 : fin
+  document.getElementById('end').style.opacity=endA;
+  const la=back(P(v,26.7,27.3));document.getElementById('elogo').style.transform=`scale(${.6+.4*la})`;
+  document.getElementById('esun').style.transform=`rotate(${(1-eo(P(v,26.7,27.8)))*-180+v*6}deg)`;
+  [['et0',27.52],['et1',29.04],['et2',30.72],['et3',32.0]].forEach(([id,t])=>{const a=eo(P(v,t,t+.45));const el=document.getElementById(id);el.style.opacity=a;el.style.transform=`translateY(${(1-a)*30}px)`});
 }
 window.seek=seek;seek(0);
 </script></body></html>
