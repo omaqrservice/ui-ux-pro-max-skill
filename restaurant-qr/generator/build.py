@@ -237,8 +237,15 @@ def validate(raw: dict) -> dict:
             if not c2:
                 errors.append(f"{where} : couleur {color!r} invalide (format #rrggbb).")
             color = c2
-        items.append({"id": mid, "name": n, "desc": desc, "price": price, "cat": cat,
-                      "c": color or swatch_for(mid, i)})
+        img = str(pick(m, "image", "photo", "img", default="") or "").strip()
+        if img and not re.match(r"^(https://|img/)[^\s\"'<>]+$", img):
+            errors.append(f"{where} : photo {img!r} invalide (URL https:// ou chemin img/...).")
+            img = ""
+        item = {"id": mid, "name": n, "desc": desc, "price": price, "cat": cat,
+                "c": color or swatch_for(mid, i)}
+        if img:
+            item["img"] = img
+        items.append(item)
     if len(items) > 200:
         errors.append("« menu » : 200 plats maximum.")
 

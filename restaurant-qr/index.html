@@ -62,8 +62,8 @@ h2{font-size:18px;margin:0 0 12px;font-weight:800}
 .tbadge b{display:block;font-size:30px;color:var(--lime)}
 .cat{margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--mute)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px}
-.sw{width:52px;height:52px;border-radius:14px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px}
+.sw{width:64px;height:64px;border-radius:14px;object-fit:cover;display:block;flex:none}
 .item h3{margin:0;font-size:16px}
 .item p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .item.out{opacity:.5}
@@ -232,14 +232,14 @@ pre,.scroll{overflow-x:auto}
 {
 const SITE_URL='https://claude.ai/artifact/AsCyqe1cZJeCHneDsrVvrb';
 const MENU=[
- {id:'poulet',name:'Poulet braisé',desc:'Demi-poulet mariné, braisé au feu de bois',price:5000,cat:'Plats',c:'#e8b07a'},
- {id:'poisson',name:'Poisson braisé',desc:'Carpe entière, oignons et piment frais',price:6000,cat:'Plats',c:'#a7bfcf'},
- {id:'attieke',name:'Attiéké poisson',desc:'Semoule de manioc, poisson frit, tomate',price:4500,cat:'Plats',c:'#efe3b8'},
- {id:'alloco',name:'Alloco',desc:'Bananes plantain frites',price:1500,cat:'Accompagnements',c:'#f2c94c'},
- {id:'frites',name:'Frites maison',desc:'Pommes de terre fraîches',price:1500,cat:'Accompagnements',c:'#f5dc8a'},
- {id:'bissap',name:'Jus de bissap',desc:'Fleur d’hibiscus, menthe',price:1000,cat:'Boissons',c:'#c2406b'},
- {id:'gingembre',name:'Jus de gingembre',desc:'Pressé du jour',price:1000,cat:'Boissons',c:'#e3c27a'},
- {id:'eau',name:'Eau minérale',desc:'50 cl',price:500,cat:'Boissons',c:'#bcd8e6'}];
+ {id:'poulet',name:'Poulet braisé',desc:'Demi-poulet mariné, braisé au feu de bois',price:5000,cat:'Plats',c:'#e8b07a',img:'img/poulet.jpg'},
+ {id:'poisson',name:'Poisson braisé',desc:'Carpe entière, oignons et piment frais',price:6000,cat:'Plats',c:'#a7bfcf',img:'img/poisson.jpg'},
+ {id:'attieke',name:'Attiéké poisson',desc:'Semoule de manioc, poisson frit, tomate',price:4500,cat:'Plats',c:'#efe3b8',img:'img/attieke.jpg'},
+ {id:'alloco',name:'Alloco',desc:'Bananes plantain frites',price:1500,cat:'Accompagnements',c:'#f2c94c',img:'img/alloco.jpg'},
+ {id:'frites',name:'Frites maison',desc:'Pommes de terre fraîches',price:1500,cat:'Accompagnements',c:'#f5dc8a',img:'img/frites.jpg'},
+ {id:'bissap',name:'Jus de bissap',desc:'Fleur d’hibiscus, menthe',price:1000,cat:'Boissons',c:'#c2406b',img:'img/bissap.jpg'},
+ {id:'gingembre',name:'Jus de gingembre',desc:'Pressé du jour',price:1000,cat:'Boissons',c:'#e3c27a',img:'img/gingembre.jpg'},
+ {id:'eau',name:'Eau minérale',desc:'50 cl',price:500,cat:'Boissons',c:'#bcd8e6',img:'img/eau.jpg'}];
 const BYID=Object.fromEntries(MENU.map(m=>[m.id,m]));
 const TABLES=20, PAYS=['Mobile Money','Carte','Espèces'];
 const ST={nouvelle:'Reçue',preparation:'En préparation',prete:'Prête',servie:'Servie',annulee:'Annulée'};
@@ -324,7 +324,7 @@ function renderClient(){
  for(const m of MENU){
   if(m.cat!==cat){cat=m.cat;html+=(html?'</div>':'')+`<div class="cat">${esc(cat)}</div><div class="items">`}
   const q=c[m.id]||0,out=!!soldOut[m.id];
-  html+=`<div class="card item${out?' out':''}"><div class="sw" style="background:${m.c}"></div><div><h3>${esc(m.name)}</h3><p>${out?'Épuisé pour aujourd’hui':esc(m.desc)}</p><div class="num" style="font-weight:800;margin-top:4px">${fmt(m.price)}</div></div>
+  html+=`<div class="card item${out?' out':''}">${m.img?`<img class="sw" src="${esc(m.img)}" alt="" loading="lazy" style="background:${m.c}">`:`<div class="sw" style="background:${m.c}"></div>`}<div><h3>${esc(m.name)}</h3><p>${out?'Épuisé pour aujourd’hui':esc(m.desc)}</p><div class="num" style="font-weight:800;margin-top:4px">${fmt(m.price)}</div></div>
   <div class="qty">${q?`<button type="button" data-d="-1" data-id="${m.id}" aria-label="Retirer">−</button><span>${q}</span>`:''}<button class="add" type="button" data-d="1" data-id="${m.id}" aria-label="Ajouter ${esc(m.name)}" ${out?'disabled':''}>+</button></div></div>`;
  }
  $('menu').innerHTML=html+'</div>';

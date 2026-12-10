@@ -64,8 +64,8 @@ h2{font-size:18px;margin:0 0 12px;font-weight:800}
 .tbadge b{display:block;font-size:30px;color:var(--lime)}
 .cat{margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--mute)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px}
-.sw{width:52px;height:52px;border-radius:14px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px}
+.sw{width:64px;height:64px;border-radius:14px;object-fit:cover;display:block;flex:none}
 .item h3{margin:0;font-size:16px}
 .item p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .item.out{opacity:.5}
@@ -327,7 +327,7 @@ function renderClient(){
  for(const m of MENU){
   if(m.cat!==cat){cat=m.cat;html+=(html?'</div>':'')+`<div class="cat">${esc(cat)}</div><div class="items">`}
   const q=c[m.id]||0,out=!!soldOut[m.id];
-  html+=`<div class="card item${out?' out':''}"><div class="sw" style="background:${m.c}"></div><div><h3>${esc(m.name)}</h3><p>${out?'Épuisé pour aujourd’hui':esc(m.desc)}</p><div class="num" style="font-weight:800;margin-top:4px">${fmt(m.price)}</div></div>
+  html+=`<div class="card item${out?' out':''}">${m.img?`<img class="sw" src="${esc(m.img)}" alt="" loading="lazy" style="background:${m.c}">`:`<div class="sw" style="background:${m.c}"></div>`}<div><h3>${esc(m.name)}</h3><p>${out?'Épuisé pour aujourd’hui':esc(m.desc)}</p><div class="num" style="font-weight:800;margin-top:4px">${fmt(m.price)}</div></div>
   <div class="qty">${q?`<button type="button" data-d="-1" data-id="${m.id}" aria-label="Retirer">−</button><span>${q}</span>`:''}<button class="add" type="button" data-d="1" data-id="${m.id}" aria-label="Ajouter ${esc(m.name)}" ${out?'disabled':''}>+</button></div></div>`;
  }
  $('menu').innerHTML=html+'</div>';

@@ -90,6 +90,7 @@ create table if not exists public.menu_items (
   price        int  not null check (price between 0 and 100000000),
   category     text not null default 'Plats' check (char_length(category) between 1 and 40),
   color        text not null default '#e8e2d0' check (color ~ '^#[0-9a-fA-F]{6}$'),
+  image_url    text check (image_url is null or image_url ~ '^(https://|img/)'),
   available    boolean not null default true,
   sort         int  not null default 0,
   created_at   timestamptz not null default now(),
@@ -416,3 +417,6 @@ on conflict (id) do nothing;
 --   insert into public.staff (user_id, role, display_name)
 --   select id, 'patron', 'Patron' from auth.users where email = 'patron@exemple.com';
 -- ---------------------------------------------------------------------
+
+-- Photos des plats (ajout) : pour une base déjà créée
+alter table public.menu_items add column if not exists image_url text;

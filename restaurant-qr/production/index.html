@@ -69,8 +69,8 @@ h2{font-size:18px;margin:0 0 12px;font-weight:800}
 .tbadge b{display:block;font-size:30px;color:var(--lime)}
 .cat{margin:22px 0 10px;font-size:14px;font-weight:800;color:var(--mute)}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
-.item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:14px}
-.sw{width:52px;height:52px;border-radius:14px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px}
+.sw{width:64px;height:64px;border-radius:14px;object-fit:cover;display:block;flex:none}
 .item h3{margin:0;font-size:16px}
 .item p{margin:2px 0 0;font-size:13px;color:var(--mute)}
 .item.out{opacity:.5}
@@ -320,6 +320,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CUR=String(CFG.CURRENCY??'F');
 const fmt=n=>Math.round(+n||0).toLocaleString('fr-FR').replace(/[  ]/g,' ')+(CUR?' '+CUR:'');
+const safeImg=u=>{u=String(u||'').trim();return /^(https:\/\/|img\/)[^\s"'<>]+$/i.test(u)?u:''};
 const safeColor=c=>/^#[0-9a-f]{6}$/i.test(String(c||''))?c:'#e8e2d0';
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const ss={get(k,d){try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -335,7 +336,7 @@ const CONFIG_OK=!!window.APP_CONFIG&&urlOk&&keyOk;
 const LIB_OK=!!(window.supabase&&window.supabase.createClient);
 const AI_ON=CFG.AI_ENABLED===true;
 
-const normMenu=r=>({id:String(r.id),name:String(r.name||''),desc:String(r.description??r.desc??''),price:Math.max(0,Math.round(+r.price||0)),cat:String(r.category??r.cat??'Plats'),color:safeColor(r.color??r.c),available:r.available!==false,sort:+r.sort||0});
+const normMenu=r=>({id:String(r.id),name:String(r.name||''),desc:String(r.description??r.desc??''),price:Math.max(0,Math.round(+r.price||0)),cat:String(r.category??r.cat??'Plats'),color:safeColor(r.color??r.c),img:safeImg(r.image_url??r.img??r.photo),available:r.available!==false,sort:+r.sort||0});
 const FALLBACK_MENU=(Array.isArray(CFG.MENU)?CFG.MENU:[]).map((m,i)=>normMenu({...m,sort:(i+1)*10}));
 let localTz='UTC';try{localTz=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(e){}
 
@@ -538,7 +539,7 @@ function renderClient(){
   for(const m of menu){
    if(m.cat!==cat){html+=(cat!==null?'</div>':'')+`<div class="cat">${esc(m.cat)}</div><div class="items">`;cat=m.cat}
    const q=c[m.id]||0,out=!m.available;
-   html+=`<div class="card item${out?' out':''}"><div class="sw" style="background:${safeColor(m.color)}"></div><div><h3>${esc(m.name)}</h3><p>${out?'Épuisé pour aujourd’hui':esc(m.desc)}</p><div class="num" style="font-weight:800;margin-top:4px">${fmt(m.price)}</div></div>
+   html+=`<div class="card item${out?' out':''}">${m.img?`<img class="sw" src="${esc(m.img)}" alt="" loading="lazy" style="background:${safeColor(m.color)}">`:`<div class="sw" style="background:${safeColor(m.color)}"></div>`}<div><h3>${esc(m.name)}</h3><p>${out?'Épuisé pour aujourd’hui':esc(m.desc)}</p><div class="num" style="font-weight:800;margin-top:4px">${fmt(m.price)}</div></div>
    <div class="qty">${q?`<button type="button" data-d="-1" data-id="${esc(m.id)}" aria-label="Retirer ${esc(m.name)}">−</button><span>${q}</span>`:''}<button class="add" type="button" data-d="1" data-id="${esc(m.id)}" aria-label="Ajouter ${esc(m.name)}" ${out?'disabled':''}>+</button></div></div>`;
   }
   $('menu').innerHTML=html?html+'</div>':'';
@@ -694,7 +695,7 @@ $('addForm').addEventListener('submit',async e=>{
 });
 $('importMenu').addEventListener('click',async()=>{
  const b=$('importMenu');b.disabled=true;
- const rows=FALLBACK_MENU.map(m=>({id:slug(m.id),name:m.name,description:m.desc,price:m.price,category:m.cat,color:m.color,sort:m.sort}));
+ const rows=FALLBACK_MENU.map(m=>({id:slug(m.id),name:m.name,description:m.desc,price:m.price,category:m.cat,color:m.color,image_url:m.img||null,sort:m.sort}));
  const {error}=await sb.from('menu_items').upsert(rows,{onConflict:'id',ignoreDuplicates:true});
  b.disabled=false;
  if(error){banner('Import impossible : '+errText(error));return}
