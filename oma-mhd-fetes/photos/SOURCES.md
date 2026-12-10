@@ -12,3 +12,7 @@ web, page, auto, agent, salle, qr (FLUX).
 (Les anciennes images IA de coiffure ont été remplacées.)
 - boutique-whatsapp.jpg (Mugabi Owen) : https://unsplash.com/photos/g0-VSbPrOnc
 - visuel-produit.jpg (Sofia Lasheva) : https://unsplash.com/photos/NBVJijwnnV4
+
+## Livres OMA MHD (Drive de l'utilisateur, couvertures réelles)
+- livres-oma/rissi-t1.jpg, rissi-t2.jpg, rissi-t3.jpg : couvertures « Les Contes de Rissi » tomes 1 à 3 (PDF du Drive, page 1).
+- livres-oma/ebook-e1.jpg, ebook-e9.jpg, ebook-e14.jpg : couvertures des ebooks OMA MHD (L'ADN de l'expert, Le coiffeur que personne ne peut copier, Le mythe de la passion).
