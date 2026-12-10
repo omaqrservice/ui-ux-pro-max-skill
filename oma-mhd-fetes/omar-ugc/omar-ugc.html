@@ -45,10 +45,32 @@ const V={
  4:{img:'src/tel3.jpg',pos:'center 25%',tag:'Ton assistant',hook:'Tu parles.<br><b>Omar</b> comprend.',sub:'Ta journée, tes mots. Rien n’est enregistré sans ta confirmation.',bubble:'Parler à Omar',credit:'Photo d\'illustration · Jabari Timothy / Unsplash'}
 };
 const v=V[new URLSearchParams(location.search).get('v')||1];
-const bg=document.getElementById('bg');bg.style.backgroundImage=`url(${v.img})`;bg.style.backgroundPosition=v.pos;if(v.flip)bg.style.transform="scaleX(-1)";if(v.size){bg.style.backgroundSize=v.size;bg.style.backgroundRepeat="no-repeat";}
+const bg=document.getElementById('bg');bg.style.backgroundImage=v.size?`linear-gradient(180deg,rgba(20,20,23,0) 1150px,#141417 1440px),url(${v.img})`:`url(${v.img})`;bg.style.backgroundPosition=v.pos;if(v.flip)bg.style.transform="scaleX(-1)";if(v.size){bg.style.backgroundSize=v.size;bg.style.backgroundRepeat="no-repeat";}
 document.getElementById('tag').textContent=v.tag;
 document.getElementById('hook').innerHTML=v.hook.split('<br>').map(s=>`<span>${s}</span>`).join('<br>');
 document.getElementById('sub').textContent=v.sub;
 document.getElementById('credit').textContent=v.credit;
 if(v.bubble){const b=document.getElementById('bubble');b.style.display='flex';document.getElementById('btxt').textContent=v.bubble;}
+
+// ---- Mode animé (?anim=1) : window.seek(t), DURATION 8 s, sans rebond ----
+window.DURATION=8;
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const ANIM=new URLSearchParams(location.search).get('anim');
+function inn(el,t,a,dy=40,d=.4){const k=eo(P(t,a,a+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px)`;}
+window.seek=function(t){
+  const z=1+.07*P(t,0,8);bg.style.transform=(v.flip?'scaleX(-1) ':'')+`scale(${z})`;bg.style.transformOrigin='50% 40%';
+  inn($('.tag'),t,.15,-20,.35);
+  $$('.hook span').forEach((sp,i)=>{const k=eo(P(t,.35+i*.45,.35+i*.45+.35));sp.style.opacity=k;sp.style.display='inline';sp.style.clipPath=`inset(0 ${(1-k)*100}% 0 0 round 14px)`;});
+  const kp=eo(P(t,1.7,2.4));const ph=$('.phone');ph.style.opacity=kp;ph.style.transform=`translateY(${(1-kp)*260}px) rotate(${4*kp}deg)`;
+  const kr=eo(P(t,3.0,3.5));const rg=$('.ring');rg.style.opacity=kr;rg.style.boxShadow=`0 0 0 ${3}px #FF7851, 0 0 ${10+30*kr}px rgba(255,120,81,${.6*kr})`;
+  inn($('#sub'),t,2.5,30,.4);
+  const bu=$('#bubble');if(bu.style.display!=='none'){inn(bu,t,3.3,30,.35);$$('.wave i').forEach((w,i)=>{w.style.transform=`scaleY(${.45+.55*Math.abs(Math.sin(t*7+i*1.3))})`;});}
+  inn($('.cta'),t,4.3,80,.45);
+  const sh=$('.shine');const ks=P(t,5.4,6.2);sh.style.transform=`translateX(${-300+ks*1400}px) skewX(-20deg)`;sh.style.opacity=ks>0&&ks<1?1:0;
+  inn($('#credit'),t,4.5,0,.4);
+};
+if(ANIM){document.querySelector('.scr').insertAdjacentHTML('beforeend','<i class="ring" style="position:absolute;top:398px;left:9px;width:374px;height:288px;border-radius:24px;opacity:0;z-index:3"></i>');const c=document.querySelector('.cta');c.style.overflow='hidden';c.insertAdjacentHTML('beforeend','<i class="shine" style="position:absolute;top:0;left:0;width:160px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);pointer-events:none"></i>');c.style.position='absolute';seek(0);}
+window.ready=Promise.all([document.fonts.ready,new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=v.img;}),new Promise(r=>{const i=document.getElementById('scr');i.complete?r():i.onload=r;})]);
 </script></body></html>
