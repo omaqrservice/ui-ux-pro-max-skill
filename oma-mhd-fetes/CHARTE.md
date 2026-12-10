@@ -5,6 +5,7 @@ Campagne d'image (vœux), **sans offre commerciale ni prix**. Tous les livrables
 ## Message
 - Signature : **Oma MHD** (écrit « Oma.MHD » dans le logo, le point en vert citron).
 - Ligne de base : « Développeur · Créateur digital ».
+- **Règle absolue : toute vidéo s'ouvre sur « OMA MHD présente »**, y compris les vidéos faites pour un client (ex. Noé by Nature), et se termine par « Une production Oma MHD ».
 - Messages clés (au choix selon le format) :
   - « Joyeuses fêtes » / « Joyeux Noël »
   - « Bonne année 2027 »
