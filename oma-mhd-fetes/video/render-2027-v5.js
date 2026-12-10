@@ -1,7 +1,8 @@
 // node render-2027-v5.js -> oma-mhd-2026-2027-v5-voix.mp4 (1080x1920, 30 i/s, voix off décalée de 0,6 s)
 const {chromium}=require('playwright');const fs=require('fs');const {execFileSync}=require('child_process');
 const out=process.env.FRAMES||'/tmp/fetes2027v5-frames';
-(async()=>{fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
+(async()=>{if(!fs.existsSync(__dirname+'/clip-frames/f0599.jpg')){fs.mkdirSync(__dirname+'/clip-frames',{recursive:true});execFileSync('ffmpeg',['-v','error','-y','-ss','11.0','-t','9.0','-i',__dirname+'/../rush/salon-oma.mp4','-vf','fps=30,scale=1080:1920:flags=lanczos','-q:v','3','-start_number','330',__dirname+'/clip-frames/f%04d.jpg'])}
+fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
 await p.goto('file://'+__dirname+'/fetes-2027-v5.html');await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>window.ready);await p.waitForTimeout(800);
 const N=Math.round(await p.evaluate(()=>window.DURATION)*30);
