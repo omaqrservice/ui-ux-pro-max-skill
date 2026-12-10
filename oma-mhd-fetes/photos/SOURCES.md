@@ -21,3 +21,11 @@ web, page, auto, agent, salle, qr (FLUX).
 - rush/serie-s04e02.mp4, rush/serie-s04e03.mp4 : épisodes réels « Série 04 · L'ADN de l'expert ».
 - photos/serie-s04e02.jpg, serie-s04e03.jpg, serie-s04e03-b.jpg : images extraites de ces épisodes.
 - Titres des podcasts : fichiers audio réels du dossier « Audio. Ebook OMA MHD ».
+
+## Visuels UGC Omar (oma-mhd-fetes/omar-ugc/src/)
+Photos réelles, licence Unsplash (gratuite). Ce sont des photos d'illustration : les personnes ne sont pas des utilisatrices ou utilisateurs d'Omar, et les visuels ne contiennent aucun témoignage.
+- coiffeuse.jpg : Patrick Marah, https://unsplash.com/photos/tS4DRCx3Sfw
+- barbier.jpg : Obi, https://unsplash.com/photos/-sRVfY0f2d8
+- marche.jpg : Muhammad-Taha Ibrahim, https://unsplash.com/photos/7CWzZ_3Z04s
+- tel3.jpg : Jabari Timothy, https://unsplash.com/photos/4fDVYYFvelU
+- Écran du téléphone : vraie capture d'Omar (shots/omar-live-mobile-top.png)

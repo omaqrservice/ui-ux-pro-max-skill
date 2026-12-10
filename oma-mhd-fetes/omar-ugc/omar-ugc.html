@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#141417;font-family:Manrope,system-ui,sans-serif;color:#fff}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,23,.55) 0%,rgba(20,20,23,0) 26%,rgba(20,20,23,0) 46%,rgba(20,20,23,.82) 70%,#141417 100%)}
+.tag{position:absolute;left:64px;top:84px;display:flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;background:rgba(20,20,23,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);font-weight:700;font-size:28px;letter-spacing:.14em;text-transform:uppercase}
+.tag i{width:12px;height:12px;border-radius:50%;background:#FF7851;box-shadow:0 0 0 6px rgba(255,120,81,.25)}
+.hook{position:absolute;left:64px;top:190px;width:940px}
+.hook span{display:inline;background:#fff;color:#141417;font-weight:800;font-size:66px;line-height:1.38;padding:4px 18px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:14px}
+.hook span b{color:#FF7851}
+.phone{position:absolute;right:58px;bottom:330px;width:420px;height:840px;border-radius:62px;background:#0b0b0d;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #2a2a30;transform:rotate(4deg)}
+.phone .scr{width:100%;height:100%;border-radius:50px;overflow:hidden;position:relative;background:#141417}
+.phone .scr img{width:100%;display:block}
+.phone .notch{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#0b0b0d;z-index:2}
+.bottom{position:absolute;left:64px;right:520px;bottom:330px}
+.sub{font-size:38px;line-height:1.35;font-weight:600;color:rgba(255,255,255,.92)}
+.cta{position:absolute;left:64px;right:64px;bottom:92px;display:flex;align-items:center;justify-content:space-between;padding:30px 40px;border-radius:36px;background:#FF7851;color:#141417}
+.cta .l{display:flex;flex-direction:column;gap:6px}
+.cta .t{font-size:46px;font-weight:800}
+.cta .u{font-size:26px;font-weight:600;opacity:.8}
+.cta .logo{display:flex;align-items:center;gap:10px;font-size:52px;font-weight:800;letter-spacing:-.02em}
+.cta .logo svg{width:44px;height:44px}
+.credit{position:absolute;right:64px;bottom:40px;font-size:18px;color:rgba(255,255,255,.45)}
+.bubble{position:absolute;left:64px;bottom:600px;display:flex;align-items:center;gap:18px;padding:22px 30px;border-radius:30px 30px 30px 8px;background:rgba(255,255,255,.95);color:#141417;font-size:32px;font-weight:700;max-width:520px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.wave{display:flex;gap:5px;align-items:center;height:36px}
+.wave i{width:6px;border-radius:3px;background:#FF7851}
+</style></head><body>
+<div class="bg" id="bg"></div><div class="shade"></div>
+<div class="tag"><i></i><span id="tag"></span></div>
+<div class="hook" id="hook"></div>
+<div class="bubble" id="bubble" style="display:none"><div class="wave"><i style="height:14px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:36px"></i><i style="height:16px"></i><i style="height:26px"></i></div><span id="btxt"></span></div>
+<div class="bottom"><div class="sub" id="sub"></div></div>
+<div class="phone"><div class="scr"><div class="notch"></div><img id="scr" src="../shots/omar-live-mobile-top.png"></div></div>
+<div class="cta"><div class="l"><div class="t">Essaie Omar →</div><div class="u">omarsui-7ok4h5h.runable.site</div></div>
+<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#141417" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>omar.</div></div>
+<div class="credit" id="credit"></div>
+<script>
+const V={
+ 1:{img:'src/coiffeuse.jpg',pos:'center top',size:'1080px 1440px',flip:1,tag:'Coiffeuse',hook:'Fini le cahier.<br>Raconte ta journée à <b>Omar</b>.',sub:'Tes prestations, tes ventes, ton impact. Tout au même endroit.',credit:'Photo d\'illustration · Patrick Marah / Unsplash'},
+ 2:{img:'src/barbier.jpg',pos:'center 30%',tag:'Barbier',hook:'Entre deux coupes, tu parles.<br><b>Omar</b> s’occupe du reste.',sub:'Raconte tes prestations. Vérifie, confirme. Tout devient clair.',credit:'Photo d\'illustration · Obi / Unsplash'},
+ 3:{img:'src/marche.jpg',pos:'center 40%',tag:'Commerçante',hook:'Qui a payé ?<br>Qui te doit encore ?',sub:'Omar te montre ce qui reste à encaisser.',credit:'Photo d\'illustration · Muhammad-Taha Ibrahim / Unsplash'},
+ 4:{img:'src/tel3.jpg',pos:'center 25%',tag:'Ton assistant',hook:'Tu parles.<br><b>Omar</b> comprend.',sub:'Ta journée, tes mots. Rien n’est enregistré sans ta confirmation.',bubble:'Parler à Omar',credit:'Photo d\'illustration · Jabari Timothy / Unsplash'}
+};
+const v=V[new URLSearchParams(location.search).get('v')||1];
+const bg=document.getElementById('bg');bg.style.backgroundImage=`url(${v.img})`;bg.style.backgroundPosition=v.pos;if(v.flip)bg.style.transform="scaleX(-1)";if(v.size){bg.style.backgroundSize=v.size;bg.style.backgroundRepeat="no-repeat";}
+document.getElementById('tag').textContent=v.tag;
+document.getElementById('hook').innerHTML=v.hook.split('<br>').map(s=>`<span>${s}</span>`).join('<br>');
+document.getElementById('sub').textContent=v.sub;
+document.getElementById('credit').textContent=v.credit;
+if(v.bubble){const b=document.getElementById('bubble');b.style.display='flex';document.getElementById('btxt').textContent=v.bubble;}
+</script></body></html>
