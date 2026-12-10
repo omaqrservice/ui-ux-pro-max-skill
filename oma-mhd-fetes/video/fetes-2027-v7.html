@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Oma MHD — 2026, quelle année (v7 — tout ce qu’on a fait)</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f130e;--lime:#c8f03c;--white:#f4f6ee;--ink:#121411;--mute:#b9bfae}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night);font-family:Manrope,system-ui,sans-serif;color:var(--white)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--night)}
+.sc{position:absolute;inset:0;display:none}
+.ph{position:absolute;inset:0;transform-origin:50% 50%}
+.ph img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.85) 0%,rgba(10,12,9,.35) 24%,rgba(10,12,9,0) 40%,rgba(10,12,9,0) 68%,rgba(10,12,9,.75) 100%)}
+#cap{position:absolute;left:70px;right:70px;top:190px;text-align:center;font-size:76px;line-height:1.14;font-weight:800;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.65);z-index:5}
+#cap .hl{background:var(--lime);color:var(--ink);border-radius:18px;padding:0 .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-shadow:none}
+.lbl{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font-weight:800;font-size:36px;padding:16px 32px;background:var(--lime);color:var(--ink);white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.lbl.g{background:rgba(15,19,14,.72);color:var(--white);border:2px solid rgba(255,255,255,.2)}
+.bot{position:absolute;left:0;right:0;bottom:170px;text-align:center}
+.scr{position:absolute;overflow:hidden;background:#000}
+.scr img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.win{position:absolute;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 50px 120px -20px rgba(0,0,0,.8),0 0 0 2px rgba(255,255,255,.15)}
+.win .bar{height:44px;background:#e9ebe4;display:flex;align-items:center;gap:10px;padding:0 18px}
+.win .bar i{width:14px;height:14px;border-radius:50%;background:#c9ccc2}.win .bar i:nth-child(1){background:#ff6b5e}.win .bar i:nth-child(2){background:#ffc23d}.win .bar i:nth-child(3){background:#3fca5a}
+.win img{display:block;width:100%}
+.mark{position:absolute;top:64px;left:70px;font-weight:800;font-size:40px;letter-spacing:-.04em;text-shadow:0 2px 20px rgba(0,0,0,.6);z-index:5}
+.mark b{color:var(--lime)}
+.big{font-weight:800;letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.logo{font-weight:800;letter-spacing:-.045em;line-height:1}.logo b{color:var(--lime)}
+#gar{position:absolute;left:0;top:0;z-index:4}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:6;pointer-events:none}
+#mos{position:absolute;left:0;top:0;width:1080px;height:1920px;display:grid;grid-template-columns:repeat(3,360px);grid-template-rows:repeat(4,480px);transform-origin:540px 720px}
+#mos div{position:relative;overflow:hidden;border:5px solid var(--night)}
+#mos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chip{display:inline-block;padding:18px 28px;border-radius:22px;background:rgba(15,19,14,.82);border:2px solid rgba(200,240,60,.5);font-weight:800;font-size:32px;color:var(--white);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+</style></head><body>
+<div id="st">
+  <div class="sc" id="intro"><div class="ph"><img class="bg" src="../photos/salle.jpg" style="filter:brightness(.35) saturate(.8)"></div>
+    <div class="big" id="y26" style="position:absolute;left:0;right:0;top:800px;text-align:center;font-size:320px;text-shadow:0 20px 80px rgba(0,0,0,.8)">2026</div></div>
+  <div class="sc" id="coiffure"><div class="ph"><img class="bg" src="../photos/coiffure-femme.jpg"><img class="bg" id="clipA" src="clip-frames/f0339.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl">Coiffure femme &amp; homme · mon salon</span></div></div>
+  <div class="sc" id="bas"><div class="ph"><img class="bg" id="basimg" src="clip-frames/f0477.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl" id="lbas">On n’a pas lâché</span></div></div>
+  <div class="sc" id="livres"><div class="ph"><img class="bg" src="../photos/livres.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl">Livres</span></div></div>
+  <div class="sc" id="recits"><div class="ph"><img class="bg" src="../photos/telephone.jpg">
+      <div class="scr" style="left:330px;top:594px;width:423px;height:868px;border-radius:52px">
+        <div id="feed" style="position:absolute;inset:0"><img src="../visuels/post-1-joyeuses-fetes.png" style="height:423px;position:static;display:block"><img src="../visuels/post-3-sites-applis.png" style="height:423px;position:static;display:block;margin-top:22px"><img src="../visuels/post-2-merci-2026.png" style="height:423px;position:static;display:block;margin-top:22px"></div>
+        <i style="position:absolute;left:50%;top:14px;width:120px;height:30px;margin-left:-60px;border-radius:15px;background:#000"></i></div></div>
+    <div class="shade"></div><div class="bot"><span class="lbl">Comptes de récits</span></div></div>
+  <div class="sc" id="podcast"><div class="ph"><img class="bg" src="../photos/podcast.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl">Podcasts</span></div></div>
+  <div class="sc" id="series"><div class="ph"><img class="bg" src="../photos/tournage.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl">Notre série · en tournage</span></div></div>
+  <div class="sc" id="web"><div class="ph"><img class="bg" src="../photos/web.jpg"></div><div class="shade"></div>
+    <div class="win" id="w1" style="left:70px;top:820px;width:940px"><div class="bar"><i></i><i></i><i></i></div><img src="../shots/page-fetes-desktop.png"></div>
+    <div class="bot"><span class="lbl">Sites web</span></div></div>
+  <div class="sc" id="whatsapp"><div class="ph"><img class="bg" src="../photos/boutique-whatsapp.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl">Boutiques WhatsApp</span></div></div>
+  <div class="sc" id="visuels"><div class="ph"><img class="bg" src="../photos/visuel-produit.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl">Vos produits en jolis visuels</span></div></div>
+  <div class="sc" id="qr"><div class="ph"><img class="bg" src="../photos/qr.jpg"></div><div class="shade"></div>
+    <div class="win" id="w2" style="left:540px;top:560px;width:470px;border-radius:40px;border:10px solid #111"><img src="../shots/app-menu-mobile-photos.png"></div>
+    <div class="bot"><span class="lbl">QR codes de commande</span></div></div>
+  <div class="sc" id="page"><div class="ph"><img class="bg" src="../photos/page.jpg"></div><div class="shade"></div>
+    <div class="win" id="w4" style="left:70px;top:900px;width:940px"><div class="bar"><i></i><i></i><i></i></div><img src="../shots/omahub-desktop.png"></div>
+    <div class="bot"><span class="lbl">OMA · pages, galeries &amp; QR</span></div></div>
+  <div class="sc" id="saas"><div class="ph"><img class="bg" src="../photos/telephone.jpg">
+      <div class="scr" style="left:330px;top:594px;width:423px;height:868px;border-radius:52px"><img src="../shots/omar-live-mobile-top.png"></div></div>
+    <div class="shade"></div><div class="bot"><span class="lbl">SaaS · omar.</span></div></div>
+  <div class="sc" id="auto"><div class="ph"><img class="bg" src="../photos/auto.jpg"></div><div class="shade"></div>
+    <div id="flow" style="position:absolute;left:0;right:0;top:760px;display:flex;flex-direction:column;align-items:center;gap:26px">
+      <span class="chip">Une demande arrive</span><span class="chip" style="color:var(--lime)">↓ traitée automatiquement</span><span class="chip">C’est fait.</span></div>
+    <div class="bot"><span class="lbl">Automatisations</span></div></div>
+  <div class="sc" id="agent"><div class="ph"><img class="bg" src="../photos/agent.jpg"></div><div class="shade"></div>
+    <div class="win" id="w3" style="left:110px;top:1080px;width:600px;background:#f4f6ee;color:var(--ink);padding:26px 30px;border-radius:32px">
+      <div style="display:flex;align-items:center;gap:18px"><div style="width:72px;height:72px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:800;font-size:36px">A</div>
+        <div><div style="font-weight:800;font-size:36px">Aïcha</div><div style="font-weight:700;font-size:24px;color:#5b8a14">Agent IA · en ligne</div></div></div>
+      <div style="margin-top:22px;display:inline-flex;gap:10px;background:#e3e6da;border-radius:24px;padding:20px 26px" id="dots3"><i style="width:16px;height:16px;border-radius:50%;background:#7d8774"></i><i style="width:16px;height:16px;border-radius:50%;background:#7d8774"></i><i style="width:16px;height:16px;border-radius:50%;background:#7d8774"></i></div></div>
+    <div class="bot"><span class="lbl">Agents IA</span></div></div>
+  <div class="sc" id="recap"><div id="mos"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.8),rgba(10,12,9,.1) 35%,rgba(10,12,9,.1) 75%,rgba(10,12,9,.6))"></div></div>
+  <div class="sc" id="bosse"><div class="ph"><img class="bg" id="clipB" src="clip-frames/f0015.jpg"></div><div class="shade"></div><div class="bot"><span class="lbl">On continue</span></div></div>
+  <div class="sc" id="loin"><div class="ph"><img class="bg" src="../photos/nouvel-an.jpg" style="filter:blur(10px) brightness(.45)"></div>
+    <div style="position:absolute;left:110px;top:820px;width:860px;padding:56px;border-radius:44px;background:rgba(15,19,14,.78);border:2px solid rgba(255,255,255,.12)">
+      <div style="display:flex;justify-content:space-between;font-size:42px;font-weight:800"><span style="color:#7d8774">2026</span><span style="color:var(--lime)">2027</span></div>
+      <div style="height:44px;border-radius:22px;background:#ffffff14;margin-top:40px;overflow:hidden"><i id="bar" style="display:block;height:100%;border-radius:22px;background:linear-gradient(90deg,#9cc22a,#c8f03c)"></i></div>
+      <div style="margin-top:40px;font-size:38px;font-weight:700;color:var(--mute)">On continue<span id="dots" style="color:var(--lime)"></span></div></div></div>
+  <div class="sc" id="fin"><div class="ph"><img class="bg" src="../photos/nouvel-an.jpg"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,9,.78) 0%,rgba(10,12,9,.25) 35%,rgba(10,12,9,.35) 60%,rgba(10,12,9,.85) 100%)"></div>
+    <div id="merci" class="big" style="position:absolute;left:0;right:0;top:860px;text-align:center;font-size:220px;text-shadow:0 10px 60px rgba(0,0,0,.6)">Merci<span style="color:var(--lime)">.</span></div>
+    <div id="y27" class="big" style="position:absolute;left:0;right:0;top:760px;text-align:center;font-size:300px;text-shadow:0 10px 60px rgba(0,0,0,.6)"><span>202</span><span style="display:inline-block;height:300px;overflow:hidden;vertical-align:top"><span id="roll" style="display:block"><span style="display:block;color:#9aa092">6</span><span style="display:block;color:var(--lime);text-shadow:0 0 60px #c8f03c88">7</span></span></span></div>
+    <div id="card" style="position:absolute;left:110px;width:860px;top:900px">
+      <div style="background:#f4f6ee;color:var(--ink);border-radius:48px;padding:60px 40px;text-align:center;box-shadow:0 60px 120px -40px #000"><div class="logo" style="font-size:130px">Oma<b>.</b>MHD</div><div style="font-size:30px;font-weight:700;color:#6b7066;margin-top:16px">Développeur · Créateur digital</div></div>
+      <div id="pills" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px"><span class="lbl g" style="font-size:28px">Sites &amp; applis web</span><span class="lbl g" style="font-size:28px">Design &amp; branding</span><span class="lbl g" style="font-size:28px">Vidéo &amp; motion</span><span class="lbl g" style="font-size:28px">IA &amp; automatisation</span></div>
+      <div id="jf" style="text-align:center;margin-top:48px"><span class="lbl">Joyeuses fêtes</span></div></div></div>
+  <svg id="gar" width="1080" height="200"><path d="M-20 50 Q 270 170 540 80 T 1100 60" fill="none" stroke="#3b4632" stroke-width="4" id="gpath"/><g id="bulbs"></g></svg>
+  <div class="mark">Oma<b>.</b>MHD</div>
+  <div id="cap"></div>
+  <div id="flash"></div>
+</div>
+<script>
+const OFF=0.6, DURATION=53.6; window.DURATION=DURATION;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+const gp=$('gpath'),L=gp.getTotalLength(),BUL=[];
+for(let i=0;i<22;i++){const pt=gp.getPointAtLength(L*(i+.5)/22);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y+12);c.setAttribute('r',9);c.setAttribute('fill',i%2?'#c8f03c':'#f2d27a');$('bulbs').appendChild(c);BUL.push({c,p:i*1.7})}
+['livres','telephone','podcast','tournage','coiffure-femme','web','boutique-whatsapp','visuel-produit','qr','coiffure-femme2','salon-oma','nouvel-an'].forEach(n=>{const d=document.createElement('div');d.innerHTML=`<img src="../photos/${n}.jpg">`;$('mos').appendChild(d)});
+// temps = voix off v7 (secondes)
+const SC=[['intro',-1,2.6],['coiffure',2.6,7.5],['livres',7.5,9.0],['recits',9.0,12.05],['podcast',12.05,13.6],['series',13.6,14.5],['web',14.5,16.7],['whatsapp',16.7,18.8],['visuels',18.8,21.6],['qr',21.6,23.45],['page',23.45,25.9],['saas',25.9,28.35],['auto',28.35,30.2],['agent',30.2,33.15],['recap',33.15,35.0],['bas',35.0,38.45],['bosse',38.45,41.3],['loin',41.3,43.85],['fin',43.85,99]];
+const CAPS=[[0.05,2.55,'2026… quelle *année* !'],[2.71,7.45,'Au *salon*, on a coiffé des têtes, *femmes et hommes*, encore et encore.'],[7.58,8.95,'On a écrit des *livres*.'],[9.14,12.0,'Raconté des histoires, avec nos *comptes de récits*.'],[12.18,13.6,'Lancé des *podcasts*…'],[13.7,14.5,'… et nos *séries*.'],[14.65,16.7,'On a créé des *sites web* pour vous.'],[16.82,18.8,'Mis en place des *boutiques WhatsApp*.'],[18.92,21.6,'Transformé vos produits en *jolis visuels*.'],[21.7,23.45,'Des *QR codes* pour vos tables.'],[23.53,25.9,'Des *pages* qui réunissent toutes vos infos.'],[26.07,28.35,'On a lancé des *SaaS*, comme *Omar*.'],[28.48,30.15,'*Automatisé* votre travail.'],[30.2,33.1,'Donné vie à des *agents IA*, comme *Aïcha*.'],[33.33,35.0,'On a fait *plein de choses*.'],[35.15,37.3,'Il y a eu des *hauts*… et des *bas*.'],[37.4,38.45,'Mais on n’a *pas lâché*.'],[38.59,41.3,'On *continue de bosser*… et ce n’est que le *début*.'],[41.4,43.85,'Que Dieu nous aide à aller encore *plus loin*.'],[44.05,45.4,'*Merci* d’avoir été là.'],[45.45,48.0,'Belle et heureuse *année 2027* !'],[48.06,99,'*Oma MHD* vous souhaite de joyeuses fêtes !']];
+function setClip(img,t){const n=Math.min(692,Math.max(0,Math.round(t*30)));const src='clip-frames/f'+String(n).padStart(4,'0')+'.jpg';if(img.getAttribute('src')!==src)img.setAttribute('src',src)}
+window.settle=()=>Promise.all([$('clipA'),$('basimg'),$('clipB')].map(i=>i.decode().catch(()=>{})));
+function caption(v){const el=$('cap');let c=null;for(const k of CAPS)if(v>=k[0]-.06&&v<k[1])c=k;
+  if(!c){el.style.opacity=0;return}if(el.dataset.k!==c[2]){el.innerHTML=c[2].replace(/\*(.+?)\*/g,'<span class="hl">$1</span>');el.dataset.k=c[2]}
+  const a=eo(P(v,c[0]-.06,c[0]+.25));el.style.opacity=a;el.style.transform=`translateY(${(1-a)*34}px) scale(${.96+.04*a})`}
+function seek(T){
+  const v=T-OFF;caption(v);
+  BUL.forEach(b=>{const k=.5+.5*Math.sin(T*2.2+b.p);b.c.setAttribute('opacity',(.45+.55*k).toFixed(2))});
+  let fl=0;
+  SC.forEach(([id,a,b],i)=>{const el=$(id);const on=v>=a&&v<b;el.style.display=on?'block':'none';
+    if(i>0&&id!=='fin')fl=Math.max(fl,.35*(1-P(v,a,a+.18))*(v>=a?1:0));
+    if(!on)return;const ph=el.querySelector('.ph');
+    if(ph){const p=P(v,a,b);const punch=eo(P(v,a,a+.6));ph.style.transform=`scale(${(1.14-.08*punch)-.06*p})`}
+    const bt=el.querySelector('.bot');if(bt)bt.style.transform=`scale(${back(P(v,a+.15,a+.55))})`});
+  $('flash').style.opacity=fl.toFixed(3);
+  const yk=eo(P(v,-.6,1.2));$('y26').style.transform=`scale(${.85+.15*yk})`;$('y26').style.opacity=yk;
+  // vraie vidéo du salon
+  $('clipA').style.opacity=eo(P(v,4.9,5.25));
+  setClip($('clipA'),11.3+cl(v-4.9,0,2.6));setClip($('basimg'),15.9+cl(v-35.0,0,3.45));setClip($('clipB'),0.5+cl(v-38.45,0,2.85));
+  const g=eio(P(v,37.3,38.3));$('basimg').style.filter=`grayscale(${1-g}) brightness(${.7+.3*g})`;$('lbas').parentNode.style.opacity=eo(P(v,37.4,37.8));
+  $('feed').style.transform=`translateY(${-eio(P(v,9.6,11.8))*860}px)`;
+  const w1=back(P(v,14.9,15.5));$('w1').style.transform=`translateY(${(1-w1)*500}px) rotate(${(1-eo(P(v,14.9,15.5)))*-6}deg)`;$('w1').style.opacity=cl(w1*2);
+  const w2=back(P(v,21.95,22.5));$('w2').style.transform=`translateY(${(1-w2)*400}px) rotate(${4-4*w2}deg)`;$('w2').style.opacity=cl(w2*2);
+  const w4=back(P(v,23.85,24.45));$('w4').style.transform=`translateY(${(1-w4)*500}px) rotate(${(1-eo(P(v,23.85,24.45)))*5}deg)`;$('w4').style.opacity=cl(w4*2);
+  const w3=back(P(v,30.9,31.45));$('w3').style.transform=`translateY(${(1-w3)*300}px)`;$('w3').style.opacity=cl(w3*2);
+  [...$('dots3').children].forEach((d,i)=>d.style.transform=`translateY(${-8*Math.max(0,Math.sin(T*8-i*.9))}px)`);
+  [...$('flow').children].forEach((c,i)=>{const k=back(P(v,28.6+i*.4,29.0+i*.4));c.style.opacity=cl(k*2);c.style.transform=`scale(${k})`});
+  const z=eio(P(v,33.25,34.7));$('mos').style.transform=`scale(${3-2*z})`;
+  $('bar').style.width=(10+eio(P(v,41.5,43.6))*88).toFixed(1)+'%';$('dots').textContent='...'.slice(0,1+Math.floor(T*3)%3);
+  const m=eo(P(v,44.05,44.45))*(1-P(v,45.1,45.45));$('merci').style.opacity=m;$('merci').style.transform=`scale(${.9+.1*eo(P(v,44.05,44.6))})`;
+  const up=eo(P(v,47.6,48.2));$('y27').style.opacity=eo(P(v,45.45,45.95));$('y27').style.top=(760-up*240)+'px';$('y27').style.transform=`scale(${1-up*.45})`;
+  $('roll').style.transform=`translateY(${-eio(P(v,46.0,47.1))*300}px)`;
+  const c=back(P(v,48.06,48.7));$('card').style.opacity=cl(c);$('card').style.transform=`translateY(${(1-c)*200}px)`;
+  [...$('pills').children].forEach((p,i)=>p.style.opacity=eo(P(v,48.8+i*.15,49.2+i*.15)));$('jf').style.opacity=eo(P(v,49.7,50.2));
+  $('gar').style.opacity=v<2.6||v>=43.85?1:0;
+}
+window.seek=seek;seek(0);
+window.ready=Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+</script></body></html>

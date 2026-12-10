@@ -10,3 +10,5 @@
 livres, podcast, tournage, telephone, montage, nouvel-an (vidIQ) ;
 web, page, auto, agent, salle, qr (FLUX).
 (Les anciennes images IA de coiffure ont été remplacées.)
+- boutique-whatsapp.jpg (Mugabi Owen) : https://unsplash.com/photos/g0-VSbPrOnc
+- visuel-produit.jpg (Sofia Lasheva) : https://unsplash.com/photos/NBVJijwnnV4
