@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Oma MHD — 2026, l'année où on a construit</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f130e;--night2:#1a2016;--lime:#c8f03c;--white:#f4f6ee;--ink:#121411;--gold:#f2d27a;--mute:#9aa092}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--night);font-family:Manrope,system-ui,sans-serif;color:var(--white)}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(900px 700px at 50% 108%,#2c3a14 0%,#1b2411 40%,transparent 75%),radial-gradient(700px 500px at 50% -10%,#1d2617 0%,transparent 70%),var(--night)}
+#sky,#gar{position:absolute;left:0;top:0}
+#cap{position:absolute;left:70px;right:70px;top:250px;text-align:center;font-size:72px;line-height:1.16;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+#cap .hl{background:var(--lime);color:var(--ink);border-radius:18px;padding:0 .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mark{position:absolute;top:60px;right:70px;font-weight:800;font-size:28px;color:#5d6656}
+.a{position:absolute}
+.lbl{display:inline-flex;align-items:center;gap:12px;border-radius:999px;font-weight:800;font-size:34px;padding:14px 30px;background:var(--lime);color:var(--ink);white-space:nowrap}
+.lbl.g{background:#ffffff12;color:var(--white);border:2px solid #ffffff22}
+.tile{background:var(--night2);border:2px solid #2a3324;border-radius:40px;box-shadow:0 50px 100px -40px #000c;overflow:hidden}
+.book{position:absolute;width:250px;height:360px;border-radius:10px 26px 26px 10px;box-shadow:0 40px 80px -30px #000d;padding:34px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.book::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:4px;background:#00000022}
+.book b{font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.book i{font-style:normal;font-size:20px;font-weight:700;opacity:.7}
+.shot{position:absolute;border-radius:28px;overflow:hidden;border:6px solid #2a3324;box-shadow:0 50px 100px -40px #000d;background:#000}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.big{font-size:300px;font-weight:800;letter-spacing:-.06em;line-height:1;white-space:nowrap}
+.logo{font-size:150px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.logo b{color:var(--lime)}
+.ep{position:absolute;width:280px;height:400px;border-radius:30px;background:linear-gradient(160deg,#26301d,#131810);border:2px solid #2e3a26;box-shadow:0 40px 80px -30px #000d;padding:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.ep small{font-size:22px;font-weight:700;color:var(--mute)}.ep b{font-size:36px;letter-spacing:-.02em}
+</style></head><body>
+<div id="st">
+  <svg id="sky" width="1080" height="1920"></svg>
+  <svg id="gar" width="1080" height="220"><path d="M-20 60 Q 270 190 540 90 T 1100 70" fill="none" stroke="#3b4632" stroke-width="4" id="gpath"/><g id="bulbs"></g></svg>
+  <div class="mark">OMA</div>
+  <div id="cap"></div>
+  <div id="layer"></div>
+  <div id="pre" style="position:absolute;left:-4000px;top:0;width:10px;height:10px;overflow:hidden"><img src="../shots/app-patron-desktop.png"><img src="../shots/omar-desktop.png"><img src="../shots/promo-frame-menu.png"><img src="../shots/promo-frame-dashboard.png"></div>
+</div>
+<script>
+const OFF=0.6, DURATION=28.4; window.DURATION=DURATION;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let sd=11;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+// étoiles dans les marges + guirlande
+const sky=document.getElementById('sky'), STARS=[];
+for(let i=0;i<70;i++){const x=rnd()*1080,y=180+rnd()*1700;if(y>200&&y<560&&x>60&&x<1020)continue;if(y>620&&y<1620&&x>70&&x<1010)continue;
+  const s=6+rnd()*14,c=rnd()<.5?'#f2d27a':'#c8f03c';const g=document.createElementNS('http://www.w3.org/2000/svg','path');
+  g.setAttribute('d',`M${x} ${y-s}C${x+s*.12} ${y-s*.12} ${x+s*.12} ${y-s*.12} ${x+s} ${y}C${x+s*.12} ${y+s*.12} ${x+s*.12} ${y+s*.12} ${x} ${y+s}C${x-s*.12} ${y+s*.12} ${x-s*.12} ${y+s*.12} ${x-s} ${y}C${x-s*.12} ${y-s*.12} ${x-s*.12} ${y-s*.12} ${x} ${y-s}Z`);
+  g.setAttribute('fill',c);sky.appendChild(g);STARS.push({g,w:.8+rnd()*1.6,p:rnd()*6})}
+const gp=document.getElementById('gpath'),L=gp.getTotalLength(),BUL=[];
+for(let i=0;i<22;i++){const pt=gp.getPointAtLength(L*(i+.5)/22);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y+12);c.setAttribute('r',9);c.setAttribute('fill',i%2?'#c8f03c':'#f2d27a');document.getElementById('bulbs').appendChild(c);BUL.push({c,p:i*1.7})}
+const CAPS=[[0,2.98,'2026… on a *construit* beaucoup.'],[3.0,4.34,'On a écrit des *livres*.'],[4.36,5.98,'Lancé des *podcasts*.'],[6.0,8.7,'Créé des *séries*, comme notre série du moment.'],[8.72,12.5,'Des *comptes de récits*, des plateformes, des SaaS.'],[12.52,15.62,'Des *vidéos* pour vous. Vos *logos* animés.'],[15.64,18.7,'Et on n’a pas fini : on *continue*.'],[18.72,20.1,'*Merci* d’avoir été là.'],[20.12,22.62,'Belle et heureuse *année 2027*.'],[22.64,99,'*Oma MHD* vous souhaite de joyeuses fêtes.']];
+function caption(v){const el=document.getElementById('cap');let c=null;for(const k of CAPS)if(v>=k[0]-.06&&v<k[1])c=k;
+  if(!c){el.style.opacity=0;return}if(el.dataset.k!==c[2]){el.innerHTML=c[2].replace(/\*(.+?)\*/g,'<span class="hl">$1</span>');el.dataset.k=c[2]}
+  const a=eo(P(v,c[0]-.06,c[0]+.25));el.style.opacity=a;el.style.transform=`translateY(${(1-a)*30}px)`}
+const inout=(v,a,b,fi=.4,fo=.35)=>eo(P(v,a,a+fi))*(1-P(v,b-fo,b));
+const IMG=s=>`<img src="../shots/${s}">`;
+function seek(T){
+  const v=T-OFF;caption(v);let h='';
+  STARS.forEach(s=>{const k=.5+.5*Math.sin(T*s.w+s.p);s.g.setAttribute('opacity',(.25+.7*k*k).toFixed(2))});
+  BUL.forEach(b=>{const k=.5+.5*Math.sin(T*2.2+b.p);b.c.setAttribute('opacity',(.45+.55*k).toFixed(2))});
+  // S1 2026
+  if(v<3.2){const o=inout(v,-.3,3.1,.6,.4),s=.9+.1*eo(P(v,-.3,1));
+    h+=`<div class="a" style="left:0;right:0;top:820px;text-align:center;opacity:${o};transform:scale(${s})"><div class="big" style="color:#3a4532">2026</div></div>
+    <div class="a" style="left:0;right:0;top:1180px;text-align:center;opacity:${inout(v,1.6,3.1)}"><span class="lbl g">Une année de créations</span></div>`}
+  // S2 livres
+  if(v>=2.8&&v<4.6){const o=inout(v,2.85,4.5);
+    [['#c8f03c','#121411','',-10,140],['#f4f6ee','#121411','',4,415],['#2c3a1e','#f4f6ee','',12,690]].forEach((b,i)=>{const a=back(P(v,2.9+i*.14,3.4+i*.14));
+      h+=`<div class="book" style="left:${b[4]}px;top:${760+(i==1?-40:0)}px;background:${b[0]};color:${b[1]};opacity:${o*cl(a)};transform:translateY(${(1-a)*300}px) rotate(${b[3]}deg)"><i>Oma MHD</i><span style="display:block"><em style="display:block;height:14px;width:80%;border-radius:7px;background:currentColor;opacity:.35;margin-bottom:12px"></em><em style="display:block;height:14px;width:55%;border-radius:7px;background:currentColor;opacity:.35"></em></span></div>`});
+    h+=`<div class="a" style="left:0;right:0;top:1290px;text-align:center;opacity:${o}"><span class="lbl">Livres</span></div>`}
+  // S3 podcasts
+  if(v>=4.2&&v<6.2){const o=inout(v,4.3,6.1);let bars='';for(let i=0;i<26;i++){const k=.25+.75*Math.abs(Math.sin(T*7+i*.7)*Math.cos(T*3.1+i*.37));bars+=`<i style="display:inline-block;width:14px;margin:0 5px;border-radius:7px;background:${i%3?'#c8f03c':'#f2d27a'};height:${20+k*150}px;vertical-align:middle"></i>`}
+    h+=`<div class="tile a" style="left:110px;top:700px;width:860px;height:520px;opacity:${o};transform:scale(${.92+.08*eo(P(v,4.3,4.8))});display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px">
+      <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#f4f6ee" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg><div style="height:180px;display:flex;align-items:center">${bars}</div></div>
+      <div class="a" style="left:0;right:0;top:1290px;text-align:center;opacity:${o}"><span class="lbl">Podcasts</span></div>`}
+  // S4 séries
+  if(v>=5.8&&v<8.9){const o=inout(v,5.9,8.8);
+    [['Épisode 1',90,-6],['Épisode 2',400,0],['Épisode 3',710,6]].forEach((e,i)=>{const a=back(P(v,6.0+i*.18,6.5+i*.18));const now=i==2&&v>7.1;
+      h+=`<div class="ep" style="left:${e[1]}px;top:${740+(i==1?-30:0)}px;opacity:${o*cl(a)};transform:translateY(${(1-a)*200}px) rotate(${e[2]}deg) scale(${now?1.06:1});${now?'border-color:#c8f03c;box-shadow:0 0 0 4px #c8f03c44,0 40px 80px -30px #000d':''}">
+      <svg width="64" height="64" viewBox="0 0 24 24" style="margin-bottom:auto"><circle cx="12" cy="12" r="11" fill="${now?'#c8f03c':'#ffffff18'}"/><path d="M10 8v8l6-4z" fill="${now?'#121411':'#f4f6ee'}"/></svg><small>Série</small><b>${e[0]}</b></div>`});
+    const nb=back(P(v,7.1,7.5));h+=`<div class="a" style="left:0;right:0;top:1250px;text-align:center;opacity:${o*cl(nb)};transform:scale(${nb})"><span class="lbl">Notre série du moment · en cours</span></div>`}
+  // S5 récits, plateformes, SaaS
+  if(v>=8.5&&v<12.7){const o=inout(v,8.6,12.6);
+    const it=[[9.44,'Comptes de récits'],[10.64,'Plateformes'],[11.6,'SaaS']];
+    // récits : grille de publications
+    let a=back(P(v,9.3,9.8));let grid='';for(let i=0;i<9;i++)grid+=`<i style="display:block;border-radius:12px;background:${['#c8f03c','#26301d','#f4f6ee','#2c3a1e','#f2d27a33','#c8f03c55','#1d2617','#f4f6ee22','#c8f03c'][i]}"></i>`;
+    h+=`<div class="tile a" style="left:80px;top:640px;width:300px;height:520px;padding:24px;opacity:${o*cl(a)};transform:translateY(${(1-a)*200}px) rotate(-4deg)"><div style="font-weight:800;font-size:26px;margin-bottom:16px">Récits</div><div style="display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:120px;gap:8px">${grid}</div></div>`;
+    a=back(P(v,10.5,11.0));h+=`<div class="shot" style="left:330px;top:760px;width:690px;height:470px;opacity:${o*cl(a)};transform:translateY(${(1-a)*200}px) rotate(2deg)">${IMG('app-patron-desktop.png')}</div>`;
+    a=back(P(v,11.45,11.95));h+=`<div class="shot" style="left:120px;top:1130px;width:760px;height:475px;opacity:${o*cl(a)};transform:translateY(${(1-a)*200}px) rotate(-2deg)">${IMG('omar-desktop.png')}</div>`;
+    it.forEach(([t,s],i)=>{const k=eo(P(v,t,t+.35));h+=`<div class="a" style="left:${[90,600,640][i]}px;top:${[1180,1250,1640][i]}px;opacity:${o*k}"><span class="lbl${i==0?'':' g'}" style="font-size:30px">${s}</span></div>`})}
+  // S6 vidéos + logos
+  if(v>=12.3&&v<15.8){const o=inout(v,12.4,15.7);
+    let a=back(P(v,12.5,13.0));h+=`<div class="shot" style="left:90px;top:640px;width:400px;height:711px;opacity:${o*cl(a)};transform:translateY(${(1-a)*200}px) rotate(-5deg)">${IMG('promo-frame-menu.png')}</div>`;
+    a=back(P(v,12.7,13.2));h+=`<div class="shot" style="left:560px;top:600px;width:400px;height:711px;opacity:${o*cl(a)*(1-eo(P(v,14.1,14.5))*.7)};transform:translateY(${(1-a)*200}px) rotate(4deg)">${IMG('promo-frame-dashboard.png')}</div>`;
+    const pl=back(P(v,13.0,13.4));h+=`<div class="a" style="left:440px;top:900px;width:170px;height:170px;border-radius:50%;background:var(--lime);display:grid;place-items:center;opacity:${o*cl(pl)};transform:scale(${pl})"><svg width="70" height="70" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#121411"/></svg></div>`;
+    // logo animé
+    const lg=P(v,14.2,15.4);if(lg>0){const sp=eo(lg);
+      h+=`<div class="tile a" style="left:140px;top:1180px;width:800px;height:330px;opacity:${o*eo(P(v,14.2,14.5))};display:grid;place-items:center;transform:scale(${.85+.15*back(P(v,14.2,14.7))})"><div class="logo">${'Oma'.split('').map((c,i)=>`<span style="display:inline-block;transform:translateY(${(1-eo(P(v,14.3+i*.08,14.7+i*.08)))*80}px);opacity:${eo(P(v,14.3+i*.08,14.6+i*.08))}">${c}</span>`).join('')}<b style="display:inline-block;transform:scale(${back(P(v,14.6,15.0))*1})">.</b>${'MHD'.split('').map((c,i)=>`<span style="display:inline-block;transform:translateY(${(1-eo(P(v,14.7+i*.08,15.1+i*.08)))*-80}px);opacity:${eo(P(v,14.7+i*.08,15.0+i*.08))}">${c}</span>`).join('')}</div></div>`}
+    h+=`<div class="a" style="left:0;right:0;top:1560px;text-align:center;opacity:${o*eo(P(v,14.3,14.6))}"><span class="lbl">Logos animés</span></div>`;
+    h+=`<div class="a" style="left:0;right:0;top:1400px;text-align:center;opacity:${o*eo(P(v,13.1,13.4))*(1-eo(P(v,14.0,14.3)))}"><span class="lbl">Vidéos &amp; motion</span></div>`}
+  // S7 on continue
+  if(v>=15.4&&v<18.9){const o=inout(v,15.5,18.8),pr=eio(P(v,16.0,18.3));
+    h+=`<div class="tile a" style="left:110px;top:760px;width:860px;height:440px;padding:56px;opacity:${o};transform:translateY(${(1-eo(P(v,15.5,16)))*80}px)">
+      <div style="display:flex;justify-content:space-between;font-size:40px;font-weight:800"><span style="color:#5d6656">2026</span><span style="color:var(--lime)">2027</span></div>
+      <div style="height:44px;border-radius:22px;background:#ffffff10;margin-top:40px;overflow:hidden"><i style="display:block;height:100%;width:${(8+pr*90).toFixed(1)}%;border-radius:22px;background:linear-gradient(90deg,#9cc22a,#c8f03c)"></i></div>
+      <div style="margin-top:40px;font-size:38px;font-weight:700;color:var(--mute)">Prochain projet en cours<span style="color:var(--lime)">${'...'.slice(0,1+Math.floor(T*3)%3)}</span></div></div>`}
+  // S8 merci / 2027 / fin
+  if(v>=18.5){
+    const m=inout(v,18.6,20.2);
+    h+=`<div class="a" style="left:0;right:0;top:860px;text-align:center;opacity:${m};transform:scale(${.9+.1*eo(P(v,18.6,19.1))})"><div class="big" style="font-size:220px">Merci<span style="color:var(--lime)">.</span></div></div>`;
+    if(v>=20.0){const y=eo(P(v,20.1,20.6))*(1-eo(P(v,22.4,22.8))*.0), roll=eio(P(v,20.5,21.7)), up=eo(P(v,22.5,23.1));
+      h+=`<div class="a" style="left:0;right:0;top:${760-up*190}px;text-align:center;opacity:${y};transform:scale(${1-up*.42})"><div class="big"><span>202</span><span style="display:inline-block;height:300px;overflow:hidden;vertical-align:top"><span style="display:block;transform:translateY(${-roll*300}px)"><span style="display:block;color:#3a4532">6</span><span style="display:block;color:var(--lime);text-shadow:0 0 60px #c8f03c66">7</span></span></span></div></div>`;
+      const c=back(P(v,22.7,23.3));if(c>0)h+=`<div class="a" style="left:110px;width:860px;top:${860+(1-c)*200}px;opacity:${cl(c)}"><div style="background:#f4f6ee;color:var(--ink);border-radius:48px;padding:60px 40px;text-align:center;box-shadow:0 60px 120px -40px #000">
+        <div class="logo" style="font-size:130px">Oma<b>.</b>MHD</div><div style="font-size:30px;font-weight:700;color:#6b7066;margin-top:16px">Développeur · Créateur digital</div></div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:44px">${['Sites & applis web','Design & branding','Vidéo & motion','IA & automatisation'].map((s,i)=>`<span class="lbl g" style="font-size:28px;opacity:${eo(P(v,23.4+i*.15,23.8+i*.15))}">${s}</span>`).join('')}</div>
+        <div style="text-align:center;margin-top:56px;opacity:${eo(P(v,24.4,24.9))}"><span class="lbl">Joyeuses fêtes</span></div></div>`}
+  }
+  document.getElementById('layer').innerHTML=h;
+}
+window.seek=seek;seek(0);
+window.ready=Promise.all([...document.querySelectorAll('#pre img')].map(i=>i.decode().catch(()=>{})));
+</script></body></html>
