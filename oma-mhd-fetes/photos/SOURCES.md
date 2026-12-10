@@ -28,4 +28,5 @@ Photos réelles, licence Unsplash (gratuite). Ce sont des photos d'illustration 
 - barbier.jpg : Obi, https://unsplash.com/photos/-sRVfY0f2d8
 - marche.jpg : Muhammad-Taha Ibrahim, https://unsplash.com/photos/7CWzZ_3Z04s
 - tel3.jpg : Jabari Timothy, https://unsplash.com/photos/4fDVYYFvelU
+- vendeuse.jpg : Segun Osunyomi, https://unsplash.com/photos/SyZAgFOKgho
 - Écran du téléphone : vraie capture d'Omar (shots/omar-live-mobile-top.png)
