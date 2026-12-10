@@ -16,3 +16,8 @@ web, page, auto, agent, salle, qr (FLUX).
 ## Livres OMA MHD (Drive de l'utilisateur, couvertures réelles)
 - livres-oma/rissi-t1.jpg, rissi-t2.jpg, rissi-t3.jpg : couvertures « Les Contes de Rissi » tomes 1 à 3 (PDF du Drive, page 1).
 - livres-oma/ebook-e1.jpg, ebook-e9.jpg, ebook-e14.jpg : couvertures des ebooks OMA MHD (L'ADN de l'expert, Le coiffeur que personne ne peut copier, Le mythe de la passion).
+
+## Séries (Drive de l'utilisateur)
+- rush/serie-s04e02.mp4, rush/serie-s04e03.mp4 : épisodes réels « Série 04 · L'ADN de l'expert ».
+- photos/serie-s04e02.jpg, serie-s04e03.jpg, serie-s04e03-b.jpg : images extraites de ces épisodes.
+- Titres des podcasts : fichiers audio réels du dossier « Audio. Ebook OMA MHD ».
