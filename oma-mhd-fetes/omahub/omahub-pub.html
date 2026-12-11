@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>OMA — pub (1080×1920)</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#FBFAF4;--cr2:#F1EFE2;--g:#19342C;--g2:#244A3E;--lime:#B8E85A;--ol:#6E8F2E;--mute:#5E6B64;--line:#E3E2D6}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cr)}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Manrope,system-ui,sans-serif;color:var(--g);
+ background:radial-gradient(1100px 800px at 50% 20%,#FFFFFB 0%,var(--cr) 55%,var(--cr2) 100%)}
+.sc{position:absolute;inset:0;visibility:hidden}
+.bgd{position:absolute;inset:0;background:radial-gradient(1000px 900px at 50% 40%,#2A5244 0%,var(--g) 60%,#10241E 100%)}
+.kick{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:26px;letter-spacing:.3em;color:var(--ol)}
+.kick::before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--lime);margin-right:18px;vertical-align:3px}
+.h{position:absolute;left:60px;right:60px;text-align:center;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.035em}
+.h b{color:var(--ol);font-weight:800}
+.dk .h{color:#fff}.dk .h b{color:var(--lime)}.dk .kick{color:var(--lime)}
+.sub{position:absolute;left:0;right:0;text-align:center;font-family:'DM Sans',sans-serif;font-weight:500;font-size:36px;color:var(--mute)}
+.tile{position:absolute;width:440px;height:520px;border-radius:36px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(25,52,44,.55)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:22px;bottom:22px;background:var(--g);color:#fff;border-radius:18px;padding:14px 22px;font-weight:700;font-size:30px}
+.tile span i{display:block;font-style:normal;font-size:18px;font-weight:800;color:var(--lime);letter-spacing:.06em}
+/* phone */
+.ph{position:absolute;left:250px;width:580px;height:1130px;border-radius:78px;background:var(--g);padding:18px;box-shadow:0 60px 100px -40px rgba(25,52,44,.6)}
+.scr{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#FDFDF8}
+.scr .hd{height:300px;overflow:hidden}.scr .hd img{width:100%;height:100%;object-fit:cover}
+.av{position:absolute;left:50%;top:236px;width:124px;height:124px;margin-left:-62px;border-radius:50%;border:6px solid #fff;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.av img{width:100%;height:100%;object-fit:cover}
+.pt{position:absolute;left:0;right:0;top:376px;text-align:center;font-weight:800;font-size:42px;letter-spacing:-.02em}
+.ps{position:absolute;left:0;right:0;top:432px;text-align:center;font-size:18px;font-weight:800;letter-spacing:.2em;color:var(--mute)}
+.btn{position:absolute;left:34px;right:34px;height:84px;border-radius:22px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;gap:18px;padding:0 26px;font-weight:700;font-size:28px}
+.btn.on{background:var(--lime);border-color:var(--lime)}
+.btn svg{width:34px;height:34px;flex:none}
+.btn .ar{margin-left:auto;width:26px;height:26px}
+.gal{position:absolute;left:34px;right:34px;display:flex;gap:14px}
+.gal div{flex:1;height:150px;border-radius:18px;overflow:hidden}.gal img{width:100%;height:100%;object-fit:cover}
+.lbl{position:absolute;left:38px;font-size:17px;font-weight:800;letter-spacing:.18em;color:var(--mute)}
+/* floating chips */
+.fl{position:absolute;background:#fff;border-radius:26px;padding:20px 26px;display:flex;align-items:center;gap:18px;box-shadow:0 24px 50px -22px rgba(25,52,44,.45);border:2px solid #EEF0E4}
+.fl .ic{width:64px;height:64px;border-radius:18px;background:#EEF6DC;display:grid;place-items:center}
+.fl .ic svg{width:34px;height:34px}
+.fl b{display:block;font-size:30px;font-weight:800}
+.fl small{display:block;font-size:17px;font-weight:800;letter-spacing:.16em;color:var(--mute)}
+/* file rows */
+.panel{position:absolute;left:110px;right:110px;background:#fff;border-radius:44px;padding:44px;box-shadow:0 40px 80px -40px rgba(25,52,44,.5);border:2px solid #EEF0E4}
+.panel h4{font-size:22px;font-weight:800;letter-spacing:.22em;color:var(--mute);margin-bottom:26px}
+.row{height:108px;border-radius:24px;border:2px solid var(--line);display:flex;align-items:center;gap:22px;padding:0 26px;margin-top:18px;font-weight:700;font-size:32px}
+.row .fi{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;font-size:18px;font-weight:800}
+.row .st{margin-left:auto;font-size:22px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:10px 18px}
+.out .st{background:var(--g);color:var(--lime)}.in .st{background:#EEF6DC;color:var(--ol)}
+.wait .st{background:#F1EFE2;color:var(--mute)}
+.qrc{position:absolute;left:240px;width:600px;top:640px;background:#fff;border-radius:52px;padding:50px;text-align:center;box-shadow:0 50px 90px -40px rgba(25,52,44,.55)}
+.qrc img{width:500px;height:500px;display:block}
+.badge{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--g);color:#fff;border-radius:999px;padding:22px 40px;font-weight:800;font-size:36px;display:flex;align-items:center;gap:16px}
+.badge svg{width:40px;height:40px}
+.price{position:absolute;left:90px;right:90px;height:290px;border-radius:44px;padding:44px 52px;background:#fff;border:2px solid var(--line);box-shadow:0 30px 60px -34px rgba(25,52,44,.45)}
+.price small{display:block;font-size:22px;font-weight:800;letter-spacing:.22em;color:var(--mute)}
+.price .t{font-size:52px;font-weight:800;margin-top:10px}
+.price .p{position:absolute;right:52px;top:70px;text-align:right;font-weight:800;font-size:96px;letter-spacing:-.04em}
+.price .p i{display:block;font-style:normal;font-size:26px;letter-spacing:0;color:var(--mute);font-weight:700}
+.price .f{font-family:'DM Sans',sans-serif;font-size:28px;color:var(--mute);margin-top:22px;font-weight:500}
+.price.pro{background:var(--g);border-color:var(--g);color:#fff}.price.pro small,.price.pro .p i,.price.pro .f{color:#B9C9BF}.price.pro .p{color:var(--lime)}
+.word{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:170px;letter-spacing:-.05em}
+.word i{font-style:normal;color:var(--lime)}
+.lock{position:absolute;left:0;right:0;text-align:center}
+.url{position:absolute;left:0;right:0;text-align:center;font-family:'DM Sans',sans-serif;font-weight:700;font-size:34px;color:#fff}
+.cta{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--lime);color:var(--g);border-radius:28px;padding:30px 56px;font-weight:800;font-size:44px}
+.dot{position:absolute;border-radius:50%;background:var(--lime)}
+</style></head>
+<body><div id="v">
+
+<!-- INTRO : signature -->
+<div class="sc" data-a="-2.2" data-b="0.15">
+ <div class="kick" style="top:700px;font-size:30px;color:var(--g)" data-in="-2.15">OMA MHD</div>
+ <div class="sub" style="top:756px;font-size:46px;font-weight:500;font-style:italic;color:var(--ol)" data-in="-2.0">présente</div>
+ <div style="position:absolute;left:390px;top:900px;width:300px;height:300px" data-in="-1.5" class="pop"><img src="src/oma-mark.svg" style="width:300px;height:300px"></div>
+ <div class="word" style="top:1230px;font-size:120px" data-in="-1.15">oma<span style="color:var(--lime)">.</span></div>
+</div>
+
+<!-- 1 éparpillé -->
+<div class="sc" data-a="0.1" data-b="4.45">
+ <div class="h" style="top:190px;font-size:84px" data-in="0.15">Ton salon, ton resto,<br>tes cours, ton mariage…</div>
+ <div class="tile" style="left:80px;top:520px" data-in="0.24" data-rot="-9" data-dx="-60" data-dy="-40"><img src="src/salon.jpg"><span><i>BEAUTÉ</i>Salon</span></div>
+ <div class="tile" style="left:560px;top:520px" data-in="0.96" data-rot="8" data-dx="70" data-dy="-20"><img src="src/resto.jpg"><span><i>RESTAURATION</i>Resto</span></div>
+ <div class="tile" style="left:80px;top:1080px" data-in="1.8" data-rot="7" data-dx="-50" data-dy="40"><img src="src/prof.jpg"><span><i>ÉDUCATION</i>Cours</span></div>
+ <div class="tile" style="left:560px;top:1080px" data-in="2.4" data-rot="-6" data-dx="60" data-dy="60"><img src="src/mariage.jpg"><span><i>ÉVÉNEMENT</i>Mariage</span></div>
+ <div class="badge" style="top:1660px;background:#fff;color:var(--g);border:3px solid var(--g)" data-in="3.2">Tout est éparpillé ?</div>
+</div>
+
+<!-- 2 Avec OMA -->
+<div class="sc dk" data-a="4.35" data-b="6.95">
+ <div class="bgd"></div>
+ <div style="position:absolute;left:420px;top:420px;width:240px;height:240px" data-in="4.43" class="pop"><img src="src/oma-mark.svg" style="width:240px;height:240px"></div>
+ <div class="h" style="top:760px;font-size:104px" data-in="4.72">Avec OMA,<br>tout tient sur<br><b>une seule page.</b></div>
+ <div class="sub" style="top:1200px;color:#B9C9BF" data-in="6.0">Ta page · ta galerie · tes fichiers · ton QR</div>
+</div>
+
+<!-- 3 la page -->
+<div class="sc" data-a="6.85" data-b="10.2">
+ <div class="kick" style="top:110px" data-in="6.9">UNE PAGE À TON IMAGE</div>
+ <div class="ph" style="top:200px" data-in="6.88">
+  <div class="scr">
+   <div class="hd"><img class="kb" src="src/salon.jpg"></div>
+   <div class="av"><img src="src/createur.jpg" style="object-position:50% 20%"></div>
+   <div class="pt">Ton studio</div><div class="ps">BEAUTÉ · BIEN-ÊTRE</div>
+   <div class="lbl" style="top:490px">LIENS &amp; CONTACT</div>
+   <div class="btn on" style="top:524px" data-in="7.04"><svg viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Prestations &amp; tarifs<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+   <div class="btn" style="top:622px" data-in="7.96"><svg viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#19342C"/></svg>Instagram<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+   <div class="btn" style="top:720px" data-in="8.72"><svg viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Réserver sur WhatsApp<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+   <div class="lbl" style="top:832px" data-in="9.25">GALERIE</div>
+   <div class="gal" style="top:866px" data-in="9.3"><div><img src="src/salon.jpg" style="object-position:70% 50%"></div><div><img src="src/fete.jpg"></div><div><img src="src/mariage.jpg"></div></div>
+  </div>
+ </div>
+ <div class="fl" style="left:40px;top:1380px" data-in="7.1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6E8F2E" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg></div><div><small>LIENS</small><b>Tout au même endroit</b></div></div>
+ <div class="fl" style="right:40px;top:1530px" data-in="9.35"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6E8F2E" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></div><div><small>GALERIE</small><b>Tes plus belles photos</b></div></div>
+</div>
+
+<!-- 4 fichiers -->
+<div class="sc" data-a="10.1" data-b="12.8">
+ <div class="h" style="top:220px" data-in="10.15">Tu partages.<br><b>Ils déposent.</b></div>
+ <div class="panel" style="top:620px" data-in="10.3">
+  <h4>FICHIERS</h4>
+  <div class="row out" data-in="10.77"><div class="fi" style="background:#FDECEC;color:#B03A2E">PDF</div>tarifs-2027.pdf<span class="st">PARTAGÉ</span></div>
+  <div class="row out" data-in="11.0"><div class="fi" style="background:#FDECEC;color:#B03A2E">PDF</div>cours-du-jour.pdf<span class="st">PARTAGÉ</span></div>
+  <div class="row in" data-in="11.84"><div class="fi" style="background:#EEF6DC;color:var(--ol)">JPG</div>photo-cliente.jpg<span class="st">REÇU</span></div>
+  <div class="row in" data-in="12.2"><div class="fi" style="background:#EEF6DC;color:var(--ol)">JPG</div>souvenir-01.jpg<span class="st">REÇU</span></div>
+ </div>
+ <div class="sub" style="top:1420px" data-in="12.3">Cours, menus, documents, photos…</div>
+</div>
+
+<!-- 5 QR -->
+<div class="sc" data-a="12.7" data-b="16.35">
+ <div class="h" style="top:200px" data-in="12.76">Ton QR code.<br><b>Toujours à jour.</b></div>
+ <div class="qrc" data-in="13.04"><img src="src/qr.png"></div>
+ <div class="dot" style="left:200px;top:600px;width:26px;height:26px" data-in="13.3"></div>
+ <div class="dot" style="left:860px;top:1250px;width:40px;height:40px" data-in="13.5"></div>
+ <div class="badge" style="top:1330px" data-in="14.9"><svg viewBox="0 0 24 24" fill="none" stroke="#B8E85A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Tu modifies ta page…</div>
+ <div class="badge" style="top:1460px;background:var(--lime);color:var(--g)" data-in="15.6"><svg viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>…le QR ne change pas</div>
+</div>
+
+<!-- 6 mariage -->
+<div class="sc" data-a="16.25" data-b="21.2">
+ <div class="kick" style="top:150px" data-in="16.3">MARIAGE &amp; ÉVÉNEMENT</div>
+ <div class="h" style="top:200px;font-size:86px" data-in="16.35">Les invités déposent.<br><b>Tu ouvres la galerie.</b></div>
+ <div class="panel" style="top:520px" data-in="17.2" data-out="19.3">
+  <h4>COLLECTE EN COURS</h4>
+  <div class="row wait" data-in="17.7"><div class="fi" style="background:#F1EFE2">JPG</div>photo_01.jpg<span class="st">EN ATTENTE</span></div>
+  <div class="row wait" data-in="17.95"><div class="fi" style="background:#F1EFE2">JPG</div>photo_02.jpg<span class="st">EN ATTENTE</span></div>
+  <div class="row wait" data-in="18.2"><div class="fi" style="background:#F1EFE2">JPG</div>photo_03.jpg<span class="st">EN ATTENTE</span></div>
+  <div class="badge" style="position:relative;left:auto;transform:none;display:inline-flex;margin-top:30px;font-size:30px;padding:16px 30px" data-in="18.6"><svg viewBox="0 0 24 24" fill="none" stroke="#B8E85A" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Invisible aux invités</div>
+ </div>
+ <div class="tile" style="left:60px;top:520px;width:960px;height:620px" data-in="19.36"><img class="kb" src="src/mariage.jpg"></div>
+ <div class="tile" style="left:60px;top:1170px;width:470px;height:380px" data-in="19.6"><img class="kb" src="src/fete.jpg"></div>
+ <div class="tile" style="left:550px;top:1170px;width:470px;height:380px" data-in="19.8"><img class="kb" src="src/resto.jpg" style="object-position:30% 50%"></div>
+ <div class="badge" style="top:1610px;background:var(--lime);color:var(--g)" data-in="20.1"><svg viewBox="0 0 24 24" fill="none" stroke="#19342C" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>Galerie ouverte à tous</div>
+</div>
+
+<!-- 7 tarifs -->
+<div class="sc" data-a="21.1" data-b="24.5">
+ <div class="h" style="top:250px" data-in="21.15">Commence<br><b>gratuitement.</b></div>
+ <div class="price" style="top:640px" data-in="21.2"><small>POUR DÉCOUVRIR</small><div class="t">Gratuit</div><div class="p">0<i>FCFA / mois</i></div><div class="f">1 page · lien &amp; QR dynamique · galerie &amp; fichiers</div></div>
+ <div class="price pro" style="top:980px" data-in="22.52"><small>POUR GRANDIR</small><div class="t">Pro</div><div class="p">10 000<i>FCFA / mois</i></div><div class="f">Jusqu'à 5 pages · sans la marque OMA</div></div>
+ <div class="sub" style="top:1330px;font-size:30px" data-in="23.4">Activation Pro par Mobile Money</div>
+</div>
+
+<!-- 8 fin -->
+<div class="sc dk" data-a="24.4" data-b="40">
+ <div class="bgd"></div>
+ <div style="position:absolute;left:420px;top:300px;width:240px;height:240px" data-in="24.45" class="pop"><img src="src/oma-mark.svg" style="width:240px;height:240px"></div>
+ <div class="word" style="top:560px;color:#fff" data-in="24.5">oma<i>.</i></div>
+ <div class="h" style="top:800px;font-size:80px" data-in="25.4">Crée ton espace<br><b>aujourd'hui.</b></div>
+ <div style="position:absolute;left:390px;top:1060px;width:300px;padding:22px;background:#fff;border-radius:32px" data-in="25.8"><img src="src/qr.png" style="width:256px;height:256px;display:block"></div>
+ <div class="url" style="top:1410px" data-in="26.0">omahub-dwvxbm6f.manus.space</div>
+ <div class="cta" style="top:1500px" data-in="26.3">Créer mon espace gratuit</div>
+ <div class="sub" style="top:1760px;font-size:22px;letter-spacing:.3em;font-weight:700;color:#8FA79A" data-in="27.0">UNE PRODUCTION OMA MHD</div>
+</div>
+
+</div>
+<script>
+const O=2.2, DURATION=O+26.9+2.9; window.DURATION=DURATION;
+const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3), eb=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const scs=[...document.querySelectorAll('.sc')];
+scs.forEach(s=>s.querySelectorAll('.kb').forEach((im,i)=>{im._dx=(i%2?-1:1)*14;im._dy=(i%3-1)*10}));
+function seek(T){
+ const t=T-O;
+ for(const s of scs){
+  const a=+s.dataset.a,b=+s.dataset.b,op=cl((t-a)/0.28)*cl((b-t)/0.28);
+  s.style.visibility=op>0?'visible':'hidden';s.style.opacity=op;
+  if(op<=0)continue;
+  s.querySelectorAll('[data-in]').forEach(e=>{
+   const p=eo((t-(+e.dataset.in))/0.5); let o=cl((t-(+e.dataset.in))/0.35);
+   if(e.dataset.out)o*=1-cl((t-(+e.dataset.out))/0.3);
+   e.style.opacity=o;
+   const cen=e.classList.contains('badge')&&e.style.position!=='relative'||e.classList.contains('cta')?'translateX(-50%) ':'';
+   let tr=cen+`translateY(${(1-p)*40}px)`;
+   if(e.classList.contains('pop'))tr=`scale(${0.4+0.6*eb((t-(+e.dataset.in))/0.6)})`;
+   if(e.dataset.rot){const k=eo((t-3.2)/0.7);tr+=` translate(${k*e.dataset.dx}px,${k*e.dataset.dy}px) rotate(${k*e.dataset.rot}deg) scale(${1-0.08*k})`;}
+   if(e.classList.contains('ph'))tr+=` scale(${0.94+0.06*p})`;
+   e.style.transform=tr;
+  });
+  s.querySelectorAll('.kb').forEach(im=>{
+   const k=cl((t-a)/Math.max(1.5,b-a));
+   im.style.transform=`scale(${1.04+0.08*k}) translate(${im._dx*k}px,${im._dy*k}px)`;
+  });
+ }
+}
+window.seek=seek;
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))]).then(()=>{seek(0)});
+</script></body></html>
