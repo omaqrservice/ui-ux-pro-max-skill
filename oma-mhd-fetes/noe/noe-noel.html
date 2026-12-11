@@ -48,8 +48,19 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
 .soc i{font-style:normal;color:var(--gold);margin:0 14px}
 .ribbon{position:absolute;left:50%;top:560px;transform:translateX(-50%) rotate(-4deg);background:var(--red);color:#fff;font-weight:800;font-size:44px;letter-spacing:.22em;padding:20px 60px;border-radius:12px;white-space:nowrap;box-shadow:0 20px 40px -18px rgba(142,27,34,.7)}
 #sp{position:absolute;inset:0;pointer-events:none}
+#earth{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
+#eov{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(12,9,5,.72) 0%,rgba(12,9,5,.35) 22%,rgba(12,9,5,0) 36%,rgba(12,9,5,0) 66%,rgba(12,9,5,.55) 100%)}
+.ov .h{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4)}
+.ov .h em{color:var(--gold2)}
+.hud{position:absolute;left:50%;top:150px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:18px;padding:14px 28px 14px 18px;border-radius:999px;
+ background:rgba(18,13,8,.62);border:1.5px solid rgba(217,181,106,.55);color:#fff;font-weight:700;font-size:27px;letter-spacing:.02em;backdrop-filter:blur(6px)}
+.hud .fl{width:48px;height:32px;border-radius:5px;background:linear-gradient(135deg,#009543 0 36%,#FBDE4A 36% 64%,#DC241F 64%);box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.hud small{font-weight:600;font-size:23px;color:var(--gold2);letter-spacing:.06em;margin-left:6px}
+.ov .pin{left:540px;top:960px}.ov .ring{left:540px;top:960px}
+#ecred{position:absolute;left:0;right:0;top:1712px;text-align:center;font-size:19px;font-weight:600;color:rgba(255,255,255,.82);text-shadow:0 1px 4px rgba(0,0,0,.7);opacity:0}
 </style></head>
 <body><div id="v">
+<img id="earth" alt=""><div id="eov"></div>
 
 <!-- INTRO -->
 <div class="sc" data-a="-1.6" data-b="0.55">
@@ -60,23 +71,29 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
  <div class="sub" style="top:1180px;font-size:30px" data-in="-0.7">Brazzaville</div>
 </div>
 
-<!-- 1 Mbote -->
-<div class="sc" data-a="0.35" data-b="2.9">
+<!-- 1 Mbote (vrai globe satellite en fond) -->
+<div class="sc ov" data-a="0.35" data-b="2.9">
  <div class="h" data-in="0.42">Mbote !<br>Bienvenue au <em>Congo.</em></div>
- <div class="card" style="top:640px;height:747px" data-in="0.5"><img class="kb" src="src/globe.jpg"></div>
 </div>
 
 <!-- 2 Brazzaville -->
-<div class="sc" data-a="2.62" data-b="4.55">
+<div class="sc ov" data-a="2.62" data-b="4.55">
+ <div class="hud" data-in="2.75"><span class="fl"></span>République du Congo<small>4.27° S · 15.28° E</small></div>
  <div class="h" data-in="2.7">Tu viens d'arriver<br>à <em>Brazzaville ?</em></div>
- <div class="card" style="top:640px;height:1000px" data-in="2.72"><img class="kb" src="src/brazza.jpg" style="object-position:50% 40%"></div>
- <div class="cred" style="top:1660px">Images satellite : Esri, Vantor, Earthstar Geographics</div>
 </div>
 
-<!-- 3 Logement -->
-<div class="sc" data-a="4.27" data-b="10.05">
+<!-- 3a Logement : plongée jusqu'à la Résidence Fortaleza -->
+<div class="sc ov" data-a="4.27" data-b="7.35">
+ <div class="hud" data-in="4.6"><span class="fl"></span>Brazzaville · Poto-Poto<small>4.2633° S · 15.2821° E</small></div>
  <div class="h" data-in="4.3">Besoin d'un<br><em>logement ?</em></div>
- <div class="card" style="top:620px;height:900px" data-in="4.36">
+ <div class="ring" data-pulse="6.6"></div><div class="pin" data-in="6.6"></div>
+ <div class="chip" style="top:1470px" data-in="6.6"><span class="d"></span><div>Résidence Fortaleza<small>Poto-Poto, Brazzaville</small></div></div>
+</div>
+
+<!-- 3b Logement : la résidence et les appartements -->
+<div class="sc" data-a="7.0" data-b="10.05">
+ <div class="h" data-in="6.9">Besoin d'un<br><em>logement ?</em></div>
+ <div class="card" style="top:620px;height:900px" data-in="7.0">
   <img class="kb" src="src/fortaleza.jpg" style="object-position:50% 30%">
   <img class="kb f" src="src/appart1.jpg" data-in="7.75">
   <img class="kb f" src="src/appart2.jpg" data-in="8.95">
@@ -121,31 +138,28 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
  <div class="h" style="top:1240px;color:#fff;font-size:72px" data-in="23.79">s'occupe de <em style="color:var(--gold2)">toi.</em></div>
 </div>
 
-<!-- 8 Radisson -->
-<div class="sc" data-a="24.98" data-b="30.12">
+<!-- 8 Radisson (survol satellite 3D) -->
+<div class="sc ov" data-a="24.98" data-b="30.12">
+ <div class="hud" data-in="25.3"><span class="fl"></span>Brazzaville · Radisson Blu<small>4.2762° S · 15.2839° E</small></div>
  <div class="h" data-in="25.04">Envie du <em>VIP ?</em></div>
- <div class="card" style="top:560px;height:860px" data-in="25.1"><img class="kb" src="src/map-radisson.jpg" style="object-position:50% 45%">
-  <div class="ring" style="left:50%;top:46%" data-pulse="26.3"></div><div class="pin" style="left:50%;top:46%" data-in="26.3"></div></div>
+ <div class="ring" data-pulse="26.45"></div><div class="pin" data-in="26.45"></div>
  <div class="chip" style="top:1470px" data-in="26.32"><span class="n">1</span><div>Radisson Blu<small>au calme, à tête reposée</small></div></div>
- <div class="cred" style="top:1430px">Images satellite : Esri, Vantor, Earthstar Geographics</div>
 </div>
 
 <!-- 9 Fleuve -->
-<div class="sc" data-a="29.98" data-b="33.5">
+<div class="sc ov" data-a="29.98" data-b="33.5">
+ <div class="hud" data-in="30.3"><span class="fl"></span>Brazzaville · Super U Grand Fleuve<small>4.2770° S · 15.2823° E</small></div>
  <div class="h" data-in="30.04">Plus <em>pratique ?</em></div>
- <div class="card" style="top:560px;height:860px" data-in="30.1"><img class="kb" src="src/map-fleuve.jpg" style="object-position:50% 45%">
-  <div class="ring" style="left:52%;top:44%" data-pulse="31.28"></div><div class="pin" style="left:52%;top:44%" data-in="31.28"></div></div>
+ <div class="ring" data-pulse="31.35"></div><div class="pin" data-in="31.35"></div>
  <div class="chip" style="top:1470px" data-in="31.28"><span class="n">2</span><div>Super U Grand Fleuve<small>ancien Casino · au 1er étage</small></div></div>
- <div class="cred" style="top:1430px">Images satellite : Esri, Vantor, Earthstar Geographics</div>
 </div>
 
 <!-- 10 Fortaleza salon -->
-<div class="sc" data-a="33.35" data-b="36.05">
+<div class="sc ov" data-a="33.35" data-b="36.05">
+ <div class="hud" data-in="33.6"><span class="fl"></span>Brazzaville · Poto-Poto<small>4.2633° S · 15.2821° E</small></div>
  <div class="h" data-in="33.4">Ou juste <em>en bas…</em></div>
- <div class="card" style="top:560px;height:860px" data-in="33.46"><img class="kb" src="src/map-fortaleza.jpg" style="object-position:50% 45%">
-  <div class="ring" style="left:50%;top:48%" data-pulse="34.4"></div><div class="pin" style="left:50%;top:48%" data-in="34.4"></div></div>
+ <div class="ring" data-pulse="34.6"></div><div class="pin" data-in="34.6"></div>
  <div class="chip" style="top:1470px" data-in="34.4"><span class="n">3</span><div>Salon de Fortaleza<small>Résidence Fortaleza, Poto-Poto</small></div></div>
- <div class="cred" style="top:1430px">Images satellite : Esri, Vantor, Earthstar Geographics</div>
 </div>
 
 <!-- 11 Prestations -->
@@ -199,7 +213,8 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
  <div class="sub" style="top:1720px;font-size:22px;letter-spacing:.3em;font-weight:800" data-in="55.6">UNE PRODUCTION OMA MHD</div>
 </div>
 
-<div class="brand" id="brand"><img src="src/logo-ink.png"></div>
+<div id="ecred">Images satellite : Esri, Vantor, Earthstar Geographics · Bâtiments 3D : © OpenStreetMap, OpenFreeMap</div>
+<div class="brand" id="brand"><img src="src/logo-ink.png" id="bInk"><img src="src/logo-white.png" id="bWhite" style="position:absolute;left:50%;transform:translateX(-50%);opacity:0"></div>
 <canvas id="sp" width="1080" height="1920"></canvas>
 </div>
 <script>
@@ -212,7 +227,7 @@ const cv=document.getElementById('sp'),cx=cv.getContext('2d');
 const R=n=>{let x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
 const P=[...Array(70)].map((_,i)=>({x:R(i+1)*1080,y:R(i+7)*1920,s:4+R(i+3)*10,v:22+R(i+5)*40,ph:R(i+9)*6.28,w:0.6+R(i+11)*1.4}));
 function star(x,y,r,a,col){cx.globalAlpha=a;cx.fillStyle=col;cx.beginPath();for(let k=0;k<8;k++){const ang=k*Math.PI/4,rr=k%2?r*0.28:r;cx.lineTo(x+Math.cos(ang)*rr,y+Math.sin(ang)*rr)}cx.closePath();cx.fill()}
-function seek(T){
+function seekBase(T){
  const t=T-O;
  for(const s of scs){
   const a=+s.dataset.a,b=+s.dataset.b,op=cl((t-a)/0.3)*cl((b-t)/0.3);
@@ -223,7 +238,7 @@ function seek(T){
    if(e.dataset.out)o*=1-cl((t-(+e.dataset.out))/0.3);
    e.style.opacity=o;
    if(!e.classList.contains('f')&&!e.classList.contains('kb')){
-    const base=e.classList.contains('chip')||e.classList.contains('ribbon')?(e.classList.contains('ribbon')?'translateX(-50%) rotate(-4deg) ':'translateX(-50%) '):'';
+    const base=e.classList.contains('chip')||e.classList.contains('hud')||e.classList.contains('ribbon')?(e.classList.contains('ribbon')?'translateX(-50%) rotate(-4deg) ':'translateX(-50%) '):'';
     const sc=e.classList.contains('pin')||e.classList.contains('ribbon')?` scale(${0.6+0.4*p})`:'';
     e.style.transform=base+`translateY(${(1-p)*36}px)`+sc;}
   });
@@ -246,6 +261,17 @@ function seek(T){
   star(x,y,p.s,(dark?0.85:0.55)*tw,p.s>10?'#D9B56A':'#C79A45')}
  cx.globalAlpha=1;
 }
-window.seek=seek;
-window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))]).then(()=>{seek(0)});
+// fond satellite : images pré-rendues par earth/earth-render.js (index = image absolue à 30 i/s)
+const EDIR=new URLSearchParams(location.search).get('earth')||'file:///tmp/earth-frames/';
+const EW=[[0.30,7.3,56,267],[24.95,36.15,795,1134]];
+const earth=document.getElementById('earth');let eIdx=-1;
+function seekAll(T){
+ seekBase(T);const t=T-O;let eo2=0,idx=-1;
+ for(const [a,b,f0,f1] of EW){const o=cl((t-a)/0.3)*cl((b-t)/0.3);if(o>0){eo2=o;idx=Math.max(f0,Math.min(f1,Math.round(T*30)))}}
+ earth.style.opacity=eo2;document.getElementById('eov').style.opacity=eo2;document.getElementById('ecred').style.opacity=eo2;
+ document.getElementById('bWhite').style.opacity=eo2;document.getElementById('bInk').style.opacity=1-eo2;
+ if(idx>=0&&idx!==eIdx){eIdx=idx;earth.src=EDIR+'e'+String(idx).padStart(5,'0')+'.jpg';return earth.decode().catch(()=>{})}
+}
+window.seek=seekAll;
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))]).then(()=>{seekAll(0)});
 </script></body></html>
