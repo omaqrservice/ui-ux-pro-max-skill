@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="maplibre-gl.css">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#02040A}
+#stars{position:absolute;inset:0}
+#glow{position:absolute;border-radius:50%;pointer-events:none}
+#map{position:absolute;inset:0;background:transparent}
+.maplibregl-ctrl-attrib,.maplibregl-ctrl-logo{display:none!important}
+</style></head><body>
+<canvas id="stars" width="1080" height="1920"></canvas>
+<div id="glow"></div>
+<div id="map"></div>
+<script src="maplibre-gl.js"></script>
+<script>
+// ciel étoilé déterministe
+(()=>{const c=document.getElementById('stars').getContext('2d');
+ const g=c.createRadialGradient(540,900,100,540,900,1300);g.addColorStop(0,'#0A1428');g.addColorStop(1,'#010207');c.fillStyle=g;c.fillRect(0,0,1080,1920);
+ const R=n=>{let x=Math.sin(n*91.7+3.1)*43758.5453;return x-Math.floor(x)};
+ for(let i=0;i<900;i++){const r=R(i)*R(i+5)*1.6+0.3;c.globalAlpha=0.25+R(i+9)*0.75;c.fillStyle=R(i+3)>0.85?'#FFE9C4':'#DDE6FF';c.beginPath();c.arc(R(i+1)*1080,R(i+2)*1920,r,0,7);c.fill()}})();
+const map=new maplibregl.Map({container:'map',interactive:false,attributionControl:false,fadeDuration:0,
+ maxTileCacheSize:4000,pixelRatio:1,canvasContextAttributes:{preserveDrawingBuffer:true,antialias:true},
+ center:[-20,8],zoom:1.2,
+ style:{version:8,projection:{type:'globe'},
+  sources:{sat:{type:'raster',tileSize:256,maxzoom:19,
+    tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}']},
+   congo:{type:'geojson',data:'congo.geojson'},
+   omt:{type:'vector',url:'https://tiles.openfreemap.org/planet'}},
+  layers:[{id:'sat',type:'raster',source:'sat',paint:{'raster-fade-duration':0,'raster-saturation':0.08,'raster-contrast':0.06}},
+   {id:'cfill',type:'fill',source:'congo',paint:{'fill-color':'#D9B56A','fill-opacity':0}},
+   {id:'cglow',type:'line',source:'congo',paint:{'line-color':'#D9B56A','line-width':10,'line-blur':8,'line-opacity':0}},
+   {id:'b3d',type:'fill-extrusion',source:'omt','source-layer':'building',minzoom:15,paint:{'fill-extrusion-color':'#EFE6D6','fill-extrusion-vertical-gradient':true,'fill-extrusion-opacity':0,'fill-extrusion-height':['coalesce',['get','render_height'],7],'fill-extrusion-base':['coalesce',['get','render_min_height'],0]}},
+   {id:'cline',type:'line',source:'congo',paint:{'line-color':'#F3D58E','line-width':2.5,'line-opacity':0}}],
+  sky:{'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,4,1,7,0]}}});
+window.mapReady=new Promise(r=>map.once('load',()=>r()));
+// place la caméra puis attend que toutes les tuiles soient chargées
+window.cam=(c)=>new Promise(res=>{
+ map.setPaintProperty('cfill','fill-opacity',c.congo*0.16);
+ map.setPaintProperty('cglow','line-opacity',c.congo*0.8);
+ map.setPaintProperty('cline','line-opacity',c.congo);
+ map.setPaintProperty('b3d','fill-extrusion-opacity',c.b3d||0);
+ // halo d'atmosphère dessiné à la main (taille = rayon du globe)
+ const rad=512*Math.pow(2,c.zoom)/(2*Math.PI)*Math.cos(0), gl=document.getElementById('glow'), a=Math.max(0,Math.min(1,(5-c.zoom)/2.5));
+ gl.style.cssText=`left:${540-rad*1.18}px;top:${960-rad*1.18}px;width:${rad*2.36}px;height:${rad*2.36}px;opacity:${a};background:radial-gradient(circle,rgba(120,180,255,0) 78%,rgba(120,180,255,.55) 84.5%,rgba(90,150,255,.18) 90%,rgba(60,120,255,0) 100%)`;
+ map.jumpTo({center:[c.lon,c.lat],zoom:c.zoom,pitch:c.pitch,bearing:c.bearing});
+ let done=false;const fin=()=>{if(!done){done=true;res()}};
+ map.once('idle',fin);map.triggerRepaint();setTimeout(fin,25000);
+});
+</script></body></html>
