@@ -53,6 +53,14 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
 .sn svg{width:50px;height:50px;flex:none;display:block}
 .sn b{display:block;font-weight:800;font-size:25px;color:var(--ink);line-height:1.1}
 .sn small{display:block;font-weight:600;font-size:18px;color:var(--mute);margin-top:2px}
+.card img.fit{object-fit:contain;background:#1C1610}
+.big{position:absolute;left:110px;width:860px;top:640px;height:640px;border-radius:48px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+ box-shadow:0 40px 80px -30px rgba(60,40,10,.45),0 0 0 2px rgba(184,137,58,.35);opacity:0}
+.big svg{width:230px;height:230px}
+.big b{font-weight:800;font-size:70px;color:var(--ink)}
+.big small{font-weight:700;font-size:38px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase}
+.dots{position:absolute;left:0;right:0;top:1340px;display:flex;justify-content:center;gap:18px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--gold);opacity:.25}
 .snk{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:24px;letter-spacing:.32em;color:var(--gold)}
 #earth{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
 #eov{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(12,9,5,.72) 0%,rgba(12,9,5,.35) 22%,rgba(12,9,5,0) 36%,rgba(12,9,5,0) 66%,rgba(12,9,5,.55) 100%)}
@@ -171,25 +179,26 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
  <div class="chip" style="top:1470px" data-in="34.4"><span class="n">3</span><div>Salon de Fortaleza<small>Résidence Fortaleza, Poto-Poto</small></div></div>
 </div>
 
-<!-- 11 Prestations -->
+<!-- 11 Prestations : chaque photo arrive sur le mot prononcé -->
 <div class="sc" data-a="35.92" data-b="43.0">
- <div class="kick" style="top:200px" data-in="36.0" data-out="41.0">NOÉ BY NATURE</div>
- <div class="h" style="top:250px;font-size:70px" data-in="36.0" data-out="41.0">Tout pour<br><em>prendre soin de toi</em></div>
- <div class="h" style="top:250px;font-size:70px" data-in="41.15">Tout est <em>là,</em><br>sur les trois sites.</div>
- <div class="card" style="top:450px;height:900px" data-in="36.05">
+ <div class="kick" style="top:200px" data-in="36.0" data-out="41.15">NOÉ BY NATURE</div>
+ <div class="h" style="top:250px;font-size:70px" data-in="36.0" data-out="41.15">Tout pour<br><em>prendre soin de toi</em></div>
+ <div class="h" style="top:250px;font-size:70px" data-in="41.2">Tout est <em>là,</em><br>sur les trois sites.</div>
+ <div class="card" style="top:450px;height:900px;background:#1C1610" data-in="36.0">
   <img class="kb" src="src/p-coupe.jpg" style="object-position:50% 40%">
-  <img class="kb f" src="src/p-ongles.jpg" data-in="36.52">
-  <img class="kb f" src="src/p-ondule.jpg" data-in="37.32" style="object-position:50% 25%">
-  <img class="kb f" src="src/p-cils.jpg" data-in="38.44" style="object-position:50% 30%">
-  <img class="kb f" src="src/p-pixie.jpg" data-in="39.04">
-  <img class="kb f" src="src/p-tresses.jpg" data-in="39.64" style="object-position:50% 30%">
-  <img class="kb f" src="src/barber1.jpg" data-in="40.32" style="object-position:50% 30%">
-  <img class="kb f" src="src/p-locks.jpg" data-in="41.1" style="object-position:50% 35%">
+  <img class="kb f fit" src="src/coloration.jpg" data-in="36.53">
+  <img class="kb f" src="src/p-ongles.jpg" data-in="37.32">
+  <img class="kb f fit" src="src/soins.jpg" data-in="38.01">
+  <img class="kb f" src="src/p-cils.jpg" data-in="38.96" style="object-position:50% 30%">
+  <img class="kb f fit" src="src/perruques.jpg" data-in="39.36">
+  <img class="kb f" src="src/p-tresses.jpg" data-in="39.89" style="object-position:50% 30%">
+  <img class="kb f" src="src/barber1.jpg" data-in="40.31" style="object-position:50% 30%">
+  <img class="kb f" src="src/p-ondule.jpg" data-in="41.2" style="object-position:50% 25%">
   <img class="kb f" src="src/p-ongles2.jpg" data-in="42.0">
  </div>
  <div class="tags" style="top:1395px">
-  <span class="tag" data-in="36.08">Massage</span><span class="tag" data-in="36.52">Pédicure</span><span class="tag" data-in="36.8">Onglerie</span><span class="tag" data-in="37.32">Soin du visage</span>
-  <span class="tag" data-in="38.44">Cils</span><span class="tag" data-in="39.04">Perruque</span><span class="tag" data-in="39.64">Tresses</span><span class="tag" data-in="40.32">Barber</span>
+  <span class="tag" data-in="36.08">Coiffure</span><span class="tag" data-in="36.65">Coloration</span><span class="tag" data-in="37.44">Onglerie</span><span class="tag" data-in="38.13">Soins du visage</span>
+  <span class="tag" data-in="39.08">Cils</span><span class="tag" data-in="39.48">Perruques</span><span class="tag" data-in="40.01">Tresses</span><span class="tag" data-in="40.43">Barber</span>
  </div>
  <div class="sites" style="top:1610px" data-in="42.0"><span><b>1</b> Radisson Blu</span><span><b>2</b> Super U</span><span><b>3</b> Fortaleza</span></div>
 </div>
@@ -204,17 +213,21 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
 </div>
 
 <!-- 13 Réserve -->
-<div class="sc" data-a="46.0" data-b="57.8">
+<div class="sc" data-a="46.0" data-b="53.03">
  <div class="h" style="top:250px" data-in="46.08"><em>Sans stress.</em></div>
  <div class="h" style="top:380px;font-size:68px" data-in="47.16">Pour les fêtes,<br>réserve ta place</div>
  <div class="phone"><span data-in="49.09">06</span><span data-in="49.98">697</span><span data-in="51.3">48</span><span data-in="52.06">52</span></div>
  <div class="qrbox" data-in="47.9"><img src="src/qr.png"><p>CATALOGUE WHATSAPP</p></div>
- <div class="snk" style="top:1610px" data-in="53.23">SUIS-NOUS</div>
- <div class="sn" style="top:1655px">
-  <span data-in="54.85"><svg><use href="#i-tt"/></svg><div><b>@noebynature</b><small>TikTok</small></div></span>
-  <span data-in="55.51"><svg><use href="#i-ig"/></svg><div><b>@noe_by_nature</b><small>Instagram</small></div></span>
-  <span data-in="56.39"><svg><use href="#i-fb"/></svg><div><b>Noé by Nature</b><small>Facebook</small></div></span>
- </div>
+</div>
+
+<!-- 13b Réseaux : une grande carte par réseau, sur le mot prononcé -->
+<div class="sc" data-a="52.73" data-b="57.75">
+ <div class="kick" style="top:330px" data-in="53.01">SUIS-NOUS</div>
+ <div class="h" style="top:380px" data-in="53.01">sur nos <em>réseaux</em></div>
+ <div class="big" data-slide="54.74,55.86"><svg><use href="#i-tt"/></svg><b>@noebynature</b><small>TikTok</small></div>
+ <div class="big" data-slide="55.86,56.58"><svg><use href="#i-ig"/></svg><b>@noe_by_nature</b><small>Instagram</small></div>
+ <div class="big" data-slide="56.58"><svg><use href="#i-fb"/></svg><b>Noé by Nature</b><small>Facebook</small></div>
+ <div class="dots"><i data-dot="54.74,55.86"></i><i data-dot="55.86,56.58"></i><i data-dot="56.58,999"></i></div>
 </div>
 
 <!-- 14 Fin -->
@@ -237,10 +250,10 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
 <canvas id="sp" width="1080" height="1920"></canvas>
 </div>
 <script>
-const O=1.6, DURATION=O+58.02+2.8; window.DURATION=DURATION;
+const O=1.6, DURATION=O+59.09+2.8; window.DURATION=DURATION;
 // voix v2 (plus naturelle) : la mise en scène reste écrite sur le minutage de la voix v1.
 // WARP = paires [temps voix v2, temps voix v1] aux débuts de phrases / mots clés ; interpolation linéaire.
-const WARP=[[0, 0], [0.306, 0.446], [1.28, 1.36], [2.56, 2.72], [4.24, 4.347], [5.36, 5.493], [6.48, 6.64], [9.493, 9.84], [9.76, 10.0], [10.4, 10.8], [13.2, 13.44], [14.053, 14.4], [17.68, 18.24], [18.693, 19.307], [20.88, 21.246], [22.672, 22.88], [24.613, 25.04], [25.92, 26.32], [29.28, 30.04], [30.48, 31.28], [32.373, 33.4], [33.2, 33.6], [34.08, 34.4], [35.36, 36.08], [36.08, 36.52], [36.8, 37.32], [37.84, 38.44], [38.32, 39.04], [38.88, 39.64], [39.36, 40.32], [40.187, 41.147], [41.84, 42.92], [42.56, 43.6], [43.16, 44.28], [44.857, 46.08], [45.733, 47.16], [47.66, 49.093], [48.507, 50.0], [49.68, 51.32], [50.4, 52.08], [51.05, 52.784], [55.595, 57.329], [55.905, 57.665], [57.185, 59.065], [57.905, 59.665]];
+const WARP=[[0, 0], [0.306, 0.446], [1.28, 1.36], [2.48, 2.72], [3.08, 3.307], [4.08, 4.347], [6.28, 6.64], [9.333, 9.84], [9.6, 10.0], [10.24, 10.8], [13.12, 13.44], [14.053, 14.4], [17.76, 18.24], [18.8, 19.307], [21.093, 21.246], [22.688, 22.88], [24.76, 25.04], [26.0, 26.32], [29.52, 30.04], [30.8, 31.28], [32.693, 33.4], [33.52, 33.6], [34.32, 34.4], [35.6, 36.08], [41.28, 41.147], [43.093, 42.92], [43.32, 43.16], [44.48, 44.28], [46.137, 46.08], [47.04, 47.16], [48.96, 49.093], [49.8, 50.0], [51.08, 51.32], [51.84, 52.08], [52.56, 52.784], [56.88, 57.665], [58.28, 59.065], [59.04, 59.745]];
 function warp(t){if(t<=0)return t;for(let i=1;i<WARP.length;i++){const[a0,b0]=WARP[i-1],[a1,b1]=WARP[i];if(t<=a1)return b0+(b1-b0)*(t-a0)/(a1-a0)}const[a,b]=WARP[WARP.length-1];return b+(t-a)}
 const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
 const scs=[...document.querySelectorAll('.sc')];
@@ -271,6 +284,10 @@ function seekBase(T){
    im.style.transform=`scale(${1.05+0.09*k}) translate(${im._dx*k}px,${im._dy*k}px)`;
    if(im.classList.contains('f'))im.style.opacity=cl((t-st)/0.35);
   });
+  s.querySelectorAll('[data-slide]').forEach(e=>{const [ti,to]=e.dataset.slide.split(',').map(Number);
+   const pin=eo((t-ti+0.12)/0.5), pout=to?eo((t-to+0.12)/0.5):0;
+   e.style.opacity=t<ti-0.12?0:1; e.style.transform=`translateX(${(1-pin)*1080-pout*1080}px) rotate(${(1-pin)*6-pout*6}deg)`});
+  s.querySelectorAll('[data-dot]').forEach(e=>{const [ti,to]=e.dataset.dot.split(',').map(Number);e.style.opacity=(t>=ti-0.1&&t<to-0.1)?1:.25});
   s.querySelectorAll('[data-pulse]').forEach(r=>{const q=((t-(+r.dataset.pulse))%1.4+1.4)%1.4/1.4;const on=t>=+r.dataset.pulse;
    r.style.opacity=on?(1-q):0;r.style.transform=`scale(${1+q*2.4})`});
  }
