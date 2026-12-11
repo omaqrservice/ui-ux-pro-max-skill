@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#19342C;--cr:#FBFAF4;--cr2:#F1EFE2;--lime:#B8E85A;--mute:#5E6B64;--line:#E3E2D6}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:var(--cr);font-family:Manrope,sans-serif;color:var(--g);
+ display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+body:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 45%,#fff 0,transparent 70%)}
+.top{position:relative;margin-top:170px;display:flex;flex-direction:column;align-items:center}
+.mark{width:150px;height:150px}
+h1{margin-top:44px;font-size:92px;font-weight:800;letter-spacing:-.02em;line-height:1;text-align:center}
+h1 span{display:block;font-size:56px;font-weight:700;letter-spacing:.01em;margin-top:18px;color:var(--g)}
+.bar{width:120px;height:10px;border-radius:5px;background:var(--lime);margin-top:38px}
+.card{position:relative;margin-top:80px;background:#fff;border:2px solid var(--line);border-radius:56px;padding:64px;
+ box-shadow:0 30px 80px rgba(25,52,44,.12)}
+.card img{display:block;width:640px;height:640px;image-rendering:pixelated}
+.scan{position:relative;margin-top:64px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:46px;
+ background:var(--g);color:var(--cr);padding:22px 54px;border-radius:999px}
+.scan b{color:var(--lime)}
+.url{position:relative;margin-top:34px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:30px;color:var(--mute)}
+.sign{position:absolute;bottom:110px;left:0;right:0;text-align:center}
+.sign .l{width:80px;height:2px;background:var(--g);opacity:.35;margin:0 auto 26px}
+.sign .p{font-family:'DM Sans',sans-serif;font-size:28px;color:var(--mute);font-weight:500}
+.sign .n{font-size:40px;font-weight:800;letter-spacing:.32em;margin-top:10px;padding-left:.32em}
+</style></head><body>
+<div class="top">
+ <img class="mark" src="src/oma-mark.svg">
+ <h1>OMA QR<span>Smart Hub</span></h1>
+ <div class="bar"></div>
+</div>
+<div class="card"><img src="src/qr-foret-creme.png"></div>
+<div class="scan">Scanne-moi <b>→</b> tu y es !</div>
+<div class="url">omahub-dwvxbm6f.manus.space</div>
+<div class="sign"><div class="l"></div><div class="p">Une création</div><div class="n">OMA MHD</div></div>
+</body></html>
