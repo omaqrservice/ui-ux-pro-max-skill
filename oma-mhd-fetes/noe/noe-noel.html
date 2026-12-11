@@ -48,6 +48,12 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
 .soc i{font-style:normal;color:var(--gold);margin:0 14px}
 .ribbon{position:absolute;left:50%;top:560px;transform:translateX(-50%) rotate(-4deg);background:var(--red);color:#fff;font-weight:800;font-size:44px;letter-spacing:.22em;padding:20px 60px;border-radius:12px;white-space:nowrap;box-shadow:0 20px 40px -18px rgba(142,27,34,.7)}
 #sp{position:absolute;inset:0;pointer-events:none}
+.sn{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:14px}
+.sn>span{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:10px 24px 10px 10px;box-shadow:0 14px 30px -16px rgba(60,40,10,.5);border:1.5px solid rgba(184,137,58,.35)}
+.sn svg{width:50px;height:50px;flex:none;display:block}
+.sn b{display:block;font-weight:800;font-size:25px;color:var(--ink);line-height:1.1}
+.sn small{display:block;font-weight:600;font-size:18px;color:var(--mute);margin-top:2px}
+.snk{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:24px;letter-spacing:.32em;color:var(--gold)}
 #earth{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
 #eov{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(12,9,5,.72) 0%,rgba(12,9,5,.35) 22%,rgba(12,9,5,0) 36%,rgba(12,9,5,0) 66%,rgba(12,9,5,.55) 100%)}
 .ov .h{color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4)}
@@ -59,7 +65,10 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
 .ov .pin{left:540px;top:960px}.ov .ring{left:540px;top:960px}
 #ecred{position:absolute;left:0;right:0;top:1712px;text-align:center;font-size:19px;font-weight:600;color:rgba(255,255,255,.82);text-shadow:0 1px 4px rgba(0,0,0,.7);opacity:0}
 </style></head>
-<body><div id="v">
+<body><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>
+<symbol id="i-tt" viewBox="0 0 50 50"><circle cx="25" cy="25" r="25" fill="#111"/><g transform="translate(13 12) scale(1.05)"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z" fill="#fff"/></g></symbol>
+<symbol id="i-ig" viewBox="0 0 50 50"><circle cx="25" cy="25" r="25" fill="url(#igg)"/><rect x="14" y="14" width="22" height="22" rx="6.5" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="25" cy="25" r="5.2" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="31.3" cy="18.7" r="1.6" fill="#fff"/></symbol>
+<symbol id="i-fb" viewBox="0 0 50 50"><circle cx="25" cy="25" r="25" fill="#1877F2"/><path d="M27.6 40V27.4h4.2l.7-4.9h-4.9v-3.1c0-1.4.4-2.4 2.4-2.4h2.6v-4.4a35 35 0 0 0-3.8-.2c-3.7 0-6.3 2.3-6.3 6.5v3.6h-4.2v4.9h4.2V40z" fill="#fff"/></symbol></svg><div id="v">
 <img id="earth" alt=""><div id="eov"></div>
 
 <!-- INTRO -->
@@ -87,7 +96,7 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
  <div class="hud" data-in="4.6"><span class="fl"></span>Brazzaville · Poto-Poto<small>4.2633° S · 15.2821° E</small></div>
  <div class="h" data-in="4.3">Besoin d'un<br><em>logement ?</em></div>
  <div class="ring" data-pulse="6.6"></div><div class="pin" data-in="6.6"></div>
- <div class="chip" style="top:1470px" data-in="6.6"><span class="d"></span><div>Résidence Fortaleza<small>Poto-Poto, Brazzaville</small></div></div>
+ <div class="chip" style="top:1560px" data-in="6.6"><span class="d"></span><div>Résidence Fortaleza<small>Poto-Poto, Brazzaville</small></div></div>
 </div>
 
 <!-- 3b Logement : la résidence et les appartements -->
@@ -200,8 +209,12 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
  <div class="h" style="top:380px;font-size:68px" data-in="47.16">Pour les fêtes,<br>réserve ta place</div>
  <div class="phone"><span data-in="49.09">06</span><span data-in="49.98">697</span><span data-in="51.3">48</span><span data-in="52.06">52</span></div>
  <div class="qrbox" data-in="47.9"><img src="src/qr.png"><p>CATALOGUE WHATSAPP</p></div>
- <div class="soc" data-in="50.4">@noebynature<i>·</i>@noe_by_nature<i>·</i>Noé by Nature</div>
- <div class="sub" style="top:1700px;font-size:26px" data-in="50.4">TikTok · Instagram · Facebook</div>
+ <div class="snk" style="top:1610px" data-in="48.6">SUIS-NOUS</div>
+ <div class="sn" style="top:1655px" data-in="48.7">
+  <span><svg><use href="#i-tt"/></svg><div><b>@noebynature</b><small>TikTok</small></div></span>
+  <span><svg><use href="#i-ig"/></svg><div><b>@noe_by_nature</b><small>Instagram</small></div></span>
+  <span><svg><use href="#i-fb"/></svg><div><b>Noé by Nature</b><small>Facebook</small></div></span>
+ </div>
 </div>
 
 <!-- 14 Fin -->
@@ -210,7 +223,13 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
  <div class="h" style="top:930px;font-size:110px" data-in="54.52"><em>Joyeuses fêtes !</em></div>
  <div class="sub" style="top:1170px;font-size:32px;line-height:1.5;color:var(--ink)" data-in="55.0">Super U (ancien Casino) · Radisson Blu<br>Rue Bacongo, Poto-Poto · Brazzaville</div>
  <div class="sub" style="top:1300px;font-size:44px;font-weight:800;color:var(--gold)" data-in="55.2">+242 06 697 48 52<br>+242 05 765 39 97</div>
- <div class="sub" style="top:1720px;font-size:22px;letter-spacing:.3em;font-weight:800" data-in="55.6">UNE PRODUCTION OMA MHD</div>
+ <div class="snk" style="top:1470px" data-in="55.3">SUIS-NOUS</div>
+ <div class="sn" style="top:1515px" data-in="55.4">
+  <span><svg><use href="#i-tt"/></svg><div><b>@noebynature</b><small>TikTok</small></div></span>
+  <span><svg><use href="#i-ig"/></svg><div><b>@noe_by_nature</b><small>Instagram</small></div></span>
+  <span><svg><use href="#i-fb"/></svg><div><b>Noé by Nature</b><small>Facebook</small></div></span>
+ </div>
+ <div class="sub" style="top:1740px;font-size:22px;letter-spacing:.3em;font-weight:800" data-in="55.6">UNE PRODUCTION OMA MHD</div>
 </div>
 
 <div id="ecred">Images satellite : Esri, Vantor, Earthstar Geographics · Bâtiments 3D : © OpenStreetMap, OpenFreeMap</div>
@@ -218,7 +237,11 @@ em{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;color:
 <canvas id="sp" width="1080" height="1920"></canvas>
 </div>
 <script>
-const O=1.6, DURATION=O+55.4+2.8; window.DURATION=DURATION;
+const O=1.6, DURATION=O+53.47+2.8; window.DURATION=DURATION;
+// voix v2 (plus naturelle) : la mise en scène reste écrite sur le minutage de la voix v1.
+// WARP = paires [temps voix v2, temps voix v1] aux débuts de phrases / mots clés ; interpolation linéaire.
+const WARP=[[0, 0], [0.306, 0.446], [1.28, 1.36], [2.56, 2.72], [4.24, 4.347], [5.36, 5.493], [6.48, 6.64], [9.493, 9.84], [9.76, 10.0], [10.4, 10.8], [13.2, 13.44], [14.053, 14.4], [17.68, 18.24], [18.693, 19.307], [20.88, 21.246], [22.672, 22.88], [24.613, 25.04], [25.92, 26.32], [29.28, 30.04], [30.48, 31.28], [32.373, 33.4], [33.2, 33.6], [34.08, 34.4], [35.36, 36.08], [36.08, 36.52], [36.8, 37.32], [37.84, 38.44], [38.32, 39.04], [38.88, 39.64], [39.36, 40.32], [40.187, 41.147], [41.84, 42.92], [42.56, 43.6], [43.16, 44.28], [44.857, 46.08], [45.733, 47.16], [47.66, 49.093], [48.507, 50.0], [49.68, 51.32], [50.4, 52.08], [51.36, 53.12], [52.64, 54.52], [53.36, 55.12]];
+function warp(t){if(t<=0)return t;for(let i=1;i<WARP.length;i++){const[a0,b0]=WARP[i-1],[a1,b1]=WARP[i];if(t<=a1)return b0+(b1-b0)*(t-a0)/(a1-a0)}const[a,b]=WARP[WARP.length-1];return b+(t-a)}
 const cl=x=>Math.max(0,Math.min(1,x)), eo=x=>1-Math.pow(1-cl(x),3);
 const scs=[...document.querySelectorAll('.sc')];
 scs.forEach(s=>s.querySelectorAll('.kb').forEach((im,i)=>{im._dx=(i%2?-1:1)*18;im._dy=(i%3-1)*12}));
@@ -266,7 +289,7 @@ const EDIR=new URLSearchParams(location.search).get('earth')||'file:///tmp/earth
 const EW=[[0.30,7.3,56,267],[24.95,36.15,795,1134]];
 const earth=document.getElementById('earth');let eIdx=-1;
 function seekAll(T){
- seekBase(T);const t=T-O;let eo2=0,idx=-1;
+ T=O+warp(T-O);seekBase(T);const t=T-O;let eo2=0,idx=-1;
  for(const [a,b,f0,f1] of EW){const o=cl((t-a)/0.3)*cl((b-t)/0.3);if(o>0){eo2=o;idx=Math.max(f0,Math.min(f1,Math.round(T*30)))}}
  earth.style.opacity=eo2;document.getElementById('eov').style.opacity=eo2;document.getElementById('ecred').style.opacity=eo2;
  document.getElementById('bWhite').style.opacity=eo2;document.getElementById('bInk').style.opacity=1-eo2;
