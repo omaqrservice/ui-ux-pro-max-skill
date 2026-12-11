@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Cartes QR Omar : ?v=1..4 (4 combinaisons de couleurs) -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;font-family:Manrope,sans-serif;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;
+ background:var(--bg);color:var(--ink)}
+body:before{content:"";position:absolute;inset:0;background:var(--glow)}
+.top{position:relative;margin-top:190px;display:flex;flex-direction:column;align-items:center}
+.logo{display:flex;align-items:center;gap:22px;font-family:Poppins,sans-serif;font-weight:600;font-size:150px;letter-spacing:-.04em;line-height:1}
+.logo svg{width:118px;height:118px;color:var(--sun)}
+.tl{margin-top:34px;font-family:Poppins,sans-serif;font-weight:600;font-size:44px;letter-spacing:-.01em;text-align:center}
+.sub{margin-top:14px;font-size:30px;font-weight:500;color:var(--mute);text-align:center}
+.card{position:relative;margin-top:70px;background:var(--tile);border-radius:56px;padding:64px;border:2px solid var(--tb);box-shadow:var(--sh)}
+.card img{display:block;width:620px;height:620px;image-rendering:pixelated}
+.scan{position:relative;margin-top:60px;font-weight:800;font-size:46px;background:var(--pill);color:var(--pt);padding:22px 56px;border-radius:999px}
+.url{position:relative;margin-top:30px;font-weight:500;font-size:29px;color:var(--mute)}
+.sign{position:absolute;bottom:100px;left:0;right:0;text-align:center}
+.sign .l{width:80px;height:2px;background:var(--ink);opacity:.3;margin:0 auto 24px}
+.sign .p{font-size:28px;color:var(--mute);font-weight:500}
+.sign .n{font-size:40px;font-weight:800;letter-spacing:.32em;margin-top:10px;padding-left:.32em}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></symbol></svg>
+<div class="top">
+ <div class="logo"><svg><use href="#sun"/></svg>omar.</div>
+ <div class="tl">Une vision claire de ton activité.</div>
+ <div class="sub">Ta journée, tes mots. Omar s'occupe du reste.</div>
+</div>
+<div class="card"><img id="qr"></div>
+<div class="scan">Scanne-moi → tu y es !</div>
+<div class="url">omarsui-7ok4h5h.runable.site</div>
+<div class="sign"><div class="l"></div><div class="p">Une création</div><div class="n">OMA MHD</div></div>
+<script>
+const v=+(new URLSearchParams(location.search).get('v')||1);
+const T={
+1:{bg:'#F4F1EA',ink:'#141417',mute:'#6B6760',sun:'#FF7851',tile:'#F4F1EA',tb:'#E4DED2',pill:'#141417',pt:'#F4F1EA',sh:'0 30px 80px rgba(20,20,23,.12)',glow:'radial-gradient(900px 700px at 50% 48%,#fff 0,transparent 70%)'},
+2:{bg:'#FF7851',ink:'#141417',mute:'#4A2216',sun:'#141417',tile:'#FF7851',tb:'rgba(20,20,23,.25)',pill:'#141417',pt:'#FF7851',sh:'0 30px 80px rgba(120,40,10,.25)',glow:'radial-gradient(900px 700px at 50% 45%,#FF9A72 0,transparent 70%)'},
+3:{bg:'#FFE6DA',ink:'#3B1C12',mute:'#8A5442',sun:'#E2552E',tile:'#FFE6DA',tb:'#F6CDBB',pill:'#E2552E',pt:'#fff',sh:'0 30px 80px rgba(150,60,30,.16)',glow:'radial-gradient(900px 700px at 50% 48%,#FFF4EE 0,transparent 70%)'},
+4:{bg:'#141417',ink:'#F4F1EA',mute:'#9A958C',sun:'#FF7851',tile:'#F4F1EA',tb:'rgba(255,255,255,.1)',pill:'#FF7851',pt:'#141417',sh:'0 30px 90px rgba(0,0,0,.55),0 0 120px rgba(255,120,81,.18)',glow:'radial-gradient(800px 600px at 85% 20%,rgba(255,120,81,.22) 0,transparent 65%)'}}[v];
+for(const k in T)document.body.style.setProperty('--'+k,T[k]);
+document.getElementById('qr').src='src/qr/qr-'+v+'.png';
+</script></body></html>
